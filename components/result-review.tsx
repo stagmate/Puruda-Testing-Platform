@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { CheckCircle2, XCircle, MinusCircle, CircleDot, Lightbulb, Lock, Loader2, ZoomIn, Clock } from "lucide-react"
 import { formatDuration } from "@/lib/pyq"
+import { isLabelOnlyOption } from "@/lib/question-display"
 import { RichText } from "@/components/rich-text"
 import { ImageViewer } from "@/components/image-viewer"
 import type { ReviewItem, ReviewStatus } from "@/lib/answer-review"
@@ -152,7 +153,7 @@ function ReviewCard({ q, onZoom }: { q: ReviewItem; onZoom: (src: string, alt: s
 
             <div className="space-y-4 p-4">
                 <div className="text-[15px] leading-relaxed text-slate-900"><RichText text={q.text} /></div>
-                {q.imageUrl && <Zoomable src={q.imageUrl} alt={`Question ${q.number} diagram`} onZoom={onZoom} className="max-h-72" />}
+                {q.imageUrl && <Zoomable src={q.imageUrl} alt={`Question ${q.number}`} onZoom={onZoom} className={q.text.trim() ? "max-h-72" : "w-full"} />}
 
                 {q.type === "INTEGER" ? (
                     <div className="grid gap-2 sm:grid-cols-2">
@@ -174,7 +175,7 @@ function ReviewCard({ q, onZoom }: { q: ReviewItem; onZoom: (src: string, alt: s
                                         isCorrect ? "bg-emerald-600 text-white" : isChosen ? (revealed ? "bg-red-500 text-white" : "bg-indigo-600 text-white") : "bg-slate-100 text-slate-600",
                                     )}>{LETTER[i]}</span>
                                     <div className="min-w-0 flex-1 text-sm text-slate-900">
-                                        {o.text && <RichText text={o.text} />}
+                                        {o.text && !isLabelOnlyOption(o.text, i) && <RichText text={o.text} />}
                                         {o.image && <Zoomable src={o.image} alt={`Option ${LETTER[i]}`} onZoom={onZoom} className="mt-1 max-h-28" />}
                                         <div className="mt-1 flex flex-wrap gap-1">
                                             {isChosen && <span className="rounded bg-white/80 px-1.5 text-[11px] font-semibold text-slate-700 ring-1 ring-slate-200">Your answer</span>}
@@ -190,9 +191,9 @@ function ReviewCard({ q, onZoom }: { q: ReviewItem; onZoom: (src: string, alt: s
                 {revealed && (
                     <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-4">
                         <p className="mb-1.5 flex items-center gap-1.5 text-sm font-semibold text-indigo-900"><Lightbulb className="h-4 w-4" />Solution &amp; explanation</p>
-                        {q.solution
-                            ? <div className="whitespace-pre-line text-sm leading-relaxed text-slate-800"><RichText text={q.solution} /></div>
-                            : <p className="text-sm text-slate-600">Correct answer: <b>{q.correctText}</b>. No written solution was added for this question.</p>}
+                        {q.solution && <div className="whitespace-pre-line text-sm leading-relaxed text-slate-800"><RichText text={q.solution} /></div>}
+                        {q.solutionImageUrl && <Zoomable src={q.solutionImageUrl} alt={`Question ${q.number} solution`} onZoom={onZoom} className={q.solution ? "mt-2" : ""} />}
+                        {!q.solution && !q.solutionImageUrl && <p className="text-sm text-slate-600">Correct answer: <b>{q.correctText}</b>. No written solution was added for this question.</p>}
                     </div>
                 )}
             </div>

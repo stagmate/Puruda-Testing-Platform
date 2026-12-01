@@ -117,7 +117,7 @@ export function TestPreviewDialog({ open, onClose, summary, questions, onRemove,
                                                             </Button>
                                                         )}
                                                     </div>
-                                                    <QuestionView draft={draftFromQuestion(q)} showMeta={false} />
+                                                    <QuestionView draft={draftFromQuestion(q)} showMeta={false} solutionImage={q.solutionImageUrl} />
                                                 </li>
                                             )
                                         })}

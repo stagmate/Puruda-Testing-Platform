@@ -79,7 +79,7 @@ export function QuestionCard({ question: q, number, actions, selected, onSelect,
                     </button>
                 ) : (
                     <>
-                        <QuestionView draft={draft} showMeta={false} />
+                        <QuestionView draft={draft} showMeta={false} solutionImage={q.solutionImageUrl} />
                         {compact && (
                             <button type="button" onClick={() => setOpen(false)} className="mt-2 text-xs font-medium text-indigo-600 hover:underline">Show less</button>
                         )}

@@ -7,6 +7,8 @@ import { CardTitle } from "@/components/ui/card"
 import { Loader2, ZoomIn, CheckCircle2, AlertTriangle, Eye, ShieldAlert, Clock, Check, CloudOff, CloudUpload, ChevronLeft, ChevronRight, LayoutGrid, LogOut, X, Eraser } from "lucide-react"
 import { questionStatus, summarize, type QuestionStatus } from "@/lib/test-progress"
 import { ImageViewer } from "@/components/image-viewer"
+import { FitImage } from "@/components/fit-image"
+import { isImageOnly, isLabelOnlyOption } from "@/lib/question-display"
 import { ResultReview } from "@/components/result-review"
 import { cn } from "@/lib/utils"
 
@@ -386,8 +388,12 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
     const progress = summarize(test.questions.map(q => q.id), answers, visited)
     const isLast = currentQuestion === test.questions.length - 1
     // Layout so the question fits on one screen.
-    const hasDiagram = !!question.imageUrl
+    // A printed question (one image, no typed text) uses the full width; its
+    // options are just A–D buttons in a row.
+    const imageOnly = isImageOnly(question)
+    const hasDiagram = !!question.imageUrl && !imageOnly
     const optionImages = options.some((_, i) => optionImage(question, i))
+    const labelOnlyOptions = options.length > 0 && !optionImages && options.every((o, i) => isLabelOnlyOption(o, i))
     const twoColumnOptions = options.length > 2 && (optionImages || options.every(o => o.length <= 60))
     const textLength = question.text?.length ?? 0
     const textSize = textLength > 600 ? "text-base" : textLength > 300 ? "text-lg" : "text-lg sm:text-xl"
@@ -509,12 +515,15 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
                             )}
                         </div>
 
-                        <div className={cn("flex min-h-0 flex-col gap-4 rounded-xl border bg-white p-4 shadow-sm sm:p-5", hasDiagram && "flex-1 lg:flex-row lg:gap-6")}>
-                            <section className={cn("flex min-h-0 flex-col gap-3", hasDiagram ? "flex-1 lg:w-1/2" : "shrink-0")}>
-                                <div className={cn("shrink-0 whitespace-pre-line font-medium leading-relaxed text-slate-900", textSize)}>
-                                    <RichText text={question.text} />
-                                </div>
-                                {question.imageUrl && (
+                        <div className={cn("flex min-h-0 flex-col gap-4 rounded-xl border bg-white p-4 shadow-sm sm:p-5", (hasDiagram || imageOnly) && "flex-1", hasDiagram && "lg:flex-row lg:gap-6")}>
+                            <section className={cn("flex min-h-0 flex-col gap-3", hasDiagram ? "flex-1 lg:w-1/2" : imageOnly ? "shrink" : "shrink-0")}>
+                                {!imageOnly && (
+                                    <div className={cn("shrink-0 whitespace-pre-line font-medium leading-relaxed text-slate-900", textSize)}>
+                                        <RichText text={question.text} />
+                                    </div>
+                                )}
+                                {imageOnly && <FitImage src={question.imageUrl!} alt={`Question ${currentQuestion + 1}`} onZoom={() => setZoom({ src: question.imageUrl!, alt: `Question ${currentQuestion + 1}` })} />}
+                                {hasDiagram && (
                                     <button
                                         type="button"
                                         onClick={() => setZoom({ src: question.imageUrl!, alt: `Question ${currentQuestion + 1} diagram` })}
@@ -522,7 +531,7 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
                                         aria-label="Open the diagram full screen"
                                     >
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={question.imageUrl} alt="Question diagram" className="absolute inset-0 h-full w-full object-contain p-1" />
+                                        <img src={question.imageUrl!} alt="Question diagram" className="absolute inset-0 h-full w-full object-contain p-1" />
                                         <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-black/65 px-2 py-1 text-xs font-medium text-white">
                                             <ZoomIn className="h-4 w-4" />Enlarge
                                         </span>
@@ -530,7 +539,7 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
                                 )}
                             </section>
 
-                            <section className={cn("flex min-h-0 flex-col justify-center", hasDiagram ? "shrink-0 lg:w-1/2" : "")}>
+                            <section className={cn("flex min-h-0 flex-col justify-center", hasDiagram ? "shrink-0 lg:w-1/2" : imageOnly ? "shrink-0" : "")}>
                                 {qType === "INTEGER" ? (
                                     <label className="block space-y-2">
                                         <span className="text-sm text-slate-600">Enter your numerical answer</span>
@@ -544,7 +553,7 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
                                         />
                                     </label>
                                 ) : (
-                                    <div className={cn("grid gap-2", twoColumnOptions && "sm:grid-cols-2")} role={qType === "MULTIPLE" ? "group" : "radiogroup"} aria-label="Options">
+                                    <div className={cn("grid gap-2", labelOnlyOptions ? "grid-cols-4" : twoColumnOptions && "sm:grid-cols-2")} role={qType === "MULTIPLE" ? "group" : "radiogroup"} aria-label="Options">
                                         {options.map((opt, idx) => {
                                             const selected = qType === "MULTIPLE"
                                                 ? Array.isArray(currentAnswer) && currentAnswer.includes(idx)
@@ -563,6 +572,7 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
                                                     onKeyDown={e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); choose() } }}
                                                     className={cn(
                                                         "flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:px-4",
+                                                        labelOnlyOptions && "justify-center",
                                                         selected ? "border-indigo-600 bg-indigo-50" : "border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50"
                                                     )}
                                                 >
@@ -573,8 +583,8 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
                                                     )}>
                                                         {selected && qType === "MULTIPLE" ? <Check className="size-5" /> : letter}
                                                     </span>
-                                                    <span className="min-w-0 flex-1 text-base text-slate-900">
-                                                        <RichText text={opt} />
+                                                    <span className={cn("min-w-0 flex-1 text-base text-slate-900", labelOnlyOptions && "hidden")}>
+                                                        {!isLabelOnlyOption(opt, idx) && <RichText text={opt} />}
                                                         {img && (
                                                             <span className="relative mt-1 block w-fit">
                                                                 {/* eslint-disable-next-line @next/next/no-img-element */}

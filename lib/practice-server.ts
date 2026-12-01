@@ -9,7 +9,7 @@ import { parseAnswers } from "@/lib/result-breakdown"
 export const PUBLISHED_PYQ = { pyqPaper: { isPublished: true } } as const
 
 export const questionForReview = {
-    id: true, type: true, text: true, options: true, correct: true, solution: true, createdAt: true,
+    id: true, type: true, text: true, options: true, correct: true, solution: true, solutionImageUrl: true, createdAt: true,
     imageUrl: true, optionAImageUrl: true, optionBImageUrl: true, optionCImageUrl: true, optionDImageUrl: true,
     subject: { select: { name: true } }, chapter: { select: { name: true } },
     pyqPaper: { select: { title: true } },

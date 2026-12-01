@@ -29,7 +29,7 @@ export async function GET(_req: Request, { params }: Params) {
                     title: true, resultMode: true, resultsReleasedAt: true, endTime: true, markingScheme: true, questionOrder: true,
                     questions: {
                         select: {
-                            id: true, type: true, text: true, options: true, correct: true, solution: true, createdAt: true,
+                            id: true, type: true, text: true, options: true, correct: true, solution: true, solutionImageUrl: true, createdAt: true,
                             imageUrl: true, optionAImageUrl: true, optionBImageUrl: true, optionCImageUrl: true, optionDImageUrl: true,
                             subject: { select: { name: true } }, chapter: { select: { name: true } },
                         },

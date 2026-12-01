@@ -49,5 +49,6 @@ export async function POST(req: Request, { params }: Params) {
         correct: correctOptionIndexes(q),
         correctText: formatCorrectAnswer(q),
         solution: q.solution ?? null,
+        solutionImageUrl: q.solutionImageUrl ?? null,
     })
 }

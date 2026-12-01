@@ -1,0 +1,1045 @@
+{
+ "format": "puruda-paper",
+ "version": 1,
+ "examTag": "PTS JEE full mock 1",
+ "test": {
+  "title": "JEE MOCK 1",
+  "duration": 180,
+  "marking": "JEE_MAIN",
+  "type": "MOCK",
+  "batchMatch": "\\bmains?\\b",
+  "batchExclude": "adv"
+ },
+ "questions": [
+  {
+   "number": 1,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q01.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s01.webp"
+  },
+  {
+   "number": 2,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q02.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ]
+  },
+  {
+   "number": 3,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q03.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s03.webp"
+  },
+  {
+   "number": 4,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q04.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s04.webp"
+  },
+  {
+   "number": 5,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q05.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s05.webp"
+  },
+  {
+   "number": 6,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q06.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s06.webp"
+  },
+  {
+   "number": 7,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q07.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s07.webp"
+  },
+  {
+   "number": 8,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q08.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s08.webp"
+  },
+  {
+   "number": 9,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q09.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s09.webp"
+  },
+  {
+   "number": 10,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q10.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s10.webp"
+  },
+  {
+   "number": 11,
+   "subject": "Mathematics",
+   "chapter": "Straight Lines",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q11.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s11.webp"
+  },
+  {
+   "number": 12,
+   "subject": "Mathematics",
+   "chapter": "Three Dimensional Geometry",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q12.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s12.webp"
+  },
+  {
+   "number": 13,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q13.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ]
+  },
+  {
+   "number": 14,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q14.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s14.webp"
+  },
+  {
+   "number": 15,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q15.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s15.webp"
+  },
+  {
+   "number": 16,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q16.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s16.webp"
+  },
+  {
+   "number": 17,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q17.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s17.webp"
+  },
+  {
+   "number": 18,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q18.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s18.webp"
+  },
+  {
+   "number": 19,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q19.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s19.webp"
+  },
+  {
+   "number": 20,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q20.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s20.webp"
+  },
+  {
+   "number": 21,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "INTEGER",
+   "correct": "11",
+   "image": "q21.webp",
+   "solutionImage": "s21.webp"
+  },
+  {
+   "number": 22,
+   "subject": "Mathematics",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "6",
+   "image": "q22.webp",
+   "solutionImage": "s22.webp"
+  },
+  {
+   "number": 23,
+   "subject": "Mathematics",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "2",
+   "image": "q23.webp",
+   "solutionImage": "s23.webp"
+  },
+  {
+   "number": 24,
+   "subject": "Mathematics",
+   "chapter": "Limits And Derivatives",
+   "type": "INTEGER",
+   "correct": "4",
+   "image": "q24.webp",
+   "solutionImage": "s24.webp"
+  },
+  {
+   "number": 25,
+   "subject": "Mathematics",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "506",
+   "image": "q25.webp",
+   "solutionImage": "s25.webp"
+  },
+  {
+   "number": 26,
+   "subject": "Physics",
+   "chapter": "Units And Measurement",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q26.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ]
+  },
+  {
+   "number": 27,
+   "subject": "Physics",
+   "chapter": "Thermal Properties Of Matter",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q27.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s27.webp"
+  },
+  {
+   "number": 28,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q28.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s28.webp"
+  },
+  {
+   "number": 29,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q29.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s29.webp"
+  },
+  {
+   "number": 30,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q30.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s30.webp"
+  },
+  {
+   "number": 31,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory Of Gas",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q31.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s31.webp"
+  },
+  {
+   "number": 32,
+   "subject": "Physics",
+   "chapter": "Thermal Properties Of Matter",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q32.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s32.webp"
+  },
+  {
+   "number": 33,
+   "subject": "Physics",
+   "chapter": "Oscillations",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q33.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s33.webp"
+  },
+  {
+   "number": 34,
+   "subject": "Physics",
+   "chapter": "Units And Measurement",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q34.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s34.webp"
+  },
+  {
+   "number": 35,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory Of Gas",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q35.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s35.webp"
+  },
+  {
+   "number": 36,
+   "subject": "Physics",
+   "chapter": "Units And Measurement",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q36.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s36.webp"
+  },
+  {
+   "number": 37,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q37.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s37.webp"
+  },
+  {
+   "number": 38,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q38.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s38.webp"
+  },
+  {
+   "number": 39,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q39.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s39.webp"
+  },
+  {
+   "number": 40,
+   "subject": "Physics",
+   "chapter": "Waves",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q40.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ]
+  },
+  {
+   "number": 41,
+   "subject": "Physics",
+   "chapter": "Oscillations",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q41.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s41.webp"
+  },
+  {
+   "number": 42,
+   "subject": "Physics",
+   "chapter": "Oscillations",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q42.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s42.webp"
+  },
+  {
+   "number": 43,
+   "subject": "Physics",
+   "chapter": "Oscillations",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q43.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s43.webp"
+  },
+  {
+   "number": 44,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory Of Gas",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q44.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ]
+  },
+  {
+   "number": 45,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory Of Gas",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q45.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s45.webp"
+  },
+  {
+   "number": 46,
+   "subject": "Physics",
+   "chapter": "Thermal Properties Of Matter",
+   "type": "INTEGER",
+   "correct": "180",
+   "image": "q46.webp",
+   "solutionImage": "s46.webp"
+  },
+  {
+   "number": 47,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory Of Gas",
+   "type": "INTEGER",
+   "correct": "183",
+   "image": "q47.webp",
+   "solutionImage": "s47.webp"
+  },
+  {
+   "number": 48,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "24",
+   "image": "q48.webp",
+   "solutionImage": "s48.webp"
+  },
+  {
+   "number": 49,
+   "subject": "Physics",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "100",
+   "image": "q49.webp",
+   "solutionImage": "s49.webp"
+  },
+  {
+   "number": 50,
+   "subject": "Physics",
+   "chapter": "Kinetic Theory Of Gas",
+   "type": "INTEGER",
+   "correct": "1726",
+   "image": "q50.webp",
+   "solutionImage": "s50.webp"
+  },
+  {
+   "number": 51,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q51.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s51.webp"
+  },
+  {
+   "number": 52,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q52.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s52.webp"
+  },
+  {
+   "number": 53,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q53.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s53.webp"
+  },
+  {
+   "number": 54,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q54.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s54.webp"
+  },
+  {
+   "number": 55,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q55.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s55.webp"
+  },
+  {
+   "number": 56,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q56.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s56.webp"
+  },
+  {
+   "number": 57,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q57.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s57.webp"
+  },
+  {
+   "number": 58,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q58.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s58.webp"
+  },
+  {
+   "number": 59,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q59.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s59.webp"
+  },
+  {
+   "number": 60,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q60.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s60.webp"
+  },
+  {
+   "number": 61,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q61.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s61.webp"
+  },
+  {
+   "number": 62,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q62.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s62.webp"
+  },
+  {
+   "number": 63,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q63.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s63.webp"
+  },
+  {
+   "number": 64,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q64.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s64.webp"
+  },
+  {
+   "number": 65,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "C",
+   "image": "q65.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s65.webp"
+  },
+  {
+   "number": 66,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q66.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s66.webp"
+  },
+  {
+   "number": 67,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q67.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s67.webp"
+  },
+  {
+   "number": 68,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "A",
+   "image": "q68.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s68.webp"
+  },
+  {
+   "number": 69,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "B",
+   "image": "q69.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s69.webp"
+  },
+  {
+   "number": 70,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "SINGLE",
+   "correct": "D",
+   "image": "q70.webp",
+   "options": [
+    "(A)",
+    "(B)",
+    "(C)",
+    "(D)"
+   ],
+   "solutionImage": "s70.webp"
+  },
+  {
+   "number": 71,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "17",
+   "image": "q71.webp",
+   "solutionImage": "s71.webp"
+  },
+  {
+   "number": 72,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "13",
+   "image": "q72.webp",
+   "solutionImage": "s72.webp"
+  },
+  {
+   "number": 73,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "29",
+   "image": "q73.webp",
+   "solutionImage": "s73.webp"
+  },
+  {
+   "number": 74,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "7",
+   "image": "q74.webp",
+   "solutionImage": "s74.webp"
+  },
+  {
+   "number": 75,
+   "subject": "Chemistry",
+   "chapter": "Miscellaneous",
+   "type": "INTEGER",
+   "correct": "50",
+   "image": "q75.webp",
+   "solutionImage": "s75.webp"
+  }
+ ]
+}
