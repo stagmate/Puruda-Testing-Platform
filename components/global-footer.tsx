@@ -64,7 +64,22 @@ export function GlobalFooter() {
                     </div>
                 </div>
 
-                <div className="pt-12 mt-12 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                {/* Partner */}
+                <div className="pt-10 mt-12 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">In collaboration with</span>
+                    <a
+                        href="https://purudaclasses.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-xl bg-white px-4 py-2.5 shadow-sm ring-1 ring-white/10 transition hover:ring-2 hover:ring-teal-400"
+                        aria-label="Puruda Classes (opens purudaclasses.com)"
+                    >
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/brand/puruda-classes.png" alt="Puruda Classes" width={353} height={77} className="h-9 w-auto sm:h-10" />
+                    </a>
+                </div>
+
+                <div className="pt-8 mt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
                     <div>
                         © {new Date().getFullYear()} IIT NEET Prep. All rights reserved.
                     </div>
