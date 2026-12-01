@@ -5,23 +5,70 @@
 import fs from "fs"
 import path from "path"
 import { PrismaClient, type Prisma } from "@prisma/client"
-import { matchBatches, questionFields, readManifest, sameSubject } from "../lib/paper-import"
+import { matchBatches, questionFields, readManifest, sameSubject, type PaperQuestion } from "../lib/paper-import"
 import { MARKING_PRESETS } from "../lib/marking"
 import { encodeQuestionOrder } from "../lib/test-order"
 
 const ROOT = path.join(__dirname, "../prisma/seed-data")
 const MIME: Record<string, string> = { webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg" }
 
+type Tx = Prisma.TransactionClient
+
+/** Stores a question's figure and option pictures; returns their URLs. */
+async function storeImages(tx: Tx, dir: string, q: PaperQuestion) {
+    const store = async (file: string | null) => {
+        if (!file) return null
+        const data = fs.readFileSync(path.join(dir, file))
+        const asset = await tx.asset.create({
+            data: { mimeType: MIME[file.split(".").pop()!.toLowerCase()], size: data.length, data, uploadedBy: "paper-import" },
+            select: { id: true },
+        })
+        return `/api/assets/${asset.id}`
+    }
+    return {
+        image: await store(q.image),
+        optionImages: await Promise.all(q.optionImages.map(store)),
+        solution: await store(q.solutionImage),
+    }
+}
+
+/**
+ * A paper imported earlier as whole-question images: replace each question that
+ * has no typed text with its typed version (text, options, diagrams). Questions
+ * are matched by paper order; ids, tests and students' answers are kept.
+ */
+async function upgradePaper(db: PrismaClient, dir: string, examTag: string, questions: PaperQuestion[]) {
+    if (!questions.some(q => q.text)) return
+    const existing = await db.question.findMany({
+        where: { examTag },
+        select: { id: true, text: true, subject: { select: { name: true } } },
+        orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+    })
+    const todo = existing.map((e, i) => ({ e, q: questions[i] })).filter(({ e, q }) => q?.text && !e.text.trim())
+    if (todo.length === 0) return
+    if (existing.length !== questions.length || existing.some((e, i) => !sameSubject(e.subject?.name ?? "", questions[i].subject))) {
+        return console.log(`[papers] "${examTag}": the bank's questions don't line up with the paper; not updating them`)
+    }
+    await db.$transaction(async tx => {
+        for (const { e, q } of todo) {
+            const urls = await storeImages(tx, dir, { ...q, solutionImage: null })
+            await tx.question.update({ where: { id: e.id }, data: questionFields(q, urls) })
+        }
+    }, { timeout: 180_000, maxWait: 30_000 })
+    console.log(`[papers] "${examTag}": typed out ${todo.length} questions`)
+}
+
 async function importPaper(db: PrismaClient, dir: string) {
     const { manifest, problems } = readManifest(JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8")))
     if (!manifest) return console.log(`[papers] ${path.basename(dir)}: skipped, ${problems.join("; ")}`)
     const { test, examTag, questions } = manifest
-    if (await db.test.findFirst({ where: { title: test.title }, select: { id: true } })) {
-        return console.log(`[papers] "${test.title}" already exists`)
-    }
     const already = await db.question.count({ where: { examTag } })
     if (already > 0) {
-        return console.log(`[papers] "${test.title}": ${already} questions tagged "${examTag}" are already in the bank; not importing again`)
+        await upgradePaper(db, dir, examTag, questions)
+        return console.log(`[papers] "${test.title}": ${already} questions tagged "${examTag}" are already in the bank`)
+    }
+    if (await db.test.findFirst({ where: { title: test.title }, select: { id: true } })) {
+        return console.log(`[papers] "${test.title}" already exists`)
     }
 
     // Batches for the test: every batch whose batch or course name matches (all timings).
@@ -29,11 +76,6 @@ async function importPaper(db: PrismaClient, dir: string) {
     const batches = matchBatches(allBatches, test.batchMatch, test.batchExclude)
     const courseIds = [...new Set(batches.map(b => b.courseId))]
     const courseId = courseIds.length === 1 ? courseIds[0] : null
-
-    const image = (file: string) => {
-        const data = fs.readFileSync(path.join(dir, file))
-        return { mimeType: MIME[file.split(".").pop()!.toLowerCase()], size: data.length, data, uploadedBy: "paper-import" }
-    }
 
     const created = await db.$transaction(async tx => {
         // Subjects and chapters, matched by name (created if missing).
@@ -58,11 +100,10 @@ async function importPaper(db: PrismaClient, dir: string) {
         const ids: string[] = []
         for (const q of questions) {
             const sid = await subjectId(q.subject)
-            const img = await tx.asset.create({ data: image(q.image), select: { id: true } })
-            const sol = q.solutionImage ? await tx.asset.create({ data: image(q.solutionImage), select: { id: true } }) : null
+            const urls = await storeImages(tx, dir, q)
             const data: Prisma.QuestionUncheckedCreateInput = {
-                ...questionFields(q, `/api/assets/${img.id}`),
-                solutionImageUrl: sol ? `/api/assets/${sol.id}` : null,
+                ...questionFields(q, urls),
+                solutionImageUrl: urls.solution,
                 examTag,
                 subjectId: sid,
                 chapterId: await chapterId(sid, q.chapter),

@@ -2,6 +2,8 @@
 //   H_{2}O   -> H₂O (subscript)
 //   10^{5}   -> 10⁵ (superscript)
 //   10^-3    -> shorthand superscript: an optional sign followed by letters/digits
+//   $\frac{a}{b}$   -> LaTeX maths (KaTeX), inline; $$…$$ for a displayed equation.
+//                      Write \$ for a literal dollar sign.
 // Everything else is plain text. Line breaks are kept.
 
 export type RichSegment =
@@ -9,6 +11,7 @@ export type RichSegment =
     | { kind: "sup"; value: string }
     | { kind: "sub"; value: string }
     | { kind: "br" }
+    | { kind: "math"; value: string; display: boolean }
 
 export function parseRichText(input: string): RichSegment[] {
     const out: RichSegment[] = []
@@ -19,6 +22,20 @@ export function parseRichText(input: string): RichSegment[] {
         const ch = input[i]
 
         if (ch === "\n") { flush(); out.push({ kind: "br" }); continue }
+
+        if (ch === "\\" && input[i + 1] === "$") { buf += "$"; i++; continue }
+
+        if (ch === "$") {
+            const display = input[i + 1] === "$"
+            const open = display ? 2 : 1
+            const close = input.indexOf(display ? "$$" : "$", i + open)
+            if (close > i + open) {
+                flush()
+                out.push({ kind: "math", value: input.slice(i + open, close), display })
+                i = close + open - 1
+                continue
+            }
+        }
 
         if ((ch === "^" || ch === "_") && input[i + 1] === "{") {
             const close = input.indexOf("}", i + 2)

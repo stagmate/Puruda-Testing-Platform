@@ -394,6 +394,8 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
     const hasDiagram = !!question.imageUrl && !imageOnly
     const optionImages = options.some((_, i) => optionImage(question, i))
     const labelOnlyOptions = options.length > 0 && !optionImages && options.every((o, i) => isLabelOnlyOption(o, i))
+    // Options that are only pictures (graphs, structures) get room to be read.
+    const pictureOptions = options.length > 0 && options.every((o, i) => !o.trim() && !!optionImage(question, i))
     const twoColumnOptions = options.length > 2 && (optionImages || options.every(o => o.length <= 60))
     const textLength = question.text?.length ?? 0
     const textSize = textLength > 600 ? "text-base" : textLength > 300 ? "text-lg" : "text-lg sm:text-xl"
@@ -588,7 +590,7 @@ export function TestInterface({ testId, onComplete }: TestInterfaceProps) {
                                                         {img && (
                                                             <span className="relative mt-1 block w-fit">
                                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                                <img src={img} alt={`Option ${letter}`} className="h-auto max-h-20 w-auto max-w-full rounded object-contain sm:max-h-24" />
+                                                                <img src={img} alt={`Option ${letter}`} className={cn("h-auto w-auto max-w-full rounded object-contain", pictureOptions ? "max-h-[22vh]" : "max-h-20 sm:max-h-24")} />
                                                                 <span
                                                                     role="button"
                                                                     tabIndex={0}

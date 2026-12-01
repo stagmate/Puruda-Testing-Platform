@@ -11,7 +11,12 @@
 //             "batchMatch": "regex", "batchExclude": "regex" },  // batches by batch or course name
 //   "questions": [{ "number": 1, "subject": "Mathematics", "chapter": "Straight Lines",
 //                   "type": "SINGLE" | "MULTIPLE" | "INTEGER", "correct": "B" | "A,C" | "506",
-//                   "options": ["(A)", "(B)", "(C)", "(D)"], "image": "q01.webp", "solutionImage": "s01.webp" }]
+//                   "text": "… $\\frac{a}{b}$ …",            // version 2: typed question ($…$ = LaTeX)
+//                   "options": ["$x=1$", "…"],                 // option text (may be "" when the option is a picture)
+//                   "figure": "f27.webp",                      // optional diagram for the question
+//                   "optionImages": ["o42a.webp", …],          // optional pictures for options A–D
+//                   "image": "q01.webp",                       // version 1: the whole printed question as one image
+//                   "solutionImage": "s01.webp" }]
 // }
 
 import { normalizeQuestion, type QuestionFields } from "@/lib/question-input"
@@ -23,10 +28,16 @@ export type PaperQuestion = {
     chapter: string | null
     type: string
     correct: string
+    text: string
     options: string[]
-    image: string
+    /** Diagram (v2) or the whole printed question (v1). */
+    image: string | null
+    optionImages: (string | null)[]
     solutionImage: string | null
 }
+
+/** Image URLs for a question's files, once stored. */
+export type PaperImageUrls = { image: string | null; optionImages: (string | null)[] }
 
 export type PaperManifest = {
     examTag: string
@@ -39,7 +50,7 @@ const IMAGE_FILE = /^[\w.-]+\.(webp|png|jpe?g)$/i
 /** Validates a manifest; every question is checked with the same rules as the question editor. */
 export function readManifest(raw: unknown): { manifest?: PaperManifest; problems: string[] } {
     const m = raw as Record<string, unknown> | null
-    if (!m || m.format !== "puruda-paper" || m.version !== 1) return { problems: ["Not a puruda-paper v1 manifest"] }
+    if (!m || m.format !== "puruda-paper" || (m.version !== 1 && m.version !== 2)) return { problems: ["Not a puruda-paper v1/v2 manifest"] }
     const problems: string[] = []
     const examTag = typeof m.examTag === "string" ? m.examTag.trim() : ""
     if (!examTag) problems.push("examTag is required")
@@ -63,14 +74,18 @@ export function readManifest(raw: unknown): { manifest?: PaperManifest; problems
             chapter: typeof q.chapter === "string" && q.chapter.trim() ? q.chapter.trim() : null,
             type: String(q.type ?? "SINGLE").toUpperCase(),
             correct: String(q.correct ?? "").trim(),
+            text: typeof q.text === "string" ? q.text.trim() : "",
             options: Array.isArray(q.options) ? q.options.map(String) : [],
-            image: String(q.image ?? ""),
+            image: typeof q.figure === "string" && q.figure ? q.figure : typeof q.image === "string" && q.image ? q.image : null,
+            optionImages: Array.isArray(q.optionImages) ? q.optionImages.map(f => (typeof f === "string" && f ? f : null)) : [],
             solutionImage: typeof q.solutionImage === "string" && q.solutionImage ? q.solutionImage : null,
         }
         if (!Number.isInteger(pq.number)) return void problems.push(`${where}: number is required`)
         if (!pq.subject) return void problems.push(`${where}: subject is required`)
-        if (!IMAGE_FILE.test(pq.image) || (pq.solutionImage && !IMAGE_FILE.test(pq.solutionImage))) return void problems.push(`${where}: bad image file name`)
-        const { error } = normalizeQuestion(questionInput(pq, "/api/assets/pending"))
+        const files = [pq.image, pq.solutionImage, ...pq.optionImages].filter((f): f is string => !!f)
+        if (files.some(f => !IMAGE_FILE.test(f))) return void problems.push(`${where}: bad image file name`)
+        const pending = (f: string | null) => (f ? "/api/assets/pending" : null)
+        const { error } = normalizeQuestion(questionInput(pq, { image: pending(pq.image), optionImages: pq.optionImages.map(pending) }))
         if (error) return void problems.push(`${where}: ${error}`)
         questions.push(pq)
     })
@@ -87,13 +102,21 @@ export function readManifest(raw: unknown): { manifest?: PaperManifest; problems
     }
 }
 
-/** What normalizeQuestion expects for one paper question (the content is in the image). */
-export function questionInput(q: PaperQuestion, imageUrl: string) {
-    return { type: q.type, text: "", imageUrl, options: q.type === "INTEGER" ? [] : q.options, correct: q.correct, difficulty: "INTERMEDIATE" }
+/** What normalizeQuestion expects for one paper question. */
+export function questionInput(q: PaperQuestion, urls: PaperImageUrls) {
+    return {
+        type: q.type,
+        text: q.text,
+        imageUrl: urls.image,
+        options: q.type === "INTEGER" ? [] : q.options,
+        optionImages: q.type === "INTEGER" ? [] : urls.optionImages,
+        correct: q.correct,
+        difficulty: "INTERMEDIATE",
+    }
 }
 
-export function questionFields(q: PaperQuestion, imageUrl: string): QuestionFields {
-    const { fields, error } = normalizeQuestion(questionInput(q, imageUrl))
+export function questionFields(q: PaperQuestion, urls: PaperImageUrls): QuestionFields {
+    const { fields, error } = normalizeQuestion(questionInput(q, urls))
     if (!fields) throw new Error(`Question ${q.number}: ${error}`)
     return fields
 }

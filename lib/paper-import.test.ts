@@ -15,15 +15,18 @@ describe("paper import", () => {
         expect([bySubject("Mathematics"), bySubject("Physics"), bySubject("Chemistry")]).toEqual([25, 25, 25])
         expect(manifest!.questions.filter(q => q.type === "INTEGER").map(q => q.number)).toEqual([21, 22, 23, 24, 25, 46, 47, 48, 49, 50, 71, 72, 73, 74, 75])
         for (const q of manifest!.questions) {
-            expect(fs.existsSync(path.join(dir, q.image))).toBe(true)
-            if (q.solutionImage) expect(fs.existsSync(path.join(dir, q.solutionImage))).toBe(true)
+            expect(q.text.length, `Q${q.number} text`).toBeGreaterThan(10)
+            for (const f of [q.image, q.solutionImage, ...q.optionImages]) if (f) expect(fs.existsSync(path.join(dir, f)), f).toBe(true)
+            if (q.type !== "INTEGER") expect(q.options).toHaveLength(4)
         }
+        expect(manifest!.questions.filter(q => q.image).map(q => q.number)).toEqual([27, 29, 39, 47, 50, 53, 61, 63, 73])
+        expect(manifest!.questions.filter(q => q.optionImages.length).map(q => q.number)).toEqual([42, 61, 63, 67])
     })
 
     it("rejects a bad answer key", () => {
         const { problems } = readManifest({
             format: "puruda-paper", version: 1, examTag: "x", test: { title: "t", duration: 60 },
-            questions: [{ number: 1, subject: "Physics", type: "SINGLE", correct: "E", options: ["(A)", "(B)"], image: "q1.webp" }],
+            questions: [{ number: 1, subject: "Physics", type: "SINGLE", text: "Pick one", correct: "E", options: ["a", "b"] }],
         })
         expect(problems[0]).toMatch(/Question 1/)
     })
