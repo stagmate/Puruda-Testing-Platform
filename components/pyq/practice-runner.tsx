@@ -125,6 +125,8 @@ export function PracticeRunner({ attempt, onFinished }: { attempt: OpenAttempt; 
     const imageOnly = isImageOnly(q)
     const hasDiagram = !!q.imageUrl && !imageOnly
     const labelOnly = opts.length > 0 && !opts.some((_, i) => optionImage(i)) && opts.every((o, i) => isLabelOnlyOption(o, i))
+    // Options that are only pictures (graphs, structures) get room to be read.
+    const pictureOptions = opts.length > 0 && opts.every((o, i) => !o.trim() && !!optionImage(i))
     const twoCols = opts.length > 2 && (opts.some((_, i) => optionImage(i)) || opts.every(o => o.length <= 60))
     const textSize = q.text.length > 600 ? "text-base" : q.text.length > 300 ? "text-lg" : "text-lg sm:text-xl"
     const answeredCount = qs.filter(x => answered(answers[x.id])).length
@@ -302,7 +304,7 @@ export function PracticeRunner({ attempt, onFinished }: { attempt: OpenAttempt; 
                                                         {img && (
                                                             <span className="relative mt-1 block w-fit">
                                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                                                                <img src={img} alt={`Option ${letter}`} className="h-auto max-h-20 w-auto max-w-full rounded object-contain sm:max-h-24" />
+                                                                <img src={img} alt={`Option ${letter}`} className={cn("h-auto w-auto max-w-full rounded object-contain", pictureOptions ? "max-h-[22vh]" : "max-h-20 sm:max-h-24")} />
                                                                 <span role="button" tabIndex={0} aria-label={`Open option ${letter} image full screen`}
                                                                     onClick={e => { e.stopPropagation(); setZoom({ src: img, alt: `Option ${letter}` }) }}
                                                                     onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); setZoom({ src: img, alt: `Option ${letter}` }) } }}

@@ -27,4 +27,13 @@ describe("parseRichText", () => {
         expect(parseRichText("a\nb")).toEqual([{ kind: "text", value: "a" }, { kind: "br" }, { kind: "text", value: "b" }])
         expect(richTextToPlain("SO_{4}^{2−}")).toBe("SO42−")
     })
+
+    it("reads $maths$ and $$display maths$$, and \\$ as a dollar sign", () => {
+        expect(parseRichText("Find $\\frac{a}{b}$ now")).toEqual([
+            { kind: "text", value: "Find " }, { kind: "math", value: "\\frac{a}{b}", display: false }, { kind: "text", value: " now" },
+        ])
+        expect(parseRichText("$$x^2$$")).toEqual([{ kind: "math", value: "x^2", display: true }])
+        expect(parseRichText("costs \\$5")).toEqual([{ kind: "text", value: "costs $5" }])
+        expect(parseRichText("a $ b")).toEqual([{ kind: "text", value: "a $ b" }])
+    })
 })
