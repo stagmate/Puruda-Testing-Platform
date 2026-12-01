@@ -21,6 +21,9 @@ describe("paper import", () => {
         }
         expect(manifest!.questions.filter(q => q.image).map(q => q.number)).toEqual([27, 29, 39, 47, 50, 53, 61, 63, 73])
         expect(manifest!.questions.filter(q => q.optionImages.length).map(q => q.number)).toEqual([42, 61, 63, 67])
+        // Solutions are typed; diagrams only where the working needs one.
+        for (const q of manifest!.questions) expect(q.solution.length, `Q${q.number} solution`).toBeGreaterThan(20)
+        expect(manifest!.questions.filter(q => q.solutionImage).map(q => q.number)).toEqual([3, 4, 6, 11, 27, 38, 61, 65, 67])
     })
 
     it("rejects a bad answer key", () => {
