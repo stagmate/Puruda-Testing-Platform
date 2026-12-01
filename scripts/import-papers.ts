@@ -33,29 +33,43 @@ async function storeImages(tx: Tx, dir: string, q: PaperQuestion) {
 }
 
 /**
- * A paper imported earlier as whole-question images: replace each question that
- * has no typed text with its typed version (text, options, diagrams). Questions
- * are matched by paper order; ids, tests and students' answers are kept.
+ * A paper imported earlier, before parts of it were typed out. Questions are
+ * matched by paper order (ids, tests and students' answers are kept):
+ * - a question with no typed text gets its typed version (text, options, diagrams);
+ * - a question with no typed solution gets the typed solution, and its diagram
+ *   replaces the printed solution image.
  */
 async function upgradePaper(db: PrismaClient, dir: string, examTag: string, questions: PaperQuestion[]) {
-    if (!questions.some(q => q.text)) return
     const existing = await db.question.findMany({
         where: { examTag },
-        select: { id: true, text: true, subject: { select: { name: true } } },
+        select: { id: true, text: true, solution: true, solutionImageUrl: true, subject: { select: { name: true } } },
         orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     })
-    const todo = existing.map((e, i) => ({ e, q: questions[i] })).filter(({ e, q }) => q?.text && !e.text.trim())
-    if (todo.length === 0) return
+    const pairs = existing.map((e, i) => ({ e, q: questions[i] }))
+    const typeText = pairs.filter(({ e, q }) => q?.text && !e.text.trim())
+    const typeSolution = pairs.filter(({ e, q }) => q?.solution && !e.solution?.trim())
+    if (typeText.length === 0 && typeSolution.length === 0) return
     if (existing.length !== questions.length || existing.some((e, i) => !sameSubject(e.subject?.name ?? "", questions[i].subject))) {
         return console.log(`[papers] "${examTag}": the bank's questions don't line up with the paper; not updating them`)
     }
+    const replaced: string[] = []
     await db.$transaction(async tx => {
-        for (const { e, q } of todo) {
+        for (const { e, q } of typeText) {
             const urls = await storeImages(tx, dir, { ...q, solutionImage: null })
-            await tx.question.update({ where: { id: e.id }, data: questionFields(q, urls) })
+            // Solutions are handled below, only where the bank has none.
+            await tx.question.update({ where: { id: e.id }, data: { ...questionFields(q, urls), solution: undefined } })
         }
+        for (const { e, q } of typeSolution) {
+            const urls = await storeImages(tx, dir, { ...q, image: null, optionImages: [] })
+            await tx.question.update({ where: { id: e.id }, data: { solution: q.solution, solutionImageUrl: urls.solution } })
+            if (e.solutionImageUrl) replaced.push(e.solutionImageUrl)
+        }
+        // The printed solution images are no longer used anywhere: free them.
+        const ids = replaced.map(u => u.match(/^\/api\/assets\/([\w-]+)$/)?.[1]).filter((id): id is string => !!id)
+        if (ids.length) await tx.asset.deleteMany({ where: { id: { in: ids }, uploadedBy: "paper-import" } })
     }, { timeout: 180_000, maxWait: 30_000 })
-    console.log(`[papers] "${examTag}": typed out ${todo.length} questions`)
+    if (typeText.length) console.log(`[papers] "${examTag}": typed out ${typeText.length} questions`)
+    if (typeSolution.length) console.log(`[papers] "${examTag}": typed out ${typeSolution.length} solutions`)
 }
 
 async function importPaper(db: PrismaClient, dir: string) {

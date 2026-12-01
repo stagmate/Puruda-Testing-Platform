@@ -1,1078 +1,1092 @@
 {
- "format": "puruda-paper",
- "version": 2,
- "examTag": "PTS JEE full mock 1",
- "test": {
-  "title": "JEE MOCK 1",
-  "duration": 180,
-  "marking": "JEE_MAIN",
-  "type": "MOCK",
-  "batchMatch": "\\bmains?\\b",
-  "batchExclude": "adv"
- },
- "questions": [
-  {
-   "number": 1,
-   "subject": "Mathematics",
-   "chapter": "Straight Lines",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$119x+102y+125=0$",
-    "$119x+102y=125$",
-    "$119x-102y=125$",
-    "None of these"
-   ],
-   "solutionImage": "s01.webp",
-   "text": "Equation of a line passing through the point of intersection of the lines $2x-3y+4=0$ and $3x+4y-5=0$ and perpendicular to $6x-7y+3=0$ is"
-  },
-  {
-   "number": 2,
-   "subject": "Mathematics",
-   "chapter": "Straight Lines",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "16",
-    "27",
-    "36",
-    "48"
-   ],
-   "text": "In an equilateral triangle $PQR$, let the vertex $P$ be at $(3,5)$ and the side $QR$ be along the line $x+y=4$. If the orthocentre of the triangle $PQR$ is $(\\alpha,\\beta)$, then $9(\\alpha+\\beta)$ is equal to:"
-  },
-  {
-   "number": 3,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "$9\\sqrt{15}$",
-    "$\\sqrt{30}$",
-    "$8\\sqrt{15}$",
-    "$3\\sqrt{30}$"
-   ],
-   "solutionImage": "s03.webp",
-   "text": "Let $P$ be the foot of the perpendicular from the point $Q(10,-3,-1)$ on the line $\\dfrac{x-3}{7}=\\dfrac{y-2}{-1}=\\dfrac{z+1}{-2}$. Then the area of the right angled triangle $PQR$, where $R$ is the point $(3,-2,1)$, is"
-  },
-  {
-   "number": 4,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "6",
-    "$5\\sqrt{2}$",
-    "$3\\sqrt{5}$",
-    "$4\\sqrt{3}$"
-   ],
-   "solutionImage": "s04.webp",
-   "text": "The perpendicular distance of the line $\\dfrac{x-1}{2}=\\dfrac{y+2}{-1}=\\dfrac{z+3}{2}$ from the point $P(2,-10,1)$ is:"
-  },
-  {
-   "number": 5,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "136",
-    "140",
-    "144",
-    "148"
-   ],
-   "solutionImage": "s05.webp",
-   "text": "Let a line pass through two distinct points $P(-2,-1,3)$ and $Q$, and be parallel to the vector $3\\hat{i}+2\\hat{j}+2\\hat{k}$. If the distance of the point $Q$ from the point $R(1,3,3)$ is 5, then the square of the area of $\\triangle PQR$ is equal to:"
-  },
-  {
-   "number": 6,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "$\\left(-\\frac{5}{3},-7,1\\right)$",
-    "$\\left(2,3,\\frac{1}{3}\\right)$",
-    "$\\left(\\frac{8}{3},-1,\\frac{1}{3}\\right)$",
-    "$\\left(\\frac{14}{3},-3,\\frac{22}{3}\\right)$"
-   ],
-   "solutionImage": "s06.webp",
-   "text": "Let $L_1:\\dfrac{x-1}{2}=\\dfrac{y-2}{3}=\\dfrac{z-3}{4}$ and $L_2:\\dfrac{x-2}{3}=\\dfrac{y-4}{4}=\\dfrac{z-5}{5}$ be two lines. Then which of the following points lies on the line of the shortest distance between $L_1$ and $L_2$?"
-  },
-  {
-   "number": 7,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "69",
-    "9",
-    "$\\sqrt{69}$",
-    "$\\sqrt{99}$"
-   ],
-   "solutionImage": "s07.webp",
-   "text": "Let $PQR$ be a triangle with $R(-1,4,2)$. Suppose $M(2,1,2)$ is the mid point of $PQ$. The distance of the centroid of $\\triangle PQR$ from the point of intersection of the lines $\\dfrac{x-2}{0}=\\dfrac{y}{2}=\\dfrac{z+3}{-1}$ and $\\dfrac{x-1}{1}=\\dfrac{y+3}{-3}=\\dfrac{z+1}{1}$ is\n[PYQ: JEE Main 2024 · 29 Jan, Shift 1]"
-  },
-  {
-   "number": 8,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "$(-1,7,4)$",
-    "$(-1,-7,4)$",
-    "$(1,7,-4)$",
-    "$(1,-7,4)$"
-   ],
-   "solutionImage": "s08.webp",
-   "text": "Let $L_1:\\vec{r}=(\\hat{i}-\\hat{j}+2\\hat{k})+\\lambda(\\hat{i}-\\hat{j}+2\\hat{k}),\\ \\lambda\\in\\mathbb{R}$, $L_2:\\vec{r}=(\\hat{j}-\\hat{k})+\\mu(3\\hat{i}+\\hat{j}+p\\hat{k}),\\ \\mu\\in\\mathbb{R}$ and $L_3:\\vec{r}=\\delta(\\ell\\hat{i}+m\\hat{j}+n\\hat{k}),\\ \\delta\\in\\mathbb{R}$ be three lines such that $L_1$ is perpendicular to $L_2$ and $L_3$ is perpendicular to both $L_1$ and $L_2$. Then the point which lies on $L_3$ is\n[PYQ: JEE Main 2024 · 30 Jan, Shift 2]"
-  },
-  {
-   "number": 9,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$\\frac{1}{2}\\sqrt{410}$",
-    "$\\frac{1}{2}\\sqrt{474}$",
-    "$\\frac{1}{2}\\sqrt{586}$",
-    "$\\frac{1}{2}\\sqrt{306}$"
-   ],
-   "solutionImage": "s09.webp",
-   "text": "Let $A(2,3,5)$ and $C(-3,4,-2)$ be opposite vertices of a parallelogram $ABCD$. If the diagonal $\\overrightarrow{BD}=\\hat{i}+2\\hat{j}+3\\hat{k}$, then the area of the parallelogram is equal to\n[PYQ: JEE Main 2024 · 30 Jan, Shift 1]"
-  },
-  {
-   "number": 10,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "0",
-    "$2\\sqrt{3}$",
-    "$3\\sqrt{3}$",
-    "$-2\\sqrt{3}$"
-   ],
-   "solutionImage": "s10.webp",
-   "text": "If the shortest distance between the lines $\\dfrac{x-\\lambda}{-2}=\\dfrac{y-2}{1}=\\dfrac{z-1}{1}$ and $\\dfrac{x-\\sqrt{3}}{1}=\\dfrac{y-1}{-2}=\\dfrac{z-2}{1}$ is 1, then the sum of all possible values of $\\lambda$ is:\n[PYQ: JEE Main 2024 · 01 Feb, Shift 1]"
-  },
-  {
-   "number": 11,
-   "subject": "Mathematics",
-   "chapter": "Straight Lines",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "10",
-    "5",
-    "12",
-    "8"
-   ],
-   "solutionImage": "s11.webp",
-   "text": "Let $\\alpha,\\beta,\\gamma,\\delta\\in\\mathbb{Z}$ and let $A(\\alpha,\\beta)$, $B(1,0)$, $C(\\gamma,\\delta)$ and $D(1,2)$ be the vertices of a parallelogram $ABCD$. If $AB=\\sqrt{10}$ and the points $A$ and $C$ lie on the line $3y=2x+1$, then $2(\\alpha+\\beta+\\gamma+\\delta)$ is equal to\n[PYQ: JEE Main 2024 · 31 Jan, Shift 1]"
-  },
-  {
-   "number": 12,
-   "subject": "Mathematics",
-   "chapter": "Three Dimensional Geometry",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "5",
-    "8",
-    "7",
-    "10"
-   ],
-   "solutionImage": "s12.webp",
-   "text": "If the shortest distance between the lines $\\dfrac{x-4}{1}=\\dfrac{y+1}{2}=\\dfrac{z}{-3}$ and $\\dfrac{x-\\lambda}{2}=\\dfrac{y+1}{4}=\\dfrac{z-2}{-5}$ is $\\dfrac{6}{\\sqrt{5}}$, then the sum of all possible values of $\\lambda$ is:\n[PYQ: JEE Main 2024 · 27 Jan, Shift 1]"
-  },
-  {
-   "number": 13,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "-2",
-    "1",
-    "-1",
-    "$\\frac{5}{4}$"
-   ],
-   "text": "The product of all possible values of $\\alpha$, for which $\\displaystyle\\lim_{x\\to0}\\left(\\frac{1-\\cos(\\alpha x)\\cos((\\alpha+1)x)\\cos((\\alpha+2)x)}{\\sin^2((\\alpha+1)x)}\\right)=2$, is:"
-  },
-  {
-   "number": 14,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "5",
-    "3",
-    "7",
-    "9"
-   ],
-   "solutionImage": "s14.webp",
-   "text": "If $\\displaystyle\\lim_{x\\to0}\\frac{e^{(a-1)x}+2\\cos bx+(c-2)e^{-x}}{x\\cos x-\\log_e(1+x)}=2$, then $a^2+b^2+c^2$ is equal to:"
-  },
-  {
-   "number": 15,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "1",
-    "9",
-    "2",
-    "18"
-   ],
-   "solutionImage": "s15.webp",
-   "text": "Let $f:\\mathbb{R}\\to(0,\\infty)$ be a twice differentiable function such that $f(3)=18$, $f'(3)=0$ and $f''(3)=4$. Then $\\displaystyle\\lim_{x\\to1}\\left(\\log_e\\left(\\frac{f(2+x)}{f(3)}\\right)^{\\frac{18}{(x-1)^2}}\\right)$ is equal to:"
-  },
-  {
-   "number": 16,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "7",
-    "4",
-    "6",
-    "-1"
-   ],
-   "solutionImage": "s16.webp",
-   "text": "For $\\alpha,\\beta,\\gamma\\in\\mathbb{R}$, if $\\displaystyle\\lim_{x\\to0}\\frac{x^2\\sin\\alpha x+(\\gamma-1)e^{x^2}}{\\sin 2x-\\beta x}=3$, then $\\beta+\\gamma-\\alpha$ is equal to:"
-  },
-  {
-   "number": 17,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "$\\frac{1}{2}$",
-    "0",
-    "$\\frac{3}{4}$",
-    "-1"
-   ],
-   "solutionImage": "s17.webp",
-   "text": "If $\\displaystyle\\lim_{x\\to0}\\frac{\\cos(2x)+a\\cos(4x)-b}{x^4}$ is finite, then $(a+b)$ is equal to:"
-  },
-  {
-   "number": 18,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "2",
-    "-3",
-    "3",
-    "-2"
-   ],
-   "solutionImage": "s18.webp",
-   "text": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a twice differentiable function such that $(\\sin x\\cos y)\\big(f(2x+2y)-f(2x-2y)\\big)=(\\cos x\\sin y)\\big(f(2x+2y)+f(2x-2y)\\big)$, for all $x,y\\in\\mathbb{R}$. If $f'(0)=\\frac{1}{2}$, then the value of $24f''\\left(\\frac{5\\pi}{3}\\right)$ is:"
-  },
-  {
-   "number": 19,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "0",
-    "$\\frac{1}{2\\sqrt{5}}$",
-    "$\\frac{1}{\\sqrt{15}}$",
-    "$-\\frac{1}{2\\sqrt{5}}$"
-   ],
-   "solutionImage": "s19.webp",
-   "text": "$\\displaystyle\\lim_{x\\to0}\\operatorname{cosec}x\\left(\\sqrt{2\\cos^2x+3\\cos x}-\\sqrt{\\cos^2x+\\sin x+4}\\right)$ is"
-  },
-  {
-   "number": 20,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "$\\frac{2}{\\sqrt{3e}}$",
-    "$\\frac{2e}{\\sqrt{3}}$",
-    "$\\frac{2e}{3}$",
-    "$\\frac{2}{3\\sqrt{e}}$"
-   ],
-   "solutionImage": "s20.webp",
-   "text": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{(2x^2-3x+5)(3x-1)^{\\frac{x}{2}}}{(3x^2+5x+4)\\sqrt{(3x+2)^x}}$ is equal to:"
-  },
-  {
-   "number": 21,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "INTEGER",
-   "correct": "11",
-   "solutionImage": "s21.webp",
-   "text": "Let the quadratic curve passing through the point $(-1,0)$ and touching the line $y=x$ at $(1,1)$ be $y=f(x)$. Then the $x$-intercept of the normal to the curve at the point $(a,a+1)$ in the first quadrant is"
-  },
-  {
-   "number": 22,
-   "subject": "Mathematics",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "6",
-   "solutionImage": "s22.webp",
-   "text": "The number of integral values of $x$ for which the function $\\sqrt{7x-x^2-6}$ is real is"
-  },
-  {
-   "number": 23,
-   "subject": "Mathematics",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "2",
-   "solutionImage": "s23.webp",
-   "text": "If $S=\\{a\\in\\mathbb{R}:|2a-1|=3[a]+2\\{a\\}\\}$, where $[t]$ denotes the greatest integer less than or equal to $t$ and $\\{t\\}$ represents the fractional part of $t$, then $8\\sum_{a\\in S}a$ is equal to"
-  },
-  {
-   "number": 24,
-   "subject": "Mathematics",
-   "chapter": "Limits And Derivatives",
-   "type": "INTEGER",
-   "correct": "4",
-   "solutionImage": "s24.webp",
-   "text": "Let $f(x)$ be a continuous and thrice differentiable function in $\\mathbb{R}$ and given four statements\nS1: If $f(x)$ has a local maximum at $x=a$, then $f''(a)<0$\nS2: If $f''(a)<0$ then $f(x)$ has a local maximum at $x=a$\nS3: If $f''(a)=0$ then $f(x)$ has neither local maximum nor local minimum at $x=a$\nS4: If $f(x)$ has neither local maximum nor local minimum at $x=a$, then $f'(a)\\neq0$\nThen how many of the given four statements is / are INCORRECT?"
-  },
-  {
-   "number": 25,
-   "subject": "Mathematics",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "506",
-   "solutionImage": "s25.webp",
-   "text": "If $M(r)=\\sin^r\\theta+\\cos^r\\theta$, then the maximum value of $\\left|\\dfrac{M(2025)-M(2023)}{M(2021)}\\right|(2024)$ is\nNote: $|\\cdot|$ denotes the absolute value of a real number."
-  },
-  {
-   "number": 26,
-   "subject": "Physics",
-   "chapter": "Units And Measurement",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "$\\frac{R}{\\sqrt{LC}}$",
-    "$\\frac{R}{LC}$",
-    "$\\frac{C}{\\sqrt{LR}}$",
-    "$\\frac{1}{R}\\sqrt{\\frac{L}{C}}$"
-   ],
-   "text": "$L$, $C$ and $R$ represent physical quantities inductance, capacitance and resistance respectively. The dimensional formula $ML^2T^{-4}A^{-2}$ corresponds to ______."
-  },
-  {
-   "number": 27,
-   "subject": "Physics",
-   "chapter": "Thermal Properties Of Matter",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "$89^\\circ\\text{C}$ and $73^\\circ\\text{C}$ respectively",
-    "$80^\\circ\\text{C}$ and $60^\\circ\\text{C}$ respectively",
-    "$80^\\circ\\text{C}$ and $70^\\circ\\text{C}$ respectively",
-    "$60^\\circ\\text{C}$ and $45^\\circ\\text{C}$ respectively"
-   ],
-   "solutionImage": "s27.webp",
-   "text": "Rods x and y of equal dimensions but of different materials are joined as shown in figure. Temperatures of end points $A$ and $F$ are maintained at $100^\\circ\\text{C}$ and $40^\\circ\\text{C}$ respectively. Given the thermal conductivity of rod x is three times that of rod y, the temperatures at junction points $B$ and $E$ are (close to):",
-   "figure": "f27.webp"
-  },
-  {
-   "number": 28,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "2.0",
-    "1.0",
-    "3.0",
-    "1.5"
-   ],
-   "solutionImage": "s28.webp",
-   "text": "A small metallic sphere of diameter 2 mm and density $10.5\\ \\text{g/cm}^3$ is dropped in glycerine having viscosity 10 Poise and density $1.5\\ \\text{g/cm}^3$ respectively. The terminal velocity attained by the sphere is ______ cm/s. (Take $\\pi=\\frac{22}{7}$ and $g=10\\ \\text{m/s}^2$)\n[PYQ: JEE Main 2026 · 23 Jan, Shift 2]"
-  },
-  {
-   "number": 29,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "4E",
-    "2E",
-    "3E",
-    "$\\frac{4}{3}$E"
-   ],
-   "solutionImage": "s29.webp",
-   "text": "Two blocks with masses 100 g and 200 g are attached to the ends of springs A and B as shown in figure. The energy stored in A is E. The energy stored in B, when spring constants $k_A$, $k_B$ of A and B respectively satisfy the relation $4k_A=3k_B$, is:\n[PYQ: JEE Main 2026 · 23 Jan, Shift 1]",
-   "figure": "f29.webp"
-  },
-  {
-   "number": 30,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$y=x-5x^2$",
-    "$y=2x-5x^2$",
-    "$4y=2x-5x^2$",
-    "$4y=2x-25x^2$"
-   ],
-   "solutionImage": "s30.webp",
-   "text": "A projectile is given an initial velocity of $(\\hat{i}+2\\hat{j})\\ \\text{m/s}$, where $\\hat{i}$ is along the ground and $\\hat{j}$ is along the vertical. If $g=10\\ \\text{m/s}^2$, the equation of its trajectory is:"
-  },
-  {
-   "number": 31,
-   "subject": "Physics",
-   "chapter": "Kinetic Theory Of Gas",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "Statement-I is false but Statement-II is true",
-    "Statement-I is true but Statement-II is false",
-    "Both Statement-I and Statement-II are false",
-    "Both Statement-I and Statement-II are true"
-   ],
-   "solutionImage": "s31.webp",
-   "text": "Given below are two statements:\nStatement-I: The mean free path of gas molecules is inversely proportional to the square of molecular diameter.\nStatement-II: Average kinetic energy of gas molecules is directly proportional to the absolute temperature of gas.\nIn the light of the above statements, choose the correct answer from the options given below:"
-  },
-  {
-   "number": 32,
-   "subject": "Physics",
-   "chapter": "Thermal Properties Of Matter",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "A and D only",
-    "B and D only",
-    "A and E only",
-    "A and C only"
-   ],
-   "solutionImage": "s32.webp",
-   "text": "Heat energy of 184 kJ is given to ice of mass 600 g at $-12^\\circ\\text{C}$. Specific heat of ice is $2222.3\\ \\text{J kg}^{-1}\\,{}^\\circ\\text{C}^{-1}$ and latent heat of ice is $336\\ \\text{kJ kg}^{-1}$.\n(A) Final temperature of the system will be $0^\\circ\\text{C}$\n(B) Final temperature of the system will be greater than $0^\\circ\\text{C}$\n(C) The final system will have a mixture of ice and water in the ratio of $5:1$\n(D) The final system will have a mixture of ice and water in the ratio of $1:5$\n(E) The final system will have water only\nChoose the correct answer from the options given below:"
-  },
-  {
-   "number": 33,
-   "subject": "Physics",
-   "chapter": "Oscillations",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "(C) and (D)",
-    "only (C)",
-    "(B) and (C)",
-    "only (B)"
-   ],
-   "solutionImage": "s33.webp",
-   "text": "For a body executing S.H.M.:\n(A) Potential energy is always equal to its K.E.\n(B) Average potential and kinetic energy over any given time interval are always equal\n(C) Sum of the kinetic and potential energy at any point of time is constant\n(D) Average K.E. in one time period is equal to average potential energy in one time period\nChoose the most appropriate option from the options given below:"
-  },
-  {
-   "number": 34,
-   "subject": "Physics",
-   "chapter": "Units And Measurement",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "(A)-(ii), (B)-(iv), (C)-(i), (D)-(ii)",
-    "(A)-(ii), (B)-(i), (C)-(iv), (D)-(iii)",
-    "(A)-(iii), (B)-(ii), (C)-(iv), (D)-(i)",
-    "(A)-(iii), (B)-(i), (C)-(iv), (D)-(ii)"
-   ],
-   "solutionImage": "s34.webp",
-   "text": "Match List-I with List-II\n$$\\begin{array}{|c|l|c|l|}\\hline & \\textbf{List-I} & & \\textbf{List-II}\\\\\\hline \\text{A} & \\text{Magnetic Induction} & \\text{I} & ML^2T^{-2}A^{-1}\\\\\\hline \\text{B} & \\text{Magnetic Flux} & \\text{II} & M^0L^{-1}A\\\\\\hline \\text{C} & \\text{Magnetic Permeability} & \\text{III} & MT^{-2}A^{-1}\\\\\\hline \\text{D} & \\text{Magnetization} & \\text{IV} & MLT^{-2}A^{-2}\\\\\\hline\\end{array}$$\nChoose the most appropriate answer from the options given below:"
-  },
-  {
-   "number": 35,
-   "subject": "Physics",
-   "chapter": "Kinetic Theory Of Gas",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "62 J",
-    "104 J",
-    "125 J",
-    "208 J"
-   ],
-   "solutionImage": "s35.webp",
-   "text": "Two moles of ideal helium gas are in a rubber balloon at $30^\\circ\\text{C}$. The balloon is fully expandable and can be assumed to require no energy in its expansion. The temperature of the gas in the balloon is slowly changed to $35^\\circ\\text{C}$. The amount of heat required in raising the temperature is nearly (take $R=8.31\\ \\text{J/mol K}$)"
-  },
-  {
-   "number": 36,
-   "subject": "Physics",
-   "chapter": "Units And Measurement",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$(2.0\\pm0.9)\\times10^{11}\\ \\text{N m}^{-2}$",
-    "$(2.0\\pm0.2)\\times10^{11}\\ \\text{N m}^{-2}$",
-    "$(2.0\\pm0.07)\\times10^{11}\\ \\text{N m}^{-2}$",
-    "$(3.0\\pm0.05)\\times10^{11}\\ \\text{N m}^{-2}$"
-   ],
-   "solutionImage": "s36.webp",
-   "text": "A student performs an experiment to determine the Young's modulus of a wire, exactly 2 m long, by Searle's method. In a particular reading, the student measures the extension in the length of the wire to be 0.8 mm with an uncertainty of $\\pm0.05$ mm at a load of exactly 1.0 kg. The student also measures the diameter of the wire to be 0.4 mm with an uncertainty of $\\pm0.01$ mm. Take $g=10.0\\ \\text{m s}^{-2}$ (exact). The Young's modulus obtained from the reading is"
-  },
-  {
-   "number": 37,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "1 : 0.15",
-    "1 : 3",
-    "1 : 6.5",
-    "1.5 : 1"
-   ],
-   "solutionImage": "s37.webp",
-   "text": "Water rises to a height of 10 cm in a capillary tube and mercury falls to a depth of 3.42 cm in the same capillary tube. If the density of mercury is $13.6\\ \\text{g/cc}$ and the angles of contact of mercury and water are $135^\\circ$ and $0^\\circ$ respectively, the ratio of surface tension of water to mercury is"
-  },
-  {
-   "number": 38,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "$\\frac{4}{9}$",
-    "$\\frac{1}{2}$",
-    "$\\frac{2}{3}$",
-    "$\\sqrt{\\frac{2}{3}}$"
-   ],
-   "solutionImage": "s38.webp",
-   "text": "A sphere of mass $m_1=2\\ \\text{kg}$ collides with a sphere of mass $m_2=3\\ \\text{kg}$ which is at rest. Mass $m_1$, after the collision, will move at right angles to the line joining the centres of the two spheres at the time of collision, assuming the colliding surfaces are smooth, if the coefficient of restitution is"
-  },
-  {
-   "number": 39,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$\\sqrt{\\frac{mE}{Mk}}$",
-    "$\\sqrt{\\frac{2mE}{(M+m)k}}$",
-    "$\\sqrt{\\frac{2(m+M)E}{mk}}$",
-    "$\\sqrt{\\frac{2ME}{(M+m)k}}$"
-   ],
-   "solutionImage": "s39.webp",
-   "text": "A system of two bodies of masses $m$ and $M$ interconnected by a spring of stiffness $k$, in its natural length, moves towards a rigid wall on a smooth horizontal surface as shown in figure with a kinetic energy of system $E$. If the body $M$ sticks to the wall after the collision, the maximum compression of the spring will be:",
-   "figure": "f39.webp"
-  },
-  {
-   "number": 40,
-   "subject": "Physics",
-   "chapter": "Waves",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "The particles of the medium are not disturbed at all",
-    "The particles of the medium do not execute SHM",
-    "There occurs no flow of energy along the wave",
-    "The interference effect can't be observed"
-   ],
-   "text": "\"Stationary waves\" are so called because in them"
-  },
-  {
-   "number": 41,
-   "subject": "Physics",
-   "chapter": "Oscillations",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "120",
-    "0.75",
-    "7.5",
-    "15"
-   ],
-   "solutionImage": "s41.webp",
-   "text": "A simple pendulum of string length 30 cm performs 20 oscillations in 10 s. The length of the string required for the pendulum to perform 40 oscillations in the same time duration is ______ cm. [Assume that the mass of the pendulum remains same.]\n[PYQ: JEE Main 2026 · 23 Jan, Shift 1]"
-  },
-  {
-   "number": 42,
-   "subject": "Physics",
-   "chapter": "Oscillations",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "",
-    "",
-    "",
-    ""
-   ],
-   "solutionImage": "s42.webp",
-   "text": "Using a simple pendulum experiment, $g$ is determined by measuring its time period $T$. Which of the following plots represents the correct relation between the pendulum length $L$ and time period $T$?",
-   "optionImages": [
-    "o42a.webp",
-    "o42b.webp",
-    "o42c.webp",
-    "o42d.webp"
-   ]
-  },
-  {
-   "number": 43,
-   "subject": "Physics",
-   "chapter": "Oscillations",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "14",
-    "88",
-    "28",
-    "176"
-   ],
-   "solutionImage": "s43.webp",
-   "text": "The kinetic energy of a simple harmonic oscillator is oscillating with angular frequency of $176\\ \\text{rad/s}$. The frequency of this simple harmonic oscillator is ______ Hz. [Take $\\pi=\\frac{22}{7}$]"
-  },
-  {
-   "number": 44,
-   "subject": "Physics",
-   "chapter": "Kinetic Theory Of Gas",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "Both A and R are true and R is the correct explanation of A",
-    "Both A and R are true but R is NOT the correct explanation of A",
-    "A is true but R is false",
-    "A is false but R is true"
-   ],
-   "text": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: Change in internal energy of a system containing $n$ moles of ideal gas can be written as $\\Delta U=nC_v(T_f-T_i)=\\dfrac{nR}{\\gamma-1}(T_f-T_i)$, where $\\gamma=\\dfrac{C_p}{C_v}$, $T_i$ = initial temperature, $T_f$ = final temperature.\nReason R: Relation between degrees of freedom $f$ and $\\gamma\\,(=C_p/C_v)$ is $\\gamma=1+\\dfrac{2}{f}$\nChoose the correct answer from the options given below:"
-  },
-  {
-   "number": 45,
-   "subject": "Physics",
-   "chapter": "Kinetic Theory Of Gas",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$3mv$",
-    "$2mv\\cos\\theta$",
-    "$mv$",
-    "Zero"
-   ],
-   "solutionImage": "s45.webp",
-   "text": "A gas molecule of mass $m$ strikes the wall of the container with a speed $v$ at an angle $\\theta$ with the normal to the wall at the point of collision. The impulse of the gas molecule has a magnitude"
-  },
-  {
-   "number": 46,
-   "subject": "Physics",
-   "chapter": "Thermal Properties Of Matter",
-   "type": "INTEGER",
-   "correct": "180",
-   "solutionImage": "s46.webp",
-   "text": "One end of a copper rod of length 1 m and area of cross-section $4\\times10^{-4}\\ \\text{m}^2$ is maintained at $100^\\circ\\text{C}$. At the other end of the rod ice is kept at $0^\\circ\\text{C}$. Neglecting the loss of heat to the surroundings, find the mass of ice, in gram, melted in 1 hr. Given $K_{Cu}=420\\ \\text{W m}^{-1}\\text{K}^{-1}$ and $L_f=3.36\\times10^5\\ \\text{J kg}^{-1}$."
-  },
-  {
-   "number": 47,
-   "subject": "Physics",
-   "chapter": "Kinetic Theory Of Gas",
-   "type": "INTEGER",
-   "correct": "183",
-   "solutionImage": "s47.webp",
-   "text": "Figure shows a cyclic process performed on one mole of an ideal gas. A total of 1000 J of heat is withdrawn from the gas in a complete cycle. The magnitude of work done on / by the gas, in joule, during the process $B\\to C$ is $10x$. Find $x$. Given $R=8.3\\ \\text{J mol}^{-1}\\text{K}^{-1}$.",
-   "figure": "f47.webp"
-  },
-  {
-   "number": 48,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "24",
-   "solutionImage": "s48.webp",
-   "text": "Two discs of moments of inertia $I_1=4\\ \\text{kg m}^2$ and $I_2=2\\ \\text{kg m}^2$, about their central axes and normal to their planes, rotating with angular speeds $10\\ \\text{rad/s}$ and $4\\ \\text{rad/s}$ respectively, are brought into contact face to face with their axes of rotation coincident. The loss in kinetic energy of the system in the process is ______ J."
-  },
-  {
-   "number": 49,
-   "subject": "Physics",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "100",
-   "solutionImage": "s49.webp",
-   "text": "The velocity of the upper layer of water in a river is 36 km/h. Shearing stress between horizontal layers of water is $10^{-3}\\ \\text{N m}^{-2}$. Depth of the river is ______ m. (Coefficient of viscosity of water is $10^{-2}\\ \\text{Pa s}$)"
-  },
-  {
-   "number": 50,
-   "subject": "Physics",
-   "chapter": "Kinetic Theory Of Gas",
-   "type": "INTEGER",
-   "correct": "1726",
-   "solutionImage": "s50.webp",
-   "text": "One mole of an ideal gas at $27^\\circ\\text{C}$ is taken from A to B as shown in the given PV indicator diagram. The work done by the system will be ______ J. [Given: $R=8.3\\ \\text{J/mol K}$, $\\ln2=0.6931$] (Round off to the nearest integer)",
-   "figure": "f50.webp"
-  },
-  {
-   "number": 51,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "A, B, C only",
-    "A, B, E only",
-    "A, B, D only",
-    "A, D, E only"
-   ],
-   "solutionImage": "s51.webp",
-   "text": "Which of the following compounds do not exist?\nA. $[\\text{SiCl}_6]^{2-}$  B. $[\\text{BF}_6]^{3-}$  C. $[\\text{SiF}_6]^{2-}$  D. $[\\text{GeCl}_6]^{2-}$  E. $[\\text{CCl}_6]^{2-}$"
-  },
-  {
-   "number": 52,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "A, B only",
-    "C only",
-    "C, D only",
-    "B, D only"
-   ],
-   "solutionImage": "s52.webp",
-   "text": "Which of the following statements is / are incorrect?\nA) Aniline is separated by steam distillation method from aniline-water mixture\nB) Chloroform is separated from aniline by distillation method\nC) Phosphorus present in the organic compound is not detected by Lassaigne's test\nD) In the detection of phosphorus present in the organic compound, the reagent used is ammonium phosphomolybdate"
-  },
-  {
-   "number": 53,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "A – I, B – II, C – III",
-    "A – II, B – I, C – III",
-    "A – III, B – I, C – II",
-    "A – I, B – III, C – II"
-   ],
-   "solutionImage": "s53.webp",
-   "text": "The bond angles $b_1$, $b_2$ and $b_3$ are marked in the given structure. Based on the data, match the following:\n$$\\begin{array}{|l|l|}\\hline \\textbf{List-I (Position)} & \\textbf{List-II (Bond angle)}\\\\\\hline \\text{A) } b_1 & \\text{I) } 101^\\circ\\\\\\hline \\text{B) } b_2 & \\text{II) } 79^\\circ\\\\\\hline \\text{C) } b_3 & \\text{III) } 118^\\circ\\\\\\hline\\end{array}$$",
-   "figure": "f53.webp"
-  },
-  {
-   "number": 54,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "Both Statement-I & Statement-II are correct",
-    "Both Statement-I & Statement-II are incorrect",
-    "Statement-I is correct and Statement-II is incorrect",
-    "Statement-I is incorrect and Statement-II is correct"
-   ],
-   "solutionImage": "s54.webp",
-   "text": "Statement-I: For an adiabatic change in an ideal gas, the relationship between its $\\Delta U$ and $w$ is $\\Delta U=w$.\nStatement-II: In an adiabatic process, $q=0$."
-  },
-  {
-   "number": 55,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "Both A and R are correct, R is the correct explanation of A",
-    "Both A and R are correct, but R is not the correct explanation of A",
-    "A is correct, but R is incorrect",
-    "A is incorrect, but R is correct"
-   ],
-   "solutionImage": "s55.webp",
-   "text": "Assertion: When inductive and electromeric effects operate in opposite directions, then the electromeric effect predominates.\nReason: Electromeric effect is a temporary effect."
-  },
-  {
-   "number": 56,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "Both Statement-I & Statement-II are correct",
-    "Both Statement-I & Statement-II are incorrect",
-    "Statement-I is correct and Statement-II is incorrect",
-    "Statement-I is incorrect and Statement-II is correct"
-   ],
-   "solutionImage": "s56.webp",
-   "text": "Statement-I: Biphenyl is benzenoid.\nStatement-II: In biphenyl, $6\\pi$-conjugated electrons are present."
-  },
-  {
-   "number": 57,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$\\text{H}_2>\\text{B}_2>\\text{Li}_2$",
-    "$\\text{H}_2>\\text{Li}_2>\\text{B}_2$",
-    "$\\text{Li}_2>\\text{B}_2>\\text{H}_2$",
-    "$\\text{B}_2>\\text{H}_2>\\text{Li}_2$"
-   ],
-   "solutionImage": "s57.webp",
-   "text": "Bond order normally gives an idea of the stability of molecular species. All the molecules viz. $\\text{H}_2$, $\\text{Li}_2$ and $\\text{B}_2$ have the same bond order yet they are not equally stable. Their stability order is"
-  },
-  {
-   "number": 58,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "3",
-    "4",
-    "1",
-    "2"
-   ],
-   "solutionImage": "s58.webp",
-   "text": "The number of ions from the following that are expected to behave as oxidising agents is: $\\text{Sn}^{4+}$, $\\text{Sn}^{2+}$, $\\text{Pb}^{2+}$, $\\text{Tl}^{3+}$, $\\text{Pb}^{4+}$, $\\text{Tl}^{+}$"
-  },
-  {
-   "number": 59,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "$-7.56\\ \\text{kJ mol}^{-1}$",
-    "$-13.56\\ \\text{kJ mol}^{-1}$",
-    "$+13.56\\ \\text{kJ mol}^{-1}$",
-    "$+7.56\\ \\text{kJ mol}^{-1}$"
-   ],
-   "solutionImage": "s59.webp",
-   "text": "Assuming the water vapour to be a perfect gas, the internal energy change when one mole of water at $100^\\circ\\text{C}$ and 1 bar pressure is converted to ice at $0^\\circ\\text{C}$ is (given: enthalpy of fusion of ice is $6.00\\ \\text{kJ mol}^{-1}$, heat capacity of water is $4.2\\ \\text{J/g}\\,^\\circ\\text{C}$)"
-  },
-  {
-   "number": 60,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "Both A and R are correct, R is the correct explanation of A",
-    "Both A and R are correct, but R is not the correct explanation of A",
-    "A is correct, but R is incorrect",
-    "A is incorrect, but R is correct"
-   ],
-   "solutionImage": "s60.webp",
-   "text": "Assertion (A): Shape of chlorine trifluoride is T-shaped.\nReason (R): According to Bent's rule, the more electronegative atom occupies the equatorial position in trigonal bipyramidal geometry."
-  },
-  {
-   "number": 61,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "",
-    "",
-    "",
-    ""
-   ],
-   "solutionImage": "s61.webp",
-   "text": "The major product of the following reaction is",
-   "figure": "f61.webp",
-   "optionImages": [
-    "o61a.webp",
-    "o61b.webp",
-    "o61c.webp",
-    "o61d.webp"
-   ]
-  },
-  {
-   "number": 62,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "A, B and C only",
-    "A, B and D only",
-    "B, C and D only",
-    "B, D and E only"
-   ],
-   "solutionImage": "s62.webp",
-   "text": "Among the following, choose the ones with equal number of atoms.\nA. 212 g of $\\text{Na}_2\\text{CO}_3(s)$ [molar mass = 106 g]\nB. 248 g of $\\text{Na}_2\\text{O}(s)$ [molar mass = 62 g]\nC. 240 g of $\\text{NaOH}(s)$ [molar mass = 40 g]\nD. 12 g of $\\text{H}_2(g)$ [molar mass = 2 g]\nE. 220 g of $\\text{CO}_2(g)$ [molar mass = 44 g]\nChoose the correct answer from the options below:"
-  },
-  {
-   "number": 63,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "",
-    "",
-    "",
-    ""
-   ],
-   "solutionImage": "s63.webp",
-   "text": "The % yield of ammonia as a function of time in the reaction $\\text{N}_2(g)+3\\text{H}_2(g)\\rightleftharpoons2\\text{NH}_3(g),\\ \\Delta H<0$ at $(P,T_1)$ is given below. If this reaction is conducted at $(P,T_2)$, with $T_2>T_1$, the % yield of ammonia as a function of time is represented by",
-   "figure": "f63.webp",
-   "optionImages": [
-    "o63a.webp",
-    "o63b.webp",
-    "o63c.webp",
-    "o63d.webp"
-   ]
-  },
-  {
-   "number": 64,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "4",
-    "6",
-    "3",
-    "9"
-   ],
-   "solutionImage": "s64.webp",
-   "text": "The number of neutrons present in the more abundant isotope of boron is $x$. Amorphous boron upon heating with air forms a product ($\\text{B}_2\\text{O}_3$), in which the oxidation state of boron is $y$. The value of $x+y$ is"
-  },
-  {
-   "number": 65,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "C",
-   "options": [
-    "C is meso & D is racemic mixture",
-    "C is racemic mixture & D is meso",
-    "Both C and D are racemic mixtures",
-    "Both C and D are meso compounds"
-   ],
-   "solutionImage": "s65.webp",
-   "text": "Correct statement about C and D is\n$$\\text{CH}_3-\\text{C}\\equiv\\text{C}-\\text{CH}_3\\xrightarrow{\\ \\text{H}_2/\\text{Pd-BaSO}_4\\ }A\\xrightarrow{\\ \\text{Br}_2/\\text{CCl}_4\\ }C$$$$\\text{CH}_3-\\text{C}\\equiv\\text{C}-\\text{CH}_3\\xrightarrow{\\ \\text{Na/Liq. NH}_3\\ }B\\xrightarrow{\\ \\text{Br}_2/\\text{H}_2\\text{O}\\ }D$$"
-  },
-  {
-   "number": 66,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "211.6 pm",
-    "$211.6\\pi$ pm",
-    "$52.9\\pi$ pm",
-    "105.8 pm"
-   ],
-   "solutionImage": "s66.webp",
-   "text": "In hydrogen atom, the de Broglie wavelength of an electron in the second Bohr orbit is [Given that Bohr radius, $a_0=52.9\\ \\text{pm}$]"
-  },
-  {
-   "number": 67,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "",
-    "",
-    "",
-    ""
-   ],
-   "solutionImage": "s67.webp",
-   "text": "Which of the following compounds has the most acidic hydrogen?",
-   "optionImages": [
-    "o67a.webp",
-    "o67b.webp",
-    "o67c.webp",
-    "o67d.webp"
-   ]
-  },
-  {
-   "number": 68,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "A",
-   "options": [
-    "$\\text{N}>\\text{O}>\\text{Be}>\\text{B}$",
-    "$\\text{N}>\\text{Be}>\\text{O}>\\text{B}$",
-    "$\\text{Be}>\\text{B}>\\text{N}>\\text{O}$",
-    "$\\text{B}>\\text{Be}>\\text{O}>\\text{N}$"
-   ],
-   "solutionImage": "s68.webp",
-   "text": "The order of the magnitude of first ionisation potentials of Be, B, N and O is"
-  },
-  {
-   "number": 69,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "B",
-   "options": [
-    "-100.5",
-    "-62.5",
-    "-80.3",
-    "-74.9"
-   ],
-   "solutionImage": "s69.webp",
-   "text": "Nitroglycerine (MW 227.1) detonates according to the following equation:\n$$2\\text{C}_3\\text{H}_5(\\text{NO}_3)_3(l)\\rightarrow3\\text{N}_2(g)+\\tfrac{1}{2}\\text{O}_2(g)+6\\text{CO}_2(g)+5\\text{H}_2\\text{O}(g)$$The standard molar enthalpies of formation, $\\Delta H_f^\\circ$, for all the compounds are given below:\n$\\Delta H_f^\\circ[\\text{C}_3\\text{H}_5(\\text{NO}_3)_3(l)]=-364\\ \\text{kJ/mol}$\n$\\Delta H_f^\\circ[\\text{CO}_2(g)]=-393.5\\ \\text{kJ/mol}$\n$\\Delta H_f^\\circ[\\text{H}_2\\text{O}(g)]=-241.8\\ \\text{kJ/mol}$\nThe enthalpy change when 10 g of nitroglycerine is detonated is ______ kJ/mol."
-  },
-  {
-   "number": 70,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "SINGLE",
-   "correct": "D",
-   "options": [
-    "500",
-    "600",
-    "700",
-    "800"
-   ],
-   "solutionImage": "s70.webp",
-   "text": "$29.9\\%\\ (w/w)$ HCl stock solution has a density of $1.25\\ \\text{g mL}^{-1}$. The molecular weight of HCl is $36.5\\ \\text{g mol}^{-1}$. The volume (mL) of stock solution required to prepare a 200 mL solution of 0.4 M HCl is $x\\times10^{-2}$. The value of $x$ nearly is ______"
-  },
-  {
-   "number": 71,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "17",
-   "solutionImage": "s71.webp",
-   "text": "The number of $4d$ electrons present in ruthenium (Ru) is $X$ and in osmium (Os) is $Y$. The value of $(X+Y)$ is ______. Given: atomic number of Ru = 44, atomic number of Os = 76"
-  },
-  {
-   "number": 72,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "13",
-   "solutionImage": "s72.webp",
-   "text": "The pH of the resultant mixture obtained by mixing 10 mL of $0.2\\ \\text{M Ca(OH)}_2$ and 25 mL of 0.1 M HCl is ______. (Given: $\\log(4.28)=0.631$)"
-  },
-  {
-   "number": 73,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "29",
-   "solutionImage": "s73.webp",
-   "text": "The number of sigma bonds present in the major product obtained in the following reaction is",
-   "figure": "f73.webp"
-  },
-  {
-   "number": 74,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "7",
-   "solutionImage": "s74.webp",
-   "text": "The number of structural isomers of alkyne possible for the molecular formula $\\text{C}_6\\text{H}_{10}$ is"
-  },
-  {
-   "number": 75,
-   "subject": "Chemistry",
-   "chapter": "Miscellaneous",
-   "type": "INTEGER",
-   "correct": "50",
-   "solutionImage": "s75.webp",
-   "text": "Given below are the atomic numbers of some group 14 elements. The atomic number of the element with the lowest melting point is: (6, 14, 32, 50 & 82)"
-  }
- ]
+  "format": "puruda-paper",
+  "version": 2,
+  "examTag": "PTS JEE full mock 1",
+  "test": {
+    "title": "JEE MOCK 1",
+    "duration": 180,
+    "marking": "JEE_MAIN",
+    "type": "MOCK",
+    "batchMatch": "\\bmains?\\b",
+    "batchExclude": "adv"
+  },
+  "questions": [
+    {
+      "number": 1,
+      "subject": "Mathematics",
+      "chapter": "Straight Lines",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$119x+102y+125=0$",
+        "$119x+102y=125$",
+        "$119x-102y=125$",
+        "None of these"
+      ],
+      "text": "Equation of a line passing through the point of intersection of the lines $2x-3y+4=0$ and $3x+4y-5=0$ and perpendicular to $6x-7y+3=0$ is",
+      "solution": "The point of intersection of the lines $2x-3y+4=0$ and $3x+4y-5=0$ is $\\left(-\\frac{2}{34},\\frac{22}{17}\\right)$.\nThe slope of the required line, perpendicular to $6x-7y+3=0$, is $-\\frac{7}{6}$.\n$\\therefore$ Equation of the required line:\n$y-\\frac{22}{17}=-\\frac{7}{6}\\left(x+\\frac{2}{34}\\right)$\n$\\Rightarrow \\frac{6(17y-22)}{17}=-\\frac{7(34x+2)}{34}$\n$\\Rightarrow 119x+102y=125$"
+    },
+    {
+      "number": 2,
+      "subject": "Mathematics",
+      "chapter": "Straight Lines",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "16",
+        "27",
+        "36",
+        "48"
+      ],
+      "text": "In an equilateral triangle $PQR$, let the vertex $P$ be at $(3,5)$ and the side $QR$ be along the line $x+y=4$. If the orthocentre of the triangle $PQR$ is $(\\alpha,\\beta)$, then $9(\\alpha+\\beta)$ is equal to:",
+      "solution": "In an equilateral triangle the orthocentre coincides with the centroid.\nFoot of the perpendicular from $P(3,5)$ to $x+y=4$: $D=\\left(3-\\frac{3+5-4}{2},\\,5-\\frac{3+5-4}{2}\\right)=(1,3)$\nThe centroid divides $PD$ in the ratio $2:1$: $(\\alpha,\\beta)=\\left(\\frac{3+2\\cdot1}{3},\\frac{5+2\\cdot3}{3}\\right)=\\left(\\frac{5}{3},\\frac{11}{3}\\right)$\n$9(\\alpha+\\beta)=9\\cdot\\frac{16}{3}=48$"
+    },
+    {
+      "number": 3,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "$9\\sqrt{15}$",
+        "$\\sqrt{30}$",
+        "$8\\sqrt{15}$",
+        "$3\\sqrt{30}$"
+      ],
+      "text": "Let $P$ be the foot of the perpendicular from the point $Q(10,-3,-1)$ on the line $\\dfrac{x-3}{7}=\\dfrac{y-2}{-1}=\\dfrac{z+1}{-2}$. Then the area of the right angled triangle $PQR$, where $R$ is the point $(3,-2,1)$, is",
+      "solution": "Any point on the line: $\\frac{x-3}{7}=\\frac{y-2}{-1}=\\frac{z+1}{-2}=\\lambda \\Rightarrow (7\\lambda+3,\\,-\\lambda+2,\\,-2\\lambda-1)$\nD.r.'s of $QP$: $(7\\lambda-7,\\,-\\lambda+5,\\,-2\\lambda)$\nNow $QP\\perp$ line: $(7\\lambda-7)\\cdot7-(-\\lambda+5)+(2\\lambda)\\cdot2=0$\n$54\\lambda-54=0\\Rightarrow\\lambda=1$\n$\\therefore P=(10,1,-3)$\n$\\overrightarrow{PQ}=-4\\hat{j}+2\\hat{k}$, $\\quad\\overrightarrow{PR}=-7\\hat{i}-3\\hat{j}+4\\hat{k}$\nArea $=\\frac{1}{2}\\left|\\overrightarrow{PQ}\\times\\overrightarrow{PR}\\right|=\\frac{1}{2}\\left|\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\0&-4&2\\\\-7&-3&4\\end{vmatrix}\\right|=3\\sqrt{30}$",
+      "solutionFigure": "sf03.webp"
+    },
+    {
+      "number": 4,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "6",
+        "$5\\sqrt{2}$",
+        "$3\\sqrt{5}$",
+        "$4\\sqrt{3}$"
+      ],
+      "text": "The perpendicular distance of the line $\\dfrac{x-1}{2}=\\dfrac{y+2}{-1}=\\dfrac{z+3}{2}$ from the point $P(2,-10,1)$ is:",
+      "solution": "$\\frac{x-1}{2}=\\frac{y+2}{-1}=\\frac{z+3}{2}=\\lambda$ (let), so $A=(2\\lambda+1,\\,-\\lambda-2,\\,2\\lambda-3)$\n$\\because \\overrightarrow{PA}\\cdot\\vec{n}=0$, where $\\vec{n}=2\\hat{i}-\\hat{j}+2\\hat{k}$\n$\\Rightarrow(2\\lambda-1)2+(-\\lambda+8)(-1)+(2\\lambda-4)2=0$\n$\\Rightarrow 4\\lambda-2+\\lambda-8+4\\lambda-8=0$\n$\\Rightarrow 9\\lambda-18=0\\Rightarrow\\lambda=2$\n$\\therefore A(5,-4,1)$\n$\\therefore AP=\\sqrt{3^2+6^2+0^2}=\\sqrt{45}=3\\sqrt{5}$",
+      "solutionFigure": "sf04.webp"
+    },
+    {
+      "number": 5,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "136",
+        "140",
+        "144",
+        "148"
+      ],
+      "text": "Let a line pass through two distinct points $P(-2,-1,3)$ and $Q$, and be parallel to the vector $3\\hat{i}+2\\hat{j}+2\\hat{k}$. If the distance of the point $Q$ from the point $R(1,3,3)$ is 5, then the square of the area of $\\triangle PQR$ is equal to:",
+      "solution": "$\\overrightarrow{PQ}$ is parallel to $3\\hat{i}+2\\hat{j}+2\\hat{k}$, $R(1,3,3)$\n$\\Rightarrow Q(3\\lambda-2,\\,2\\lambda-1,\\,2\\lambda+3),\\ \\lambda\\in\\mathbb{R}-\\{0\\}$\n$|\\overrightarrow{QR}|=5=\\sqrt{(3\\lambda-3)^2+(2\\lambda-4)^2+(2\\lambda)^2}$\n$\\therefore 17\\lambda^2-34\\lambda+25=25\\Rightarrow\\lambda=2\\quad(\\because\\lambda\\neq0)$\n$\\therefore Q(4,3,7),\\ P(-2,-1,3),\\ R(1,3,3)$\nArea of $\\triangle PQR=\\frac{1}{2}\\left|\\overrightarrow{PQ}\\times\\overrightarrow{PR}\\right|$, with $\\overrightarrow{PQ}=6\\hat{i}+4\\hat{j}+4\\hat{k}$, $\\overrightarrow{PR}=3\\hat{i}+4\\hat{j}$\n$\\frac{1}{2}\\left|\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\6&4&4\\\\3&4&0\\end{vmatrix}\\right|=\\left|-8\\hat{i}+6\\hat{j}+6\\hat{k}\\right|=\\sqrt{136}$\n$\\therefore(\\text{Area})^2=136$"
+    },
+    {
+      "number": 6,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "$\\left(-\\frac{5}{3},-7,1\\right)$",
+        "$\\left(2,3,\\frac{1}{3}\\right)$",
+        "$\\left(\\frac{8}{3},-1,\\frac{1}{3}\\right)$",
+        "$\\left(\\frac{14}{3},-3,\\frac{22}{3}\\right)$"
+      ],
+      "text": "Let $L_1:\\dfrac{x-1}{2}=\\dfrac{y-2}{3}=\\dfrac{z-3}{4}$ and $L_2:\\dfrac{x-2}{3}=\\dfrac{y-4}{4}=\\dfrac{z-5}{5}$ be two lines. Then which of the following points lies on the line of the shortest distance between $L_1$ and $L_2$?",
+      "solution": "$P(2\\lambda+1,\\,3\\lambda+2,\\,4\\lambda+3)$ on $L_1$, $\\quad Q(3\\mu+2,\\,4\\mu+4,\\,5\\mu+5)$ on $L_2$\nD.r.'s of $PQ$: $(3\\mu-2\\lambda+1,\\,4\\mu-3\\lambda+2,\\,5\\mu-4\\lambda+2)$\n$PQ\\perp L_1$: $(3\\mu-2\\lambda+1)2+(4\\mu-3\\lambda+2)3+(5\\mu-4\\lambda+2)4=0\\Rightarrow 38\\mu-29\\lambda+16=0\\quad\\ldots(1)$\n$PQ\\perp L_2$: $(3\\mu-2\\lambda+1)3+(4\\mu-3\\lambda+2)4+(5\\mu-4\\lambda+2)5=0\\Rightarrow 50\\mu-38\\lambda+21=0\\quad\\ldots(2)$\nFrom (1) and (2): $\\lambda=\\frac{1}{3},\\ \\mu=-\\frac{1}{6}$\n$\\therefore P\\left(\\frac{5}{3},3,\\frac{13}{3}\\right)$ and $Q\\left(\\frac{3}{2},\\frac{10}{3},\\frac{25}{6}\\right)$\nLine $PQ$: $\\dfrac{x-\\frac{5}{3}}{1}=\\dfrac{y-3}{-2}=\\dfrac{z-\\frac{13}{3}}{1}$\nThe point $\\left(\\frac{14}{3},-3,\\frac{22}{3}\\right)$ lies on the line $PQ$.",
+      "solutionFigure": "sf06.webp"
+    },
+    {
+      "number": 7,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "69",
+        "9",
+        "$\\sqrt{69}$",
+        "$\\sqrt{99}$"
+      ],
+      "text": "Let $PQR$ be a triangle with $R(-1,4,2)$. Suppose $M(2,1,2)$ is the mid point of $PQ$. The distance of the centroid of $\\triangle PQR$ from the point of intersection of the lines $\\dfrac{x-2}{0}=\\dfrac{y}{2}=\\dfrac{z+3}{-1}$ and $\\dfrac{x-1}{1}=\\dfrac{y+3}{-3}=\\dfrac{z+1}{1}$ is\n[PYQ: JEE Main 2024 · 29 Jan, Shift 1]",
+      "solution": "Centroid $G$ divides $MR$ in the ratio $1:2$ $\\Rightarrow G(1,2,2)$\nPoint of intersection $A$ of the given lines is $(2,-6,0)$.\n$AG=\\sqrt{1^2+8^2+2^2}=\\sqrt{69}$"
+    },
+    {
+      "number": 8,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "$(-1,7,4)$",
+        "$(-1,-7,4)$",
+        "$(1,7,-4)$",
+        "$(1,-7,4)$"
+      ],
+      "text": "Let $L_1:\\vec{r}=(\\hat{i}-\\hat{j}+2\\hat{k})+\\lambda(\\hat{i}-\\hat{j}+2\\hat{k}),\\ \\lambda\\in\\mathbb{R}$, $L_2:\\vec{r}=(\\hat{j}-\\hat{k})+\\mu(3\\hat{i}+\\hat{j}+p\\hat{k}),\\ \\mu\\in\\mathbb{R}$ and $L_3:\\vec{r}=\\delta(\\ell\\hat{i}+m\\hat{j}+n\\hat{k}),\\ \\delta\\in\\mathbb{R}$ be three lines such that $L_1$ is perpendicular to $L_2$ and $L_3$ is perpendicular to both $L_1$ and $L_2$. Then the point which lies on $L_3$ is\n[PYQ: JEE Main 2024 · 30 Jan, Shift 2]",
+      "solution": "$L_1\\perp L_2$ and $L_3\\perp L_1,\\,L_2$\n$L_1\\perp L_2$: $3-1+2p=0\\Rightarrow p=-1$\nDirection of $L_3$: $\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\1&-1&2\\\\3&1&-1\\end{vmatrix}=-\\hat{i}+7\\hat{j}+4\\hat{k}$\n$\\therefore(-\\delta,7\\delta,4\\delta)$ lies on $L_3$. For $\\delta=1$ the point is $(-1,7,4)$."
+    },
+    {
+      "number": 9,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$\\frac{1}{2}\\sqrt{410}$",
+        "$\\frac{1}{2}\\sqrt{474}$",
+        "$\\frac{1}{2}\\sqrt{586}$",
+        "$\\frac{1}{2}\\sqrt{306}$"
+      ],
+      "text": "Let $A(2,3,5)$ and $C(-3,4,-2)$ be opposite vertices of a parallelogram $ABCD$. If the diagonal $\\overrightarrow{BD}=\\hat{i}+2\\hat{j}+3\\hat{k}$, then the area of the parallelogram is equal to\n[PYQ: JEE Main 2024 · 30 Jan, Shift 1]",
+      "solution": "$\\overrightarrow{AC}=-5\\hat{i}+\\hat{j}-7\\hat{k}$, $\\overrightarrow{BD}=\\hat{i}+2\\hat{j}+3\\hat{k}$\nArea $=\\frac{1}{2}\\left|\\overrightarrow{AC}\\times\\overrightarrow{BD}\\right|=\\frac{1}{2}\\left|\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\5&-1&7\\\\1&2&3\\end{vmatrix}\\right|$\n$=\\frac{1}{2}\\left|-17\\hat{i}-8\\hat{j}+11\\hat{k}\\right|=\\frac{1}{2}\\sqrt{474}$"
+    },
+    {
+      "number": 10,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "0",
+        "$2\\sqrt{3}$",
+        "$3\\sqrt{3}$",
+        "$-2\\sqrt{3}$"
+      ],
+      "text": "If the shortest distance between the lines $\\dfrac{x-\\lambda}{-2}=\\dfrac{y-2}{1}=\\dfrac{z-1}{1}$ and $\\dfrac{x-\\sqrt{3}}{1}=\\dfrac{y-1}{-2}=\\dfrac{z-2}{1}$ is 1, then the sum of all possible values of $\\lambda$ is:\n[PYQ: JEE Main 2024 · 01 Feb, Shift 1]",
+      "solution": "Points on the lines $L_1$ and $L_2$: $(\\lambda,2,1)$ and $(\\sqrt{3},1,2)$\nS.D. $=\\left|\\dfrac{\\begin{vmatrix}\\sqrt{3}-\\lambda&-1&1\\\\-2&1&1\\\\1&-2&1\\end{vmatrix}}{\\left|\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\-2&1&1\\\\1&-2&1\\end{vmatrix}\\right|}\\right|=\\left|\\dfrac{3(\\sqrt{3}-\\lambda)}{3\\sqrt{3}}\\right|$\n$1=\\left|\\dfrac{\\sqrt{3}-\\lambda}{\\sqrt{3}}\\right|\\Rightarrow\\lambda=0,\\ \\lambda=2\\sqrt{3}$\nSum of all possible values of $\\lambda=2\\sqrt{3}$"
+    },
+    {
+      "number": 11,
+      "subject": "Mathematics",
+      "chapter": "Straight Lines",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "10",
+        "5",
+        "12",
+        "8"
+      ],
+      "text": "Let $\\alpha,\\beta,\\gamma,\\delta\\in\\mathbb{Z}$ and let $A(\\alpha,\\beta)$, $B(1,0)$, $C(\\gamma,\\delta)$ and $D(1,2)$ be the vertices of a parallelogram $ABCD$. If $AB=\\sqrt{10}$ and the points $A$ and $C$ lie on the line $3y=2x+1$, then $2(\\alpha+\\beta+\\gamma+\\delta)$ is equal to\n[PYQ: JEE Main 2024 · 31 Jan, Shift 1]",
+      "solution": "Let $E$ be the mid point of the diagonals $AC$ and $BD$.\n$\\frac{\\alpha+\\gamma}{2}=\\frac{1+1}{2}$ and $\\frac{\\beta+\\delta}{2}=\\frac{2+0}{2}$\n$\\Rightarrow\\alpha+\\gamma=2,\\ \\beta+\\delta=2$\n$2(\\alpha+\\beta+\\gamma+\\delta)=2(2+2)=8$",
+      "solutionFigure": "sf11.webp"
+    },
+    {
+      "number": 12,
+      "subject": "Mathematics",
+      "chapter": "Three Dimensional Geometry",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "5",
+        "8",
+        "7",
+        "10"
+      ],
+      "text": "If the shortest distance between the lines $\\dfrac{x-4}{1}=\\dfrac{y+1}{2}=\\dfrac{z}{-3}$ and $\\dfrac{x-\\lambda}{2}=\\dfrac{y+1}{4}=\\dfrac{z-2}{-5}$ is $\\dfrac{6}{\\sqrt{5}}$, then the sum of all possible values of $\\lambda$ is:\n[PYQ: JEE Main 2024 · 27 Jan, Shift 1]",
+      "solution": "$\\dfrac{x-4}{1}=\\dfrac{y+1}{2}=\\dfrac{z}{-3}$ and $\\dfrac{x-\\lambda}{2}=\\dfrac{y+1}{4}=\\dfrac{z-2}{-5}$\nShortest distance $=\\left|\\dfrac{(\\vec{a}-\\vec{b})\\cdot(\\vec{d}_1\\times\\vec{d}_2)}{|\\vec{d}_1\\times\\vec{d}_2|}\\right|=\\left|\\dfrac{\\begin{vmatrix}\\lambda-4&0&2\\\\1&2&-3\\\\2&4&-5\\end{vmatrix}}{\\left|\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\1&2&-3\\\\2&4&-5\\end{vmatrix}\\right|}\\right|$\n$=\\left|\\dfrac{(\\lambda-4)(-10+12)-0+2(4-4)}{|2\\hat{i}-\\hat{j}+0\\hat{k}|}\\right|$\n$\\dfrac{6}{\\sqrt{5}}=\\left|\\dfrac{2(\\lambda-4)}{\\sqrt{5}}\\right|\\Rightarrow3=|\\lambda-4|\\Rightarrow\\lambda-4=\\pm3\\Rightarrow\\lambda=7,\\,1$\nSum of all possible values of $\\lambda=8$"
+    },
+    {
+      "number": 13,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "-2",
+        "1",
+        "-1",
+        "$\\frac{5}{4}$"
+      ],
+      "text": "The product of all possible values of $\\alpha$, for which $\\displaystyle\\lim_{x\\to0}\\left(\\frac{1-\\cos(\\alpha x)\\cos((\\alpha+1)x)\\cos((\\alpha+2)x)}{\\sin^2((\\alpha+1)x)}\\right)=2$, is:",
+      "solution": "For small $x$: $\\cos\\theta\\approx1-\\frac{\\theta^2}{2}$, so $1-\\cos(\\alpha x)\\cos((\\alpha+1)x)\\cos((\\alpha+2)x)\\approx\\frac{x^2}{2}\\left[\\alpha^2+(\\alpha+1)^2+(\\alpha+2)^2\\right]$\nand $\\sin^2((\\alpha+1)x)\\approx(\\alpha+1)^2x^2$.\n$\\therefore\\dfrac{\\alpha^2+(\\alpha+1)^2+(\\alpha+2)^2}{2(\\alpha+1)^2}=2\\Rightarrow3\\alpha^2+6\\alpha+5=4\\alpha^2+8\\alpha+4\\Rightarrow\\alpha^2+2\\alpha-1=0$\nProduct of the values of $\\alpha=-1$"
+    },
+    {
+      "number": 14,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "5",
+        "3",
+        "7",
+        "9"
+      ],
+      "text": "If $\\displaystyle\\lim_{x\\to0}\\frac{e^{(a-1)x}+2\\cos bx+(c-2)e^{-x}}{x\\cos x-\\log_e(1+x)}=2$, then $a^2+b^2+c^2$ is equal to:",
+      "solution": "$\\displaystyle\\lim_{x\\to0}\\frac{\\left(1+(a-1)x+\\frac{(a-1)^2x^2}{2!}\\right)+2\\left(1-\\frac{b^2x^2}{2!}\\right)+(c-2)\\left(1-x+\\frac{x^2}{2!}\\right)}{x\\left(1-\\frac{x^2}{2!}\\right)-\\left(x-\\frac{x^2}{2}+\\ldots\\right)}=2$\n$\\displaystyle\\lim_{x\\to0}\\frac{(1+2+c-2)+x(a-1-c+2)+x^2\\left(\\frac{(a-1)^2}{2}-b^2+\\frac{c-2}{2}\\right)}{\\frac{x^2}{2}-\\frac{x^3}{2!}+\\ldots}=2$\nFor this: $c+1=0\\Rightarrow c=-1$; $\\ a-c=-1\\Rightarrow a=-2$\nand $\\frac{(a-1)^2}{2}-b^2+\\frac{c-2}{2}=1\\Rightarrow\\frac{9}{2}-b^2-\\frac{3}{2}=1\\Rightarrow b^2=2$\n$a^2+b^2+c^2=4+2+1=7$"
+    },
+    {
+      "number": 15,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "1",
+        "9",
+        "2",
+        "18"
+      ],
+      "text": "Let $f:\\mathbb{R}\\to(0,\\infty)$ be a twice differentiable function such that $f(3)=18$, $f'(3)=0$ and $f''(3)=4$. Then $\\displaystyle\\lim_{x\\to1}\\left(\\log_e\\left(\\frac{f(2+x)}{f(3)}\\right)^{\\frac{18}{(x-1)^2}}\\right)$ is equal to:",
+      "solution": "Let $T=\\displaystyle\\lim_{x\\to1}\\left(\\frac{f(x+2)}{f(3)}\\right)^{\\frac{18}{(x-1)^2}}$; $1^\\infty$ form\n$\\Rightarrow T=e^{\\lim_{x\\to1}\\frac{18}{(x-1)^2}\\left(\\frac{f(x+2)-f(3)}{f(3)}\\right)}=e^{\\lim_{x\\to1}\\frac{f(x+2)-f(3)}{(x-1)^2}}$ (since $f(3)=18$); $\\frac{0}{0}$ form, apply L'Hôpital\n$\\Rightarrow T=e^{\\lim_{x\\to1}\\frac{f'(x+2)}{2(x-1)}}$; $\\frac{0}{0}$ form, apply L'Hôpital\n$\\Rightarrow T=e^{\\lim_{x\\to1}\\frac{f''(x+2)}{2}}=e^{\\frac{4}{2}}=e^2$\n$\\Rightarrow\\log_eT=2$"
+    },
+    {
+      "number": 16,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "7",
+        "4",
+        "6",
+        "-1"
+      ],
+      "text": "For $\\alpha,\\beta,\\gamma\\in\\mathbb{R}$, if $\\displaystyle\\lim_{x\\to0}\\frac{x^2\\sin\\alpha x+(\\gamma-1)e^{x^2}}{\\sin 2x-\\beta x}=3$, then $\\beta+\\gamma-\\alpha$ is equal to:",
+      "solution": "$\\displaystyle\\lim_{x\\to0}\\frac{x^2(\\alpha x)+(\\gamma-1)\\left(1+x^2+\\ldots\\right)}{2x-\\frac{8x^3}{6}-\\beta x}=3$\n$\\displaystyle\\lim_{x\\to0}\\frac{(\\gamma-1)+(\\gamma-1)x^2+\\alpha x^3}{(2-\\beta)x-\\frac{4}{3}x^3}=3$\nFor a finite limit: $\\gamma=1$, $\\beta=2$, and then $\\dfrac{\\alpha}{-\\frac{4}{3}}=3\\Rightarrow\\alpha=-4$\n$\\beta+\\gamma-\\alpha=2+1+4=7$"
+    },
+    {
+      "number": 17,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "$\\frac{1}{2}$",
+        "0",
+        "$\\frac{3}{4}$",
+        "-1"
+      ],
+      "text": "If $\\displaystyle\\lim_{x\\to0}\\frac{\\cos(2x)+a\\cos(4x)-b}{x^4}$ is finite, then $(a+b)$ is equal to:",
+      "solution": "$\\displaystyle\\lim_{x\\to0}\\frac{\\cos2x+a\\cos4x-b}{x^4}$ is finite.\n$L=\\dfrac{\\left\\{1-\\frac{(2x)^2}{2!}+\\frac{(2x)^4}{4!}-\\ldots\\right\\}+a\\left\\{1-\\frac{(4x)^2}{2!}+\\frac{(4x)^4}{4!}-\\ldots\\right\\}-b}{x^4}$\n$L=\\dfrac{(1+a-b)-x^2(2+8a)+x^4\\left(\\frac{2}{3}+\\frac{32}{3}a\\right)+\\ldots}{x^4}$\n$\\therefore1+a-b=0$ and $2+8a=0\\Rightarrow a=-\\frac{1}{4}$\n$b=a+1=-\\frac{1}{4}+1=\\frac{3}{4}$\n$\\therefore a+b=-\\frac{1}{4}+\\frac{3}{4}=\\frac{1}{2}$"
+    },
+    {
+      "number": 18,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "2",
+        "-3",
+        "3",
+        "-2"
+      ],
+      "text": "Let $f:\\mathbb{R}\\to\\mathbb{R}$ be a twice differentiable function such that $(\\sin x\\cos y)\\big(f(2x+2y)-f(2x-2y)\\big)=(\\cos x\\sin y)\\big(f(2x+2y)+f(2x-2y)\\big)$, for all $x,y\\in\\mathbb{R}$. If $f'(0)=\\frac{1}{2}$, then the value of $24f''\\left(\\frac{5\\pi}{3}\\right)$ is:",
+      "solution": "$(\\sin x\\cos y)\\big(f(2x+2y)-f(2x-2y)\\big)=(\\cos x\\sin y)\\big(f(2x+2y)+f(2x-2y)\\big)$\n$\\Rightarrow f(2x+2y)\\sin(x-y)=f(2x-2y)\\sin(x+y)$\n$\\Rightarrow\\dfrac{f(2x+2y)}{\\sin(x+y)}=\\dfrac{f(2x-2y)}{\\sin(x-y)}$\nPut $2x+2y=m$, $2x-2y=n$: $\\dfrac{f(m)}{\\sin\\frac{m}{2}}=\\dfrac{f(n)}{\\sin\\frac{n}{2}}=K$\n$\\Rightarrow f(x)=K\\sin\\frac{x}{2}$, $\\quad f'(x)=\\frac{K}{2}\\cos\\frac{x}{2}$\nPut $x=0$: $\\frac{1}{2}=\\frac{K}{2}\\Rightarrow K=1$\n$f''(x)=-\\frac{1}{4}\\sin\\frac{x}{2}$\n$24f''\\left(\\frac{5\\pi}{3}\\right)=24\\left(-\\frac{1}{4}\\sin\\frac{5\\pi}{6}\\right)=-\\frac{24}{8}=-3$"
+    },
+    {
+      "number": 19,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "0",
+        "$\\frac{1}{2\\sqrt{5}}$",
+        "$\\frac{1}{\\sqrt{15}}$",
+        "$-\\frac{1}{2\\sqrt{5}}$"
+      ],
+      "text": "$\\displaystyle\\lim_{x\\to0}\\operatorname{cosec}x\\left(\\sqrt{2\\cos^2x+3\\cos x}-\\sqrt{\\cos^2x+\\sin x+4}\\right)$ is",
+      "solution": "$\\displaystyle\\lim_{x\\to0}\\operatorname{cosec}x\\left(\\sqrt{2\\cos^2x+3\\cos x}-\\sqrt{\\cos^2x+\\sin x+4}\\right)$\n$=\\displaystyle\\lim_{x\\to0}\\frac{1}{\\sin x}\\cdot\\frac{(\\cos^2x+3\\cos x-4)-\\sin x}{\\sqrt{2\\cos^2x+3\\cos x}+\\sqrt{\\cos^2x+\\sin x+4}}$\n$=\\displaystyle\\lim_{x\\to0}\\frac{(\\cos x+4)(\\cos x-1)-\\sin x}{\\sin x\\left(\\sqrt{2\\cos^2x+3\\cos x}+\\sqrt{\\cos^2x+\\sin x+4}\\right)}$\n$=\\displaystyle\\lim_{x\\to0}\\frac{-2\\sin^2\\frac{x}{2}(\\cos x+4)-2\\sin\\frac{x}{2}\\cos\\frac{x}{2}}{2\\sin\\frac{x}{2}\\cos\\frac{x}{2}\\left(\\sqrt{2\\cos^2x+3\\cos x}+\\sqrt{\\cos^2x+\\sin x+4}\\right)}$\n$=\\displaystyle\\lim_{x\\to0}\\frac{-\\left(\\sin\\frac{x}{2}(\\cos x+4)+\\cos\\frac{x}{2}\\right)}{\\cos\\frac{x}{2}\\left(\\sqrt{2\\cos^2x+3\\cos x}+\\sqrt{\\cos^2x+\\sin x+4}\\right)}=\\frac{-1}{\\sqrt{5}+\\sqrt{5}}=-\\frac{1}{2\\sqrt{5}}$"
+    },
+    {
+      "number": 20,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "$\\frac{2}{\\sqrt{3e}}$",
+        "$\\frac{2e}{\\sqrt{3}}$",
+        "$\\frac{2e}{3}$",
+        "$\\frac{2}{3\\sqrt{e}}$"
+      ],
+      "text": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{(2x^2-3x+5)(3x-1)^{\\frac{x}{2}}}{(3x^2+5x+4)\\sqrt{(3x+2)^x}}$ is equal to:",
+      "solution": "$\\displaystyle\\lim_{x\\to\\infty}\\frac{\\left(2-\\frac{3}{x}+\\frac{5}{x^2}\\right)\\left(1-\\frac{1}{3x}\\right)^{x/2}}{\\left(3+\\frac{5}{x}+\\frac{4}{x^2}\\right)\\left(1+\\frac{2}{3x}\\right)^{x/2}}$\n$=\\displaystyle\\lim_{x\\to\\infty}\\frac{2}{3}\\cdot\\frac{e^{\\frac{x}{2}\\left(1-\\frac{1}{3x}-1\\right)}}{e^{\\frac{x}{2}\\left(1+\\frac{2}{3x}-1\\right)}}=\\frac{2}{3}\\cdot\\frac{e^{-1/6}}{e^{1/3}}=\\frac{2}{3}e^{-\\frac{1}{2}}=\\frac{2}{3\\sqrt{e}}$"
+    },
+    {
+      "number": 21,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "INTEGER",
+      "correct": "11",
+      "text": "Let the quadratic curve passing through the point $(-1,0)$ and touching the line $y=x$ at $(1,1)$ be $y=f(x)$. Then the $x$-intercept of the normal to the curve at the point $(a,a+1)$ in the first quadrant is",
+      "solution": "Using the given conditions, $y=\\dfrac{(x+1)^2}{4}$.\n$a+1=\\dfrac{(a+1)^2}{4}\\Rightarrow a=3$, so the point is $(3,4)$.\n$m_T=\\dfrac{x+1}{2}=2\\Rightarrow m_N=-\\dfrac{1}{2}$\nNormal: $y-4=-\\frac{1}{2}(x-3)$. Putting $y=0$: $x=11$."
+    },
+    {
+      "number": 22,
+      "subject": "Mathematics",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "6",
+      "text": "The number of integral values of $x$ for which the function $\\sqrt{7x-x^2-6}$ is real is",
+      "solution": "For the function to be real: $7x-x^2-6\\ge0\\Rightarrow x^2-7x+6\\le0\\Rightarrow(x-1)(x-6)\\le0$\n$\\therefore x\\in[1,6]$\n$\\therefore$ The number of integer values of $x$ is 6."
+    },
+    {
+      "number": 23,
+      "subject": "Mathematics",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "2",
+      "text": "If $S=\\{a\\in\\mathbb{R}:|2a-1|=3[a]+2\\{a\\}\\}$, where $[t]$ denotes the greatest integer less than or equal to $t$ and $\\{t\\}$ represents the fractional part of $t$, then $8\\sum_{a\\in S}a$ is equal to",
+      "solution": "$|2a-1|=3[a]+2\\{a\\}=3[a]+2(a-[a])\\Rightarrow|2a-1|=[a]+2a$\nCase (i): $a\\ge\\frac{1}{2}$: $2a-1=[a]+2a\\Rightarrow[a]=-1\\Rightarrow a\\in[-1,0)$. Rejected.\nCase (ii): $a<\\frac{1}{2}$: $-2a+1=[a]+2a$. Let $a=I+f$: $-2(I+f)+1=I+2I+2f\\Rightarrow I=0,\\ f=\\frac{1}{4}\\Rightarrow a=\\frac{1}{4}$\n$\\therefore8\\displaystyle\\sum_{a\\in S}a=8\\cdot\\frac{1}{4}=2$"
+    },
+    {
+      "number": 24,
+      "subject": "Mathematics",
+      "chapter": "Limits And Derivatives",
+      "type": "INTEGER",
+      "correct": "4",
+      "text": "Let $f(x)$ be a continuous and thrice differentiable function in $\\mathbb{R}$ and given four statements\nS1: If $f(x)$ has a local maximum at $x=a$, then $f''(a)<0$\nS2: If $f''(a)<0$ then $f(x)$ has a local maximum at $x=a$\nS3: If $f''(a)=0$ then $f(x)$ has neither local maximum nor local minimum at $x=a$\nS4: If $f(x)$ has neither local maximum nor local minimum at $x=a$, then $f'(a)\\neq0$\nThen how many of the given four statements is / are INCORRECT?",
+      "solution": "Each statement fails for a suitable function:\nS1: $f(x)=-x^4$ has a local maximum at $x=0$, but $f''(0)=0$.\nS2: $f(x)=-x^2+x$ has $f''(0)<0$, but $x=0$ is not a local maximum ($f'(0)\\neq0$).\nS3: $f(x)=(x-1)^4$ has $f''(1)=0$, but $x=1$ is a local minimum.\nS4: $f(x)=x^3$ has neither at $x=0$, but $f'(0)=0$.\nSo all 4 statements are incorrect."
+    },
+    {
+      "number": 25,
+      "subject": "Mathematics",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "506",
+      "text": "If $M(r)=\\sin^r\\theta+\\cos^r\\theta$, then the maximum value of $\\left|\\dfrac{M(2025)-M(2023)}{M(2021)}\\right|(2024)$ is\nNote: $|\\cdot|$ denotes the absolute value of a real number.",
+      "solution": "$\\left|\\dfrac{M(2025)-M(2023)}{M(2021)}\\right|=\\left|\\dfrac{(\\sin^{2025}\\theta+\\cos^{2025}\\theta)-(\\sin^{2023}\\theta+\\cos^{2023}\\theta)}{\\sin^{2021}\\theta+\\cos^{2021}\\theta}\\right|$\n$=\\left|\\dfrac{\\sin^{2023}\\theta(\\sin^2\\theta-1)+\\cos^{2023}\\theta(\\cos^2\\theta-1)}{\\sin^{2021}\\theta+\\cos^{2021}\\theta}\\right|=\\left|\\dfrac{-\\sin^{2023}\\theta\\cos^2\\theta-\\cos^{2023}\\theta\\sin^2\\theta}{\\sin^{2021}\\theta+\\cos^{2021}\\theta}\\right|$\n$=\\left|\\dfrac{-\\sin^2\\theta\\cos^2\\theta\\left(\\sin^{2021}\\theta+\\cos^{2021}\\theta\\right)}{\\sin^{2021}\\theta+\\cos^{2021}\\theta}\\right|=\\left|-\\frac{1}{4}\\sin^2(2\\theta)\\right|\\le\\frac{1}{4}$\n$\\therefore2024\\left|\\dfrac{M(2025)-M(2023)}{M(2021)}\\right|\\le\\dfrac{2024}{4}=506$"
+    },
+    {
+      "number": 26,
+      "subject": "Physics",
+      "chapter": "Units And Measurement",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "$\\frac{R}{\\sqrt{LC}}$",
+        "$\\frac{R}{LC}$",
+        "$\\frac{C}{\\sqrt{LR}}$",
+        "$\\frac{1}{R}\\sqrt{\\frac{L}{C}}$"
+      ],
+      "text": "$L$, $C$ and $R$ represent physical quantities inductance, capacitance and resistance respectively. The dimensional formula $ML^2T^{-4}A^{-2}$ corresponds to ______.",
+      "solution": "$[R]=ML^2T^{-3}A^{-2}$, and $\\frac{L}{R}$ and $RC$ both have the dimension of time, so $[\\sqrt{LC}]=T$.\n$\\left[\\dfrac{R}{\\sqrt{LC}}\\right]=\\dfrac{ML^2T^{-3}A^{-2}}{T}=ML^2T^{-4}A^{-2}$"
+    },
+    {
+      "number": 27,
+      "subject": "Physics",
+      "chapter": "Thermal Properties Of Matter",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "$89^\\circ\\text{C}$ and $73^\\circ\\text{C}$ respectively",
+        "$80^\\circ\\text{C}$ and $60^\\circ\\text{C}$ respectively",
+        "$80^\\circ\\text{C}$ and $70^\\circ\\text{C}$ respectively",
+        "$60^\\circ\\text{C}$ and $45^\\circ\\text{C}$ respectively"
+      ],
+      "text": "Rods x and y of equal dimensions but of different materials are joined as shown in figure. Temperatures of end points $A$ and $F$ are maintained at $100^\\circ\\text{C}$ and $40^\\circ\\text{C}$ respectively. Given the thermal conductivity of rod x is three times that of rod y, the temperatures at junction points $B$ and $E$ are (close to):",
+      "figure": "f27.webp",
+      "solution": "Let $R=\\dfrac{\\ell}{3KA}$ be the thermal resistance of rod x (rod y: $3R$). The network reduces to a single resistance $\\dfrac{11R}{2}$ between A and F.\n$H=\\dfrac{100-40}{11R/2}\\quad\\ldots(1)$, $\\quad H=\\dfrac{100-T_B}{R}\\quad\\ldots(2)$, $\\quad H=\\dfrac{T_E-40}{3R}\\quad\\ldots(3)$\nFrom (1) and (2): $120=1100-11T_B\\Rightarrow T_B\\approx89^\\circ\\text{C}$\nFrom (1) and (3): $T_E=40+\\frac{360}{11}\\approx73^\\circ\\text{C}$",
+      "solutionFigure": "sf27.webp"
+    },
+    {
+      "number": 28,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "2.0",
+        "1.0",
+        "3.0",
+        "1.5"
+      ],
+      "text": "A small metallic sphere of diameter 2 mm and density $10.5\\ \\text{g/cm}^3$ is dropped in glycerine having viscosity 10 Poise and density $1.5\\ \\text{g/cm}^3$ respectively. The terminal velocity attained by the sphere is ______ cm/s. (Take $\\pi=\\frac{22}{7}$ and $g=10\\ \\text{m/s}^2$)\n[PYQ: JEE Main 2026 · 23 Jan, Shift 2]",
+      "solution": "$V_T=\\dfrac{2r^2g}{9\\eta}(\\rho_b-\\rho_\\ell)$\n$V_T=\\dfrac{2}{9}\\cdot\\dfrac{(0.1)^2\\times1000}{10}(10.5-1.5)$ (CGS units, $g=1000\\ \\text{cm/s}^2$)\n$V_T=2\\ \\text{cm/s}$"
+    },
+    {
+      "number": 29,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "4E",
+        "2E",
+        "3E",
+        "$\\frac{4}{3}$E"
+      ],
+      "text": "Two blocks with masses 100 g and 200 g are attached to the ends of springs A and B as shown in figure. The energy stored in A is E. The energy stored in B, when spring constants $k_A$, $k_B$ of A and B respectively satisfy the relation $4k_A=3k_B$, is:\n[PYQ: JEE Main 2026 · 23 Jan, Shift 1]",
+      "figure": "f29.webp",
+      "solution": "For equilibrium $kx=mg$, so $U=\\frac{1}{2}kx^2=\\frac{1}{2}\\dfrac{m^2g^2}{k}\\Rightarrow U\\propto\\dfrac{m^2}{k}$\n$\\dfrac{U_A}{U_B}=\\left(\\dfrac{m_A}{m_B}\\right)^2\\dfrac{k_B}{k_A}=\\left(\\frac{1}{2}\\right)^2\\left(\\frac{4}{3}\\right)=\\frac{1}{3}$\n$\\dfrac{E}{U_B}=\\frac{1}{3}\\Rightarrow U_B=3E$"
+    },
+    {
+      "number": 30,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$y=x-5x^2$",
+        "$y=2x-5x^2$",
+        "$4y=2x-5x^2$",
+        "$4y=2x-25x^2$"
+      ],
+      "text": "A projectile is given an initial velocity of $(\\hat{i}+2\\hat{j})\\ \\text{m/s}$, where $\\hat{i}$ is along the ground and $\\hat{j}$ is along the vertical. If $g=10\\ \\text{m/s}^2$, the equation of its trajectory is:",
+      "solution": "$u_x=1\\ \\text{m/s}$, $u_y=2\\ \\text{m/s}$: $x=t$, $y=2t-\\frac{1}{2}(10)t^2$\nEliminating $t$: $y=2x-5x^2$"
+    },
+    {
+      "number": 31,
+      "subject": "Physics",
+      "chapter": "Kinetic Theory Of Gas",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "Statement-I is false but Statement-II is true",
+        "Statement-I is true but Statement-II is false",
+        "Both Statement-I and Statement-II are false",
+        "Both Statement-I and Statement-II are true"
+      ],
+      "text": "Given below are two statements:\nStatement-I: The mean free path of gas molecules is inversely proportional to the square of molecular diameter.\nStatement-II: Average kinetic energy of gas molecules is directly proportional to the absolute temperature of gas.\nIn the light of the above statements, choose the correct answer from the options given below:",
+      "solution": "Mean free path: $\\lambda=\\dfrac{RT}{\\sqrt{2}\\pi d^2N_AP}\\Rightarrow\\lambda\\propto\\dfrac{1}{d^2}$\nAverage kinetic energy: $K=\\frac{f}{2}nRT\\Rightarrow K\\propto T$\nBoth statements are true."
+    },
+    {
+      "number": 32,
+      "subject": "Physics",
+      "chapter": "Thermal Properties Of Matter",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "A and D only",
+        "B and D only",
+        "A and E only",
+        "A and C only"
+      ],
+      "text": "Heat energy of 184 kJ is given to ice of mass 600 g at $-12^\\circ\\text{C}$. Specific heat of ice is $2222.3\\ \\text{J kg}^{-1}\\,{}^\\circ\\text{C}^{-1}$ and latent heat of ice is $336\\ \\text{kJ kg}^{-1}$.\n(A) Final temperature of the system will be $0^\\circ\\text{C}$\n(B) Final temperature of the system will be greater than $0^\\circ\\text{C}$\n(C) The final system will have a mixture of ice and water in the ratio of $5:1$\n(D) The final system will have a mixture of ice and water in the ratio of $1:5$\n(E) The final system will have water only\nChoose the correct answer from the options given below:",
+      "solution": "Given $\\Delta Q=184\\times10^3\\ \\text{J}$, $m=0.600\\ \\text{kg}$ at $-12^\\circ\\text{C}$, $s=2222.3\\ \\text{J/kg}^\\circ\\text{C}$, $L=336\\times10^3\\ \\text{J/kg}$\nHeat to warm the ice from $-12^\\circ\\text{C}$ to $0^\\circ\\text{C}$: $Q_1=0.600\\times2222.3\\times12=16000.56\\ \\text{J}$\nRemaining: $184000-16000.56=167999.44\\ \\text{J}$\nTo melt all the ice: $Q_2=0.600\\times336000=201600\\ \\text{J}$ (more than is available)\n$\\therefore$ Not all the ice melts, and the final temperature is $0^\\circ\\text{C}$.\nIce melted: $m=\\dfrac{167999.44}{336000}=0.4999\\ \\text{kg}$ (water); ice left $=0.6-0.4999=0.1001\\ \\text{kg}$\n$\\therefore$ Ice : water $=0.1001:0.4999\\approx1:5$"
+    },
+    {
+      "number": 33,
+      "subject": "Physics",
+      "chapter": "Oscillations",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "(C) and (D)",
+        "only (C)",
+        "(B) and (C)",
+        "only (B)"
+      ],
+      "text": "For a body executing S.H.M.:\n(A) Potential energy is always equal to its K.E.\n(B) Average potential and kinetic energy over any given time interval are always equal\n(C) Sum of the kinetic and potential energy at any point of time is constant\n(D) Average K.E. in one time period is equal to average potential energy in one time period\nChoose the most appropriate option from the options given below:",
+      "solution": "Spring force is conservative, so the total mechanical energy is constant. Also the average values of kinetic and potential energy over a time period are equal:\n$\\langle K.E.\\rangle=\\langle P.E.\\rangle=\\frac{1}{4}kA^2$"
+    },
+    {
+      "number": 34,
+      "subject": "Physics",
+      "chapter": "Units And Measurement",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "(A)-(ii), (B)-(iv), (C)-(i), (D)-(ii)",
+        "(A)-(ii), (B)-(i), (C)-(iv), (D)-(iii)",
+        "(A)-(iii), (B)-(ii), (C)-(iv), (D)-(i)",
+        "(A)-(iii), (B)-(i), (C)-(iv), (D)-(ii)"
+      ],
+      "text": "Match List-I with List-II\n$$\\begin{array}{|c|l|c|l|}\\hline & \\textbf{List-I} & & \\textbf{List-II}\\\\\\hline \\text{A} & \\text{Magnetic Induction} & \\text{I} & ML^2T^{-2}A^{-1}\\\\\\hline \\text{B} & \\text{Magnetic Flux} & \\text{II} & M^0L^{-1}A\\\\\\hline \\text{C} & \\text{Magnetic Permeability} & \\text{III} & MT^{-2}A^{-1}\\\\\\hline \\text{D} & \\text{Magnetization} & \\text{IV} & MLT^{-2}A^{-2}\\\\\\hline\\end{array}$$\nChoose the most appropriate answer from the options given below:",
+      "solution": "(A) Magnetic induction: $F=BIL\\Rightarrow[B]=\\dfrac{[MLT^{-2}]}{[A][L]}=MT^{-2}A^{-1}$ (III)\n(B) Magnetic flux $=BA\\cos\\theta\\Rightarrow[MT^{-2}A^{-1}][L^2]=ML^2T^{-2}A^{-1}$ (I)\n(C) Magnetic permeability $=MLT^{-2}A^{-2}$ (IV)\n(D) Magnetization $=M^0L^{-1}A$ (II)"
+    },
+    {
+      "number": 35,
+      "subject": "Physics",
+      "chapter": "Kinetic Theory Of Gas",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "62 J",
+        "104 J",
+        "125 J",
+        "208 J"
+      ],
+      "text": "Two moles of ideal helium gas are in a rubber balloon at $30^\\circ\\text{C}$. The balloon is fully expandable and can be assumed to require no energy in its expansion. The temperature of the gas in the balloon is slowly changed to $35^\\circ\\text{C}$. The amount of heat required in raising the temperature is nearly (take $R=8.31\\ \\text{J/mol K}$)",
+      "solution": "The balloon expands freely, so the gas is heated at constant pressure.\n$\\Delta Q=nC_p\\Delta T=2\\left(\\frac{3}{2}R+R\\right)\\Delta T=2\\times\\frac{5}{2}\\times8.31\\times5\\approx208\\ \\text{J}$"
+    },
+    {
+      "number": 36,
+      "subject": "Physics",
+      "chapter": "Units And Measurement",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$(2.0\\pm0.9)\\times10^{11}\\ \\text{N m}^{-2}$",
+        "$(2.0\\pm0.2)\\times10^{11}\\ \\text{N m}^{-2}$",
+        "$(2.0\\pm0.07)\\times10^{11}\\ \\text{N m}^{-2}$",
+        "$(3.0\\pm0.05)\\times10^{11}\\ \\text{N m}^{-2}$"
+      ],
+      "text": "A student performs an experiment to determine the Young's modulus of a wire, exactly 2 m long, by Searle's method. In a particular reading, the student measures the extension in the length of the wire to be 0.8 mm with an uncertainty of $\\pm0.05$ mm at a load of exactly 1.0 kg. The student also measures the diameter of the wire to be 0.4 mm with an uncertainty of $\\pm0.01$ mm. Take $g=10.0\\ \\text{m s}^{-2}$ (exact). The Young's modulus obtained from the reading is",
+      "solution": "Young's modulus $Y=\\dfrac{FL}{A\\,\\Delta l}=\\dfrac{4mgL}{\\pi d^2\\,\\Delta l}=\\dfrac{4(1.0\\times10.0)(2)}{\\pi(0.4\\times10^{-3})^2(0.8\\times10^{-3})}=2.0\\times10^{11}\\ \\text{N m}^{-2}$\n$\\dfrac{\\Delta Y}{Y}=2\\left(\\dfrac{\\Delta d}{d}\\right)+\\dfrac{\\Delta(\\Delta l)}{\\Delta l}=2\\times\\dfrac{0.01}{0.4}+\\dfrac{0.05}{0.8}$\n$\\Delta Y=\\left(0.05+0.0625\\right)\\times2.0\\times10^{11}\\approx0.2\\times10^{11}\\ \\text{N m}^{-2}$"
+    },
+    {
+      "number": 37,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "1 : 0.15",
+        "1 : 3",
+        "1 : 6.5",
+        "1.5 : 1"
+      ],
+      "text": "Water rises to a height of 10 cm in a capillary tube and mercury falls to a depth of 3.42 cm in the same capillary tube. If the density of mercury is $13.6\\ \\text{g/cc}$ and the angles of contact of mercury and water are $135^\\circ$ and $0^\\circ$ respectively, the ratio of surface tension of water to mercury is",
+      "solution": "$h=\\dfrac{2T\\cos\\theta}{r\\rho g}\\Rightarrow T=\\dfrac{hr\\rho g}{2\\cos\\theta}$, i.e. $T\\propto\\dfrac{h\\rho}{\\cos\\theta}$\n$\\dfrac{T_w}{T_{Hg}}=\\dfrac{h_1}{h_2}\\times\\dfrac{\\cos\\theta_2}{\\cos\\theta_1}\\times\\dfrac{\\rho_1}{\\rho_2}=\\dfrac{10}{3.42}\\times\\dfrac{\\cos45^\\circ}{1}\\times\\dfrac{1}{13.6}\\approx\\dfrac{1}{6.5}$"
+    },
+    {
+      "number": 38,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "$\\frac{4}{9}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{2}{3}$",
+        "$\\sqrt{\\frac{2}{3}}$"
+      ],
+      "text": "A sphere of mass $m_1=2\\ \\text{kg}$ collides with a sphere of mass $m_2=3\\ \\text{kg}$ which is at rest. Mass $m_1$, after the collision, will move at right angles to the line joining the centres of the two spheres at the time of collision, assuming the colliding surfaces are smooth, if the coefficient of restitution is",
+      "solution": "By conservation of linear momentum along the line of collision (the line joining the centres of the two spheres): $m_1u\\sin\\theta=m_2v$\nFor the oblique collision, $e=-\\dfrac{v_2-v_1}{u_2-u_1}$ along the line of centres. Since $m_1$ moves perpendicular to that line after the collision:\n$e=\\dfrac{v}{u\\sin\\theta}=\\dfrac{m_1}{m_2}=\\dfrac{2}{3}$",
+      "solutionFigure": "sf38.webp"
+    },
+    {
+      "number": 39,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$\\sqrt{\\frac{mE}{Mk}}$",
+        "$\\sqrt{\\frac{2mE}{(M+m)k}}$",
+        "$\\sqrt{\\frac{2(m+M)E}{mk}}$",
+        "$\\sqrt{\\frac{2ME}{(M+m)k}}$"
+      ],
+      "text": "A system of two bodies of masses $m$ and $M$ interconnected by a spring of stiffness $k$, in its natural length, moves towards a rigid wall on a smooth horizontal surface as shown in figure with a kinetic energy of system $E$. If the body $M$ sticks to the wall after the collision, the maximum compression of the spring will be:",
+      "figure": "f39.webp",
+      "solution": "Both bodies move with the same velocity $v$. When $M$ sticks to the wall, $m$ keeps moving and compresses the spring by $x$; its kinetic energy becomes the spring's potential energy:\n$\\frac{1}{2}mv^2=\\frac{1}{2}kx^2\\Rightarrow x=v\\sqrt{\\dfrac{m}{k}}$\nwhere $\\frac{1}{2}(M+m)v^2=E\\Rightarrow v=\\sqrt{\\dfrac{2E}{M+m}}$\n$\\therefore x=\\sqrt{\\dfrac{2mE}{(M+m)k}}$"
+    },
+    {
+      "number": 40,
+      "subject": "Physics",
+      "chapter": "Waves",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "The particles of the medium are not disturbed at all",
+        "The particles of the medium do not execute SHM",
+        "There occurs no flow of energy along the wave",
+        "The interference effect can't be observed"
+      ],
+      "text": "\"Stationary waves\" are so called because in them",
+      "solution": "In a stationary wave, energy is not transported along the wave: the energy of each loop stays between its nodes. Hence there is no flow of energy along the wave."
+    },
+    {
+      "number": 41,
+      "subject": "Physics",
+      "chapter": "Oscillations",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "120",
+        "0.75",
+        "7.5",
+        "15"
+      ],
+      "text": "A simple pendulum of string length 30 cm performs 20 oscillations in 10 s. The length of the string required for the pendulum to perform 40 oscillations in the same time duration is ______ cm. [Assume that the mass of the pendulum remains same.]\n[PYQ: JEE Main 2026 · 23 Jan, Shift 1]",
+      "solution": "$T=\\dfrac{10}{20}=0.5\\ \\text{s}$ and $T'=\\dfrac{10}{40}=0.25\\ \\text{s}$. Since $T\\propto\\sqrt{\\ell}$:\n$\\dfrac{\\ell'}{\\ell}=\\left(\\dfrac{T'}{T}\\right)^2=\\dfrac{1}{4}\\Rightarrow\\ell'=\\dfrac{30}{4}=7.5\\ \\text{cm}$"
+    },
+    {
+      "number": 42,
+      "subject": "Physics",
+      "chapter": "Oscillations",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "text": "Using a simple pendulum experiment, $g$ is determined by measuring its time period $T$. Which of the following plots represents the correct relation between the pendulum length $L$ and time period $T$?",
+      "optionImages": [
+        "o42a.webp",
+        "o42b.webp",
+        "o42c.webp",
+        "o42d.webp"
+      ],
+      "solution": "$T=2\\pi\\sqrt{\\dfrac{L}{g}}\\Rightarrow T^2=\\dfrac{4\\pi^2L}{g}\\Rightarrow\\dfrac{1}{T^2}=\\dfrac{g}{4\\pi^2}\\cdot\\dfrac{1}{L}$\nSo $\\dfrac{1}{T^2}$ against $L$ is a rectangular hyperbola."
+    },
+    {
+      "number": 43,
+      "subject": "Physics",
+      "chapter": "Oscillations",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "14",
+        "88",
+        "28",
+        "176"
+      ],
+      "text": "The kinetic energy of a simple harmonic oscillator is oscillating with angular frequency of $176\\ \\text{rad/s}$. The frequency of this simple harmonic oscillator is ______ Hz. [Take $\\pi=\\frac{22}{7}$]",
+      "solution": "$K=\\frac{1}{2}m\\omega^2A^2\\cos^2\\omega t=\\frac{1}{4}m\\omega^2A^2(1+\\cos2\\omega t)$, so KE oscillates at $2\\omega$.\n$2\\omega=176\\Rightarrow\\omega=88\\ \\text{rad/s}$, $\\quad f=\\dfrac{\\omega}{2\\pi}=\\dfrac{88}{2\\cdot\\frac{22}{7}}=14\\ \\text{Hz}$"
+    },
+    {
+      "number": 44,
+      "subject": "Physics",
+      "chapter": "Kinetic Theory Of Gas",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "Both A and R are true and R is the correct explanation of A",
+        "Both A and R are true but R is NOT the correct explanation of A",
+        "A is true but R is false",
+        "A is false but R is true"
+      ],
+      "text": "Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R.\nAssertion A: Change in internal energy of a system containing $n$ moles of ideal gas can be written as $\\Delta U=nC_v(T_f-T_i)=\\dfrac{nR}{\\gamma-1}(T_f-T_i)$, where $\\gamma=\\dfrac{C_p}{C_v}$, $T_i$ = initial temperature, $T_f$ = final temperature.\nReason R: Relation between degrees of freedom $f$ and $\\gamma\\,(=C_p/C_v)$ is $\\gamma=1+\\dfrac{2}{f}$\nChoose the correct answer from the options given below:",
+      "solution": "A: $\\Delta U=nC_v\\Delta T$ for an ideal gas, and $C_v=\\dfrac{R}{\\gamma-1}$ (from $C_p-C_v=R$), so A is true.\nR: $\\gamma=1+\\dfrac{2}{f}$ is also true.\nA follows from $C_p-C_v=R$, not from the relation between $\\gamma$ and $f$, so R is not the correct explanation of A."
+    },
+    {
+      "number": 45,
+      "subject": "Physics",
+      "chapter": "Kinetic Theory Of Gas",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$3mv$",
+        "$2mv\\cos\\theta$",
+        "$mv$",
+        "Zero"
+      ],
+      "text": "A gas molecule of mass $m$ strikes the wall of the container with a speed $v$ at an angle $\\theta$ with the normal to the wall at the point of collision. The impulse of the gas molecule has a magnitude",
+      "solution": "Only the component of velocity normal to the wall reverses; the component along the wall is unchanged.\nImpulse $=\\Delta p=mv\\cos\\theta-(-mv\\cos\\theta)=2mv\\cos\\theta$"
+    },
+    {
+      "number": 46,
+      "subject": "Physics",
+      "chapter": "Thermal Properties Of Matter",
+      "type": "INTEGER",
+      "correct": "180",
+      "text": "One end of a copper rod of length 1 m and area of cross-section $4\\times10^{-4}\\ \\text{m}^2$ is maintained at $100^\\circ\\text{C}$. At the other end of the rod ice is kept at $0^\\circ\\text{C}$. Neglecting the loss of heat to the surroundings, find the mass of ice, in gram, melted in 1 hr. Given $K_{Cu}=420\\ \\text{W m}^{-1}\\text{K}^{-1}$ and $L_f=3.36\\times10^5\\ \\text{J kg}^{-1}$.",
+      "solution": "Heat conducted in time $t$ melts mass $m$ of ice: $\\dfrac{KA\\,\\Delta T}{\\ell}\\,t=mL$\n$m=\\dfrac{420\\times4\\times10^{-4}\\times100\\times3600}{1\\times3.36\\times10^5}\\ \\text{kg}=0.18\\ \\text{kg}=180\\ \\text{g}$"
+    },
+    {
+      "number": 47,
+      "subject": "Physics",
+      "chapter": "Kinetic Theory Of Gas",
+      "type": "INTEGER",
+      "correct": "183",
+      "text": "Figure shows a cyclic process performed on one mole of an ideal gas. A total of 1000 J of heat is withdrawn from the gas in a complete cycle. The magnitude of work done on / by the gas, in joule, during the process $B\\to C$ is $10x$. Find $x$. Given $R=8.3\\ \\text{J mol}^{-1}\\text{K}^{-1}$.",
+      "figure": "f47.webp",
+      "solution": "For a cycle $\\Delta U=0$, so $W_{\\text{cycle}}=Q=-1000\\ \\text{J}$.\n$C\\to A$ is isochoric: $W_{CA}=0$.\n$A\\to B$ is isobaric: $W_{AB}=nR(T_B-T_A)=1\\times8.3\\times(400-300)=830\\ \\text{J}$\n$-1000=830+W_{BC}+0\\Rightarrow W_{BC}=-1830\\ \\text{J}$\n$|W_{BC}|=1830=10x\\Rightarrow x=183$"
+    },
+    {
+      "number": 48,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "24",
+      "text": "Two discs of moments of inertia $I_1=4\\ \\text{kg m}^2$ and $I_2=2\\ \\text{kg m}^2$, about their central axes and normal to their planes, rotating with angular speeds $10\\ \\text{rad/s}$ and $4\\ \\text{rad/s}$ respectively, are brought into contact face to face with their axes of rotation coincident. The loss in kinetic energy of the system in the process is ______ J.",
+      "solution": "Angular momentum is conserved: $\\omega=\\dfrac{I_1\\omega_1+I_2\\omega_2}{I_1+I_2}=\\dfrac{4(10)+2(4)}{6}=8\\ \\text{rad/s}$\n$K_i=\\frac{1}{2}(4)(10)^2+\\frac{1}{2}(2)(4)^2=200+16=216\\ \\text{J}$\n$K_f=\\frac{1}{2}(6)(8)^2=192\\ \\text{J}$\nLoss of kinetic energy $=216-192=24\\ \\text{J}$"
+    },
+    {
+      "number": 49,
+      "subject": "Physics",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "100",
+      "text": "The velocity of the upper layer of water in a river is 36 km/h. Shearing stress between horizontal layers of water is $10^{-3}\\ \\text{N m}^{-2}$. Depth of the river is ______ m. (Coefficient of viscosity of water is $10^{-2}\\ \\text{Pa s}$)",
+      "solution": "$v=36\\ \\text{km/h}=10\\ \\text{m/s}$. Shear stress $\\dfrac{F}{A}=\\eta\\dfrac{v}{y}$\n$10^{-3}=10^{-2}\\times\\dfrac{10}{y}\\Rightarrow y=100\\ \\text{m}$"
+    },
+    {
+      "number": 50,
+      "subject": "Physics",
+      "chapter": "Kinetic Theory Of Gas",
+      "type": "INTEGER",
+      "correct": "1726",
+      "text": "One mole of an ideal gas at $27^\\circ\\text{C}$ is taken from A to B as shown in the given PV indicator diagram. The work done by the system will be ______ J. [Given: $R=8.3\\ \\text{J/mol K}$, $\\ln2=0.6931$] (Round off to the nearest integer)",
+      "figure": "f50.webp",
+      "solution": "$A\\to B$ is isothermal (on the same hyperbola $PV=\\text{const}$) with $V_B=2V_A$:\n$W=nRT\\ln\\dfrac{V_B}{V_A}=1\\times8.3\\times300\\times0.6931=1725.8\\approx1726\\ \\text{J}$"
+    },
+    {
+      "number": 51,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "A, B, C only",
+        "A, B, E only",
+        "A, B, D only",
+        "A, D, E only"
+      ],
+      "text": "Which of the following compounds do not exist?\nA. $[\\text{SiCl}_6]^{2-}$  B. $[\\text{BF}_6]^{3-}$  C. $[\\text{SiF}_6]^{2-}$  D. $[\\text{GeCl}_6]^{2-}$  E. $[\\text{CCl}_6]^{2-}$",
+      "solution": "$[\\text{CCl}_6]^{2-}$ and $[\\text{BF}_6]^{3-}$: C and B have no $d$-orbitals, so they cannot expand their octet beyond 4 bonds.\n$[\\text{SiCl}_6]^{2-}$: six large Cl atoms cannot fit around the small Si atom (and the lone pairs of Cl interact weakly with Si).\n$[\\text{SiF}_6]^{2-}$ and $[\\text{GeCl}_6]^{2-}$ exist. Hence A, B, E do not exist."
+    },
+    {
+      "number": 52,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "A, B only",
+        "C only",
+        "C, D only",
+        "B, D only"
+      ],
+      "text": "Which of the following statements is / are incorrect?\nA) Aniline is separated by steam distillation method from aniline-water mixture\nB) Chloroform is separated from aniline by distillation method\nC) Phosphorus present in the organic compound is not detected by Lassaigne's test\nD) In the detection of phosphorus present in the organic compound, the reagent used is ammonium phosphomolybdate",
+      "solution": "A: aniline is steam volatile and immiscible with water, so it is separated by steam distillation — correct.\nB: chloroform (b.p. 334 K) and aniline (b.p. 457 K) differ widely in boiling point, so simple distillation works — correct.\nC: phosphorus is detected by fusing with an oxidising agent ($\\text{Na}_2\\text{O}_2$), not by the sodium fusion (Lassaigne's) test — correct.\nD: the reagent is ammonium molybdate; the yellow precipitate formed is ammonium phosphomolybdate — incorrect.\nThe answer key gives option C (C, D only). Note: as printed, statement C agrees with NCERT (phosphorus is detected by fusing with $\\text{Na}_2\\text{O}_2$, not by Lassaigne's test), so only D is clearly incorrect."
+    },
+    {
+      "number": 53,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "A – I, B – II, C – III",
+        "A – II, B – I, C – III",
+        "A – III, B – I, C – II",
+        "A – I, B – III, C – II"
+      ],
+      "text": "The bond angles $b_1$, $b_2$ and $b_3$ are marked in the given structure. Based on the data, match the following:\n$$\\begin{array}{|l|l|}\\hline \\textbf{List-I (Position)} & \\textbf{List-II (Bond angle)}\\\\\\hline \\text{A) } b_1 & \\text{I) } 101^\\circ\\\\\\hline \\text{B) } b_2 & \\text{II) } 79^\\circ\\\\\\hline \\text{C) } b_3 & \\text{III) } 118^\\circ\\\\\\hline\\end{array}$$",
+      "figure": "f53.webp",
+      "solution": "In the $\\text{Al}_2\\text{Cl}_6$ dimer (two tetrahedra sharing an edge):\n$b_1$ (Al–Cl–Al at a bridging Cl) $=101^\\circ$; $\\ b_2$ (Cl–Al–Cl between the bridging Cl atoms) $=79^\\circ$; $\\ b_3$ (between the terminal Cl atoms) $=118^\\circ$.\nA – I, B – II, C – III"
+    },
+    {
+      "number": 54,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "Both Statement-I & Statement-II are correct",
+        "Both Statement-I & Statement-II are incorrect",
+        "Statement-I is correct and Statement-II is incorrect",
+        "Statement-I is incorrect and Statement-II is correct"
+      ],
+      "text": "Statement-I: For an adiabatic change in an ideal gas, the relationship between its $\\Delta U$ and $w$ is $\\Delta U=w$.\nStatement-II: In an adiabatic process, $q=0$.",
+      "solution": "First law: $\\Delta U=q+w$. In an adiabatic process $q=0$, so $\\Delta U=w$.\nBoth statements are correct."
+    },
+    {
+      "number": 55,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "Both A and R are correct, R is the correct explanation of A",
+        "Both A and R are correct, but R is not the correct explanation of A",
+        "A is correct, but R is incorrect",
+        "A is incorrect, but R is correct"
+      ],
+      "text": "Assertion: When inductive and electromeric effects operate in opposite directions, then the electromeric effect predominates.\nReason: Electromeric effect is a temporary effect.",
+      "solution": "When the inductive and electromeric effects act in opposite directions, the electromeric effect predominates (NCERT) — A is correct.\nThe electromeric effect is temporary: it operates only in the presence of an attacking reagent — R is correct.\nBeing temporary is not why it predominates, so R is not the correct explanation of A."
+    },
+    {
+      "number": 56,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "Both Statement-I & Statement-II are correct",
+        "Both Statement-I & Statement-II are incorrect",
+        "Statement-I is correct and Statement-II is incorrect",
+        "Statement-I is incorrect and Statement-II is correct"
+      ],
+      "text": "Statement-I: Biphenyl is benzenoid.\nStatement-II: In biphenyl, $6\\pi$-conjugated electrons are present.",
+      "solution": "Biphenyl ($\\text{C}_6\\text{H}_5$–$\\text{C}_6\\text{H}_5$) contains benzene rings, so it is benzenoid — Statement-I is correct.\nEach ring has $6\\pi$ electrons and the two rings are conjugated: $12\\pi$ conjugated electrons — Statement-II is incorrect."
+    },
+    {
+      "number": 57,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$\\text{H}_2>\\text{B}_2>\\text{Li}_2$",
+        "$\\text{H}_2>\\text{Li}_2>\\text{B}_2$",
+        "$\\text{Li}_2>\\text{B}_2>\\text{H}_2$",
+        "$\\text{B}_2>\\text{H}_2>\\text{Li}_2$"
+      ],
+      "text": "Bond order normally gives an idea of the stability of molecular species. All the molecules viz. $\\text{H}_2$, $\\text{Li}_2$ and $\\text{B}_2$ have the same bond order yet they are not equally stable. Their stability order is",
+      "solution": "All three have bond order 1, but the higher the number of antibonding electrons, the lower the stability.\n$\\text{H}_2$: $\\sigma1s^2$ (0 antibonding); $\\ \\text{Li}_2$: 2 antibonding ($\\sigma^*1s^2$); $\\ \\text{B}_2$: 4 antibonding ($\\sigma^*1s^2\\,\\sigma^*2s^2$)\n$\\therefore\\ \\text{H}_2>\\text{Li}_2>\\text{B}_2$"
+    },
+    {
+      "number": 58,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "3",
+        "4",
+        "1",
+        "2"
+      ],
+      "text": "The number of ions from the following that are expected to behave as oxidising agents is: $\\text{Sn}^{4+}$, $\\text{Sn}^{2+}$, $\\text{Pb}^{2+}$, $\\text{Tl}^{3+}$, $\\text{Pb}^{4+}$, $\\text{Tl}^{+}$",
+      "solution": "Inert pair effect: down group 13 and 14 the lower oxidation state becomes more stable.\n$\\text{Tl}^{3+}\\to\\text{Tl}^{+}$ and $\\text{Pb}^{4+}\\to\\text{Pb}^{2+}$, so $\\text{Tl}^{3+}$ and $\\text{Pb}^{4+}$ act as oxidising agents.\n$\\text{Sn}^{4+}$ is the stable state of tin ($\\text{Sn}^{2+}$ is a reducing agent); $\\text{Pb}^{2+}$ and $\\text{Tl}^{+}$ are stable. Number $=2$"
+    },
+    {
+      "number": 59,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "$-7.56\\ \\text{kJ mol}^{-1}$",
+        "$-13.56\\ \\text{kJ mol}^{-1}$",
+        "$+13.56\\ \\text{kJ mol}^{-1}$",
+        "$+7.56\\ \\text{kJ mol}^{-1}$"
+      ],
+      "text": "Assuming the water vapour to be a perfect gas, the internal energy change when one mole of water at $100^\\circ\\text{C}$ and 1 bar pressure is converted to ice at $0^\\circ\\text{C}$ is (given: enthalpy of fusion of ice is $6.00\\ \\text{kJ mol}^{-1}$, heat capacity of water is $4.2\\ \\text{J/g}\\,^\\circ\\text{C}$)",
+      "solution": "$\\text{H}_2\\text{O}(l,100^\\circ\\text{C})\\xrightarrow{\\Delta H_1}\\text{H}_2\\text{O}(l,0^\\circ\\text{C})\\xrightarrow{\\Delta H_2}\\text{H}_2\\text{O}(s,0^\\circ\\text{C})$\n$\\Delta H_1=-18\\times4.2\\times100=-7560\\ \\text{J}=-7.56\\ \\text{kJ mol}^{-1}$, $\\quad\\Delta H_2=-6.00\\ \\text{kJ mol}^{-1}$\n$\\Delta H=-13.56\\ \\text{kJ mol}^{-1}$. For liquid to solid $\\Delta n_g=0$, so $\\Delta U=\\Delta H=-13.56\\ \\text{kJ mol}^{-1}$"
+    },
+    {
+      "number": 60,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "Both A and R are correct, R is the correct explanation of A",
+        "Both A and R are correct, but R is not the correct explanation of A",
+        "A is correct, but R is incorrect",
+        "A is incorrect, but R is correct"
+      ],
+      "text": "Assertion (A): Shape of chlorine trifluoride is T-shaped.\nReason (R): According to Bent's rule, the more electronegative atom occupies the equatorial position in trigonal bipyramidal geometry.",
+      "solution": "In $\\text{ClF}_3$ the central Cl has 3 bond pairs and 2 lone pairs (sp³d). The lone pairs take equatorial positions, so the shape is T-shaped — A is correct.\nBy Bent's rule the more electronegative atoms prefer the axial positions (orbitals with less $s$-character), not equatorial — R is incorrect."
+    },
+    {
+      "number": 61,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "text": "The major product of the following reaction is",
+      "figure": "f61.webp",
+      "optionImages": [
+        "o61a.webp",
+        "o61b.webp",
+        "o61c.webp",
+        "o61d.webp"
+      ],
+      "solution": "$\\text{Br}_2$ adds anti across the C=C through a bromonium ion. The benzylic C–Br then ionises in ethanol (a stable benzylic carbocation) and is replaced by OEt, giving the product shown.",
+      "solutionFigure": "sf61.webp"
+    },
+    {
+      "number": 62,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "A, B and C only",
+        "A, B and D only",
+        "B, C and D only",
+        "B, D and E only"
+      ],
+      "text": "Among the following, choose the ones with equal number of atoms.\nA. 212 g of $\\text{Na}_2\\text{CO}_3(s)$ [molar mass = 106 g]\nB. 248 g of $\\text{Na}_2\\text{O}(s)$ [molar mass = 62 g]\nC. 240 g of $\\text{NaOH}(s)$ [molar mass = 40 g]\nD. 12 g of $\\text{H}_2(g)$ [molar mass = 2 g]\nE. 220 g of $\\text{CO}_2(g)$ [molar mass = 44 g]\nChoose the correct answer from the options below:",
+      "solution": "Number of atoms $=$ atomicity $\\times$ moles $\\times N_A$\nA) $6\\times\\frac{212}{106}N_A=12N_A$ $\\quad$ B) $3\\times\\frac{248}{62}N_A=12N_A$ $\\quad$ C) $3\\times\\frac{240}{40}N_A=18N_A$\nD) $2\\times\\frac{12}{2}N_A=12N_A$ $\\quad$ E) $3\\times\\frac{220}{44}N_A=15N_A$\nA, B and D have equal numbers of atoms."
+    },
+    {
+      "number": 63,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "text": "The % yield of ammonia as a function of time in the reaction $\\text{N}_2(g)+3\\text{H}_2(g)\\rightleftharpoons2\\text{NH}_3(g),\\ \\Delta H<0$ at $(P,T_1)$ is given below. If this reaction is conducted at $(P,T_2)$, with $T_2>T_1$, the % yield of ammonia as a function of time is represented by",
+      "figure": "f63.webp",
+      "optionImages": [
+        "o63a.webp",
+        "o63b.webp",
+        "o63c.webp",
+        "o63d.webp"
+      ],
+      "solution": "$\\text{N}_2(g)+3\\text{H}_2(g)\\rightleftharpoons2\\text{NH}_3(g)$, $\\Delta H<0$\nAt the higher temperature $T_2$ the reaction is faster, so the yield rises more steeply at first; but the reaction is exothermic, so the equilibrium yield is lower.\nThe curve at $T_2$ rises faster and levels off below the curve at $T_1$."
+    },
+    {
+      "number": 64,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "4",
+        "6",
+        "3",
+        "9"
+      ],
+      "text": "The number of neutrons present in the more abundant isotope of boron is $x$. Amorphous boron upon heating with air forms a product ($\\text{B}_2\\text{O}_3$), in which the oxidation state of boron is $y$. The value of $x+y$ is",
+      "solution": "The more abundant isotope is $^{11}\\text{B}$: neutrons $=11-5=6$, so $x=6$.\n$4\\text{B}+3\\text{O}_2\\to2\\text{B}_2\\text{O}_3$; oxidation state of B in $\\text{B}_2\\text{O}_3$ is $+3$, so $y=3$.\n$x+y=9$"
+    },
+    {
+      "number": 65,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "C",
+      "options": [
+        "C is meso & D is racemic mixture",
+        "C is racemic mixture & D is meso",
+        "Both C and D are racemic mixtures",
+        "Both C and D are meso compounds"
+      ],
+      "text": "Correct statement about C and D is\n$$\\text{CH}_3-\\text{C}\\equiv\\text{C}-\\text{CH}_3\\xrightarrow{\\ \\text{H}_2/\\text{Pd-BaSO}_4\\ }A\\xrightarrow{\\ \\text{Br}_2/\\text{CCl}_4\\ }C$$$$\\text{CH}_3-\\text{C}\\equiv\\text{C}-\\text{CH}_3\\xrightarrow{\\ \\text{Na/Liq. NH}_3\\ }B\\xrightarrow{\\ \\text{Br}_2/\\text{H}_2\\text{O}\\ }D$$",
+      "solution": "$\\text{H}_2/\\text{Pd-BaSO}_4$ gives cis-but-2-ene (A); Na/liq. $\\text{NH}_3$ gives trans-but-2-ene (B).\nC: anti addition of $\\text{Br}_2$ to the cis alkene gives (2R,3R) and (2S,3S)-2,3-dibromobutane in equal amounts — a racemic mixture.\nD: anti addition of Br and OH to the trans alkene gives 3-bromobutan-2-ol. Its two stereocentres carry different groups (Br and OH), so it cannot be meso; both enantiomers form equally — a racemic mixture.\nHence both C and D are racemic mixtures.",
+      "solutionFigure": "sf65.webp"
+    },
+    {
+      "number": 66,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "211.6 pm",
+        "$211.6\\pi$ pm",
+        "$52.9\\pi$ pm",
+        "105.8 pm"
+      ],
+      "text": "In hydrogen atom, the de Broglie wavelength of an electron in the second Bohr orbit is [Given that Bohr radius, $a_0=52.9\\ \\text{pm}$]",
+      "solution": "Bohr's condition: $n\\lambda=2\\pi r_n$ with $r_n=\\dfrac{n^2}{Z}a_0$\nFor $n=2$, $Z=1$: $2\\lambda=2\\pi\\times4a_0\\Rightarrow\\lambda=4\\pi a_0=4\\pi\\times52.9=211.6\\pi\\ \\text{pm}$"
+    },
+    {
+      "number": 67,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "text": "Which of the following compounds has the most acidic hydrogen?",
+      "optionImages": [
+        "o67a.webp",
+        "o67b.webp",
+        "o67c.webp",
+        "o67d.webp"
+      ],
+      "solution": "The C–H between the phenyl ring and the two sulphur atoms is the most acidic: its conjugate carbanion is stabilised by resonance with the ring and by the empty $3d$ orbitals of sulphur.",
+      "solutionFigure": "sf67.webp"
+    },
+    {
+      "number": 68,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "A",
+      "options": [
+        "$\\text{N}>\\text{O}>\\text{Be}>\\text{B}$",
+        "$\\text{N}>\\text{Be}>\\text{O}>\\text{B}$",
+        "$\\text{Be}>\\text{B}>\\text{N}>\\text{O}$",
+        "$\\text{B}>\\text{Be}>\\text{O}>\\text{N}$"
+      ],
+      "text": "The order of the magnitude of first ionisation potentials of Be, B, N and O is",
+      "solution": "N has a stable half-filled $2p^3$ configuration, so IE(N) > IE(O).\nBe has a filled $2s^2$ subshell and B loses an easily removed $2p$ electron, so IE(Be) > IE(B).\n$\\text{N}>\\text{O}>\\text{Be}>\\text{B}$"
+    },
+    {
+      "number": 69,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "B",
+      "options": [
+        "-100.5",
+        "-62.5",
+        "-80.3",
+        "-74.9"
+      ],
+      "text": "Nitroglycerine (MW 227.1) detonates according to the following equation:\n$$2\\text{C}_3\\text{H}_5(\\text{NO}_3)_3(l)\\rightarrow3\\text{N}_2(g)+\\tfrac{1}{2}\\text{O}_2(g)+6\\text{CO}_2(g)+5\\text{H}_2\\text{O}(g)$$The standard molar enthalpies of formation, $\\Delta H_f^\\circ$, for all the compounds are given below:\n$\\Delta H_f^\\circ[\\text{C}_3\\text{H}_5(\\text{NO}_3)_3(l)]=-364\\ \\text{kJ/mol}$\n$\\Delta H_f^\\circ[\\text{CO}_2(g)]=-393.5\\ \\text{kJ/mol}$\n$\\Delta H_f^\\circ[\\text{H}_2\\text{O}(g)]=-241.8\\ \\text{kJ/mol}$\nThe enthalpy change when 10 g of nitroglycerine is detonated is ______ kJ/mol.",
+      "solution": "$\\Delta H^\\circ=\\sum\\Delta H_f^\\circ(\\text{P})-\\sum\\Delta H_f^\\circ(\\text{R})$\n$=\\left[3(0)+\\frac{1}{2}(0)+6(-393.5)+5(-241.8)\\right]-2(-364)=-2361-1209+728=-2842\\ \\text{kJ}$ (for 2 mol)\nFor 1 mol (227.1 g): $-1421\\ \\text{kJ}$\nFor 10 g: $-\\dfrac{1421}{227.1}\\times10=-62.5\\ \\text{kJ}$"
+    },
+    {
+      "number": 70,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "SINGLE",
+      "correct": "D",
+      "options": [
+        "500",
+        "600",
+        "700",
+        "800"
+      ],
+      "text": "$29.9\\%\\ (w/w)$ HCl stock solution has a density of $1.25\\ \\text{g mL}^{-1}$. The molecular weight of HCl is $36.5\\ \\text{g mol}^{-1}$. The volume (mL) of stock solution required to prepare a 200 mL solution of 0.4 M HCl is $x\\times10^{-2}$. The value of $x$ nearly is ______",
+      "solution": "Molarity of the stock: $M=\\dfrac{1000\\times1.25\\times0.299}{36.5}=10.24\\ \\text{M}$\n$M_1V_1=M_2V_2\\Rightarrow V_1=\\dfrac{0.4\\times200}{10.24}=7.81\\ \\text{mL}=781\\times10^{-2}\\ \\text{mL}$\n$x\\approx800$"
+    },
+    {
+      "number": 71,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "17",
+      "text": "The number of $4d$ electrons present in ruthenium (Ru) is $X$ and in osmium (Os) is $Y$. The value of $(X+Y)$ is ______. Given: atomic number of Ru = 44, atomic number of Os = 76",
+      "solution": "$\\text{Ru}=[\\text{Kr}]\\,4d^7\\,5s^1\\Rightarrow X=7$\n$\\text{Os}=[\\text{Xe}]\\,4f^{14}\\,5d^6\\,6s^2$: the $4d$ subshell is full, $Y=10$\n$X+Y=17$"
+    },
+    {
+      "number": 72,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "13",
+      "text": "The pH of the resultant mixture obtained by mixing 10 mL of $0.2\\ \\text{M Ca(OH)}_2$ and 25 mL of 0.1 M HCl is ______. (Given: $\\log(4.28)=0.631$)",
+      "solution": "$\\text{OH}^-$ from $\\text{Ca(OH)}_2$: $10\\times0.2\\times2=4\\ \\text{mmol}$; $\\ \\text{H}^+$ from HCl: $25\\times0.1=2.5\\ \\text{mmol}$\n$[\\text{OH}^-]=\\dfrac{4-2.5}{35}=\\dfrac{1.5}{35}=4.28\\times10^{-2}\\ \\text{M}$\n$\\text{pOH}=2-\\log4.28=2-0.631=1.369$, $\\quad\\text{pH}=14-1.369=12.63\\approx13$"
+    },
+    {
+      "number": 73,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "29",
+      "text": "The number of sigma bonds present in the major product obtained in the following reaction is",
+      "figure": "f73.webp",
+      "solution": "Excess alcoholic KOH removes two HBr (two E2 eliminations), giving the conjugated diene\n$\\text{C}_6\\text{H}_5\\text{–C(CH}_3\\text{)=CH–CH=CH–CH}_2\\text{–CH}_3$ $\\ (\\text{C}_{13}\\text{H}_{16})$\nσ bonds: C–C $=13$ (6 in the ring, 7 others) and C–H $=16$, total $=29$"
+    },
+    {
+      "number": 74,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "7",
+      "text": "The number of structural isomers of alkyne possible for the molecular formula $\\text{C}_6\\text{H}_{10}$ is",
+      "solution": "Alkynes $\\text{C}_6\\text{H}_{10}$:\nhex-1-yne, hex-2-yne, hex-3-yne, 3-methylpent-1-yne, 4-methylpent-1-yne, 4-methylpent-2-yne, 3,3-dimethylbut-1-yne\nTotal $=7$"
+    },
+    {
+      "number": 75,
+      "subject": "Chemistry",
+      "chapter": "Miscellaneous",
+      "type": "INTEGER",
+      "correct": "50",
+      "text": "Given below are the atomic numbers of some group 14 elements. The atomic number of the element with the lowest melting point is: (6, 14, 32, 50 & 82)",
+      "solution": "Melting points of group 14 (°C): C (6) 3730, Si (14) 1410, Ge (32) 937, Sn (50) 232, Pb (82) 327\nOrder: C > Si > Ge > Pb > Sn. Tin (atomic number 50) has the lowest melting point."
+    }
+  ]
 }

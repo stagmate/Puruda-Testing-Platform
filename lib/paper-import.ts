@@ -16,7 +16,9 @@
 //                   "figure": "f27.webp",                      // optional diagram for the question
 //                   "optionImages": ["o42a.webp", …],          // optional pictures for options A–D
 //                   "image": "q01.webp",                       // version 1: the whole printed question as one image
-//                   "solutionImage": "s01.webp" }]
+//                   "solution": "… $x=1$ …",                   // typed worked solution ($…$ = LaTeX)
+//                   "solutionFigure": "sf03.webp",             // optional diagram for the solution
+//                   "solutionImage": "s01.webp" }]            // older papers: the printed solution as an image
 // }
 
 import { normalizeQuestion, type QuestionFields } from "@/lib/question-input"
@@ -33,6 +35,9 @@ export type PaperQuestion = {
     /** Diagram (v2) or the whole printed question (v1). */
     image: string | null
     optionImages: (string | null)[]
+    /** Typed worked solution ("" when the paper has none). */
+    solution: string
+    /** Diagram for the typed solution, or the whole printed solution (older papers). */
     solutionImage: string | null
 }
 
@@ -78,7 +83,8 @@ export function readManifest(raw: unknown): { manifest?: PaperManifest; problems
             options: Array.isArray(q.options) ? q.options.map(String) : [],
             image: typeof q.figure === "string" && q.figure ? q.figure : typeof q.image === "string" && q.image ? q.image : null,
             optionImages: Array.isArray(q.optionImages) ? q.optionImages.map(f => (typeof f === "string" && f ? f : null)) : [],
-            solutionImage: typeof q.solutionImage === "string" && q.solutionImage ? q.solutionImage : null,
+            solution: typeof q.solution === "string" ? q.solution.trim() : "",
+            solutionImage: [q.solutionFigure, q.solutionImage].find((f): f is string => typeof f === "string" && !!f) ?? null,
         }
         if (!Number.isInteger(pq.number)) return void problems.push(`${where}: number is required`)
         if (!pq.subject) return void problems.push(`${where}: subject is required`)
@@ -111,6 +117,7 @@ export function questionInput(q: PaperQuestion, urls: PaperImageUrls) {
         options: q.type === "INTEGER" ? [] : q.options,
         optionImages: q.type === "INTEGER" ? [] : urls.optionImages,
         correct: q.correct,
+        solution: q.solution,
         difficulty: "INTERMEDIATE",
     }
 }
