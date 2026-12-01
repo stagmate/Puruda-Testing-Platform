@@ -6,8 +6,8 @@ import { Providers } from "@/components/providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "IT Neet Prep",
-  description: "IT Neet Prep: online tests, JEE mock tests, results and rankings",
+  title: "IIT NEET Prep",
+  description: "IIT NEET Prep: online tests, JEE mock tests, results and rankings",
 };
 
 import { Chatbot } from "@/components/chatbot"

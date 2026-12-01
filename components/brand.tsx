@@ -1,10 +1,10 @@
 import { useId } from "react"
 import { cn } from "@/lib/utils"
 
-export const APP_NAME = "IT Neet Prep"
+export const APP_NAME = "IIT NEET Prep"
 
 /**
- * The IT Neet Prep mark: a heartbeat line (medicine / NEET) that rises into an
+ * The IIT NEET Prep mark: a heartbeat line (medicine / NEET) that rises into an
  * arrow (preparation, progress) on a teal-to-blue tile.
  */
 export function BrandIcon({ className, title }: { className?: string; title?: string }) {
@@ -15,13 +15,13 @@ export function BrandIcon({ className, title }: { className?: string; title?: st
     )
 }
 
-/** Full "IT Neet Prep" logo (icon + name), for light backgrounds. Height sets the size. */
+/** Full "IIT NEET Prep" logo (icon + name), for light backgrounds. Height sets the size. */
 export function BrandLogo({ className, tone = "light" }: { className?: string; priority?: boolean; tone?: "light" | "dark" }) {
     return (
-        <svg viewBox="0 0 306 64" className={cn("h-8 w-auto", className)} role="img" aria-label={APP_NAME}>
+        <svg viewBox="0 0 330 64" className={cn("h-8 w-auto", className)} role="img" aria-label={APP_NAME}>
             <svg x="0" y="0" width="64" height="64"><BrandIconPaths /></svg>
             <text x="78" y="44" fontFamily="inherit" fontSize="34" fontWeight="800" letterSpacing="-0.5" fill={tone === "dark" ? "#ffffff" : "#0b1847"}>
-                IT Neet <tspan fill="#0d9488">Prep</tspan>
+                IIT NEET <tspan fill="#0d9488">Prep</tspan>
             </text>
         </svg>
     )
@@ -51,7 +51,7 @@ export function BrandMark({ tone = "light", className, iconClassName }: { tone?:
         <span className={cn("inline-flex items-center gap-2", className)}>
             <BrandIcon className={iconClassName} />
             <span className={cn("text-xl font-extrabold tracking-tight", tone === "dark" ? "text-white" : "text-[#0b1847]")}>
-                IT Neet <span className={tone === "dark" ? "text-teal-300" : "text-teal-600"}>Prep</span>
+                IIT NEET <span className={tone === "dark" ? "text-teal-300" : "text-teal-600"}>Prep</span>
             </span>
         </span>
     )
