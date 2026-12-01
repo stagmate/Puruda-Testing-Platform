@@ -70,7 +70,7 @@ export async function GET(_req: Request, { params }: Params) {
                 ...out,
                 feedback: {
                     status: !isAnswered(ans) ? "unanswered" : isAnswerCorrect(q, ans) ? "correct" : questionMarks(q, ans, scheme) > 0 ? "partial" : "wrong",
-                    correct: correctOptionIndexes(q), correctText: formatCorrectAnswer(q), solution: q.solution ?? null,
+                    correct: correctOptionIndexes(q), correctText: formatCorrectAnswer(q), solution: q.solution ?? null, solutionImageUrl: q.solutionImageUrl ?? null,
                 },
             }
         }),

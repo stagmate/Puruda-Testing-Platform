@@ -18,6 +18,7 @@ export type StoredQuestion = Parameters<typeof draftFromQuestion>[0] & {
     courseId?: string | null
     batchId?: string | null
     examTag?: string | null
+    solutionImageUrl?: string | null
     createdAt?: string
     subject?: { name: string } | null
     chapter?: { name: string } | null

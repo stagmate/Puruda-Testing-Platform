@@ -122,6 +122,7 @@ model Question {
 
   // AI / Context Fields
   solution      String? // Detailed solution text (latex supported)
+  solutionImageUrl String? // Worked solution as an image (e.g. cropped from a printed solutions PDF)
   examTag       String? // e.g. "JEE Advanced 2024"
   hasDiagram    Boolean @default(false) 
 

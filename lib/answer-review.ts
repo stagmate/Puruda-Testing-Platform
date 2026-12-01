@@ -16,6 +16,7 @@ export type ReviewQuestion = GradableQuestion & {
     optionCImageUrl?: string | null
     optionDImageUrl?: string | null
     solution?: string | null
+    solutionImageUrl?: string | null
     subject?: { name: string } | null
     chapter?: { name: string } | null
 }
@@ -40,6 +41,7 @@ export type ReviewItem = {
     correct?: number[]
     correctText?: string
     solution?: string | null
+    solutionImageUrl?: string | null
     /** Seconds spent on the question, when tracked (free PYQ practice). */
     seconds?: number
 }
@@ -92,6 +94,7 @@ export function buildReview(
             item.correct = type === "INTEGER" ? [] : correctOptionIndexes(q)
             item.correctText = formatCorrectAnswer(q)
             item.solution = q.solution ?? null
+            item.solutionImageUrl = q.solutionImageUrl ?? null
         }
         return item
     })

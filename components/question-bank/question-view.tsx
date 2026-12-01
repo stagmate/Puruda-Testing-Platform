@@ -1,5 +1,6 @@
 import { CheckCircle2 } from "lucide-react"
 import { RichText } from "@/components/rich-text"
+import { isLabelOnlyOption } from "@/lib/question-display"
 import type { QuestionDraft } from "@/lib/question-input"
 import { cn } from "@/lib/utils"
 
@@ -11,8 +12,10 @@ const DIFF_STYLE = {
 } as const
 
 /** Read-only rendering of a question, with the correct answer marked. */
-export function QuestionView({ draft, number, showAnswer = true, showSolution = true, showMeta = true }: {
+export function QuestionView({ draft, number, showAnswer = true, showSolution = true, showMeta = true, solutionImage }: {
     draft: QuestionDraft
+    /** Worked solution as an image, shown with the written solution. */
+    solutionImage?: string | null
     number?: string | number
     showAnswer?: boolean
     showSolution?: boolean
@@ -54,7 +57,7 @@ export function QuestionView({ draft, number, showAnswer = true, showSolution = 
                                     {o.letter}
                                 </span>
                                 <div className="min-w-0 flex-1">
-                                    {o.text && <RichText text={o.text} />}
+                                    {o.text && !isLabelOnlyOption(o.text, "ABCD".indexOf(o.letter)) && <RichText text={o.text} />}
                                     {o.image && (
                                         // eslint-disable-next-line @next/next/no-img-element
                                         <img src={o.image} alt={`Option ${o.letter}`} className="mt-1 max-h-32 max-w-full rounded bg-white object-contain" />
@@ -67,10 +70,14 @@ export function QuestionView({ draft, number, showAnswer = true, showSolution = 
                 </ul>
             )}
 
-            {showSolution && draft.solution && (
+            {showSolution && (draft.solution || solutionImage) && (
                 <details className="rounded-md bg-blue-50 px-3 py-2 text-slate-700">
                     <summary className="cursor-pointer text-xs font-semibold text-blue-700">Solution</summary>
-                    <p className="mt-1 leading-relaxed"><RichText text={draft.solution} /></p>
+                    {draft.solution && <p className="mt-1 leading-relaxed"><RichText text={draft.solution} /></p>}
+                    {solutionImage && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={solutionImage} alt="Worked solution" className="mt-2 h-auto max-w-full rounded border bg-white" />
+                    )}
                 </details>
             )}
         </div>

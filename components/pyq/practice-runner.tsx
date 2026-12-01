@@ -8,10 +8,12 @@ import {
 import { Button } from "@/components/ui/button"
 import { RichText } from "@/components/rich-text"
 import { ImageViewer } from "@/components/image-viewer"
+import { FitImage } from "@/components/fit-image"
+import { isImageOnly, isLabelOnlyOption } from "@/lib/question-display"
 import { cn } from "@/lib/utils"
 
 type Answer = number | number[] | string
-type Feedback = { status: "correct" | "partial" | "wrong" | "unanswered"; correct: number[]; correctText: string; solution: string | null; marks?: number }
+type Feedback = { status: "correct" | "partial" | "wrong" | "unanswered"; correct: number[]; correctText: string; solution: string | null; solutionImageUrl?: string | null; marks?: number }
 type Q = {
     id: string; type: "SINGLE" | "MULTIPLE" | "INTEGER"; text: string; options: string[]; imageUrl: string | null
     optionAImageUrl: string | null; optionBImageUrl: string | null; optionCImageUrl: string | null; optionDImageUrl: string | null
@@ -120,7 +122,9 @@ export function PracticeRunner({ attempt, onFinished }: { attempt: OpenAttempt; 
     const ans = answers[q.id]
     const opts = q.options ?? []
     const optionImage = (i: number) => [q.optionAImageUrl, q.optionBImageUrl, q.optionCImageUrl, q.optionDImageUrl][i] || null
-    const hasDiagram = !!q.imageUrl
+    const imageOnly = isImageOnly(q)
+    const hasDiagram = !!q.imageUrl && !imageOnly
+    const labelOnly = opts.length > 0 && !opts.some((_, i) => optionImage(i)) && opts.every((o, i) => isLabelOnlyOption(o, i))
     const twoCols = opts.length > 2 && (opts.some((_, i) => optionImage(i)) || opts.every(o => o.length <= 60))
     const textSize = q.text.length > 600 ? "text-base" : q.text.length > 300 ? "text-lg" : "text-lg sm:text-xl"
     const answeredCount = qs.filter(x => answered(answers[x.id])).length
@@ -253,20 +257,21 @@ export function PracticeRunner({ attempt, onFinished }: { attempt: OpenAttempt; 
                             {error && <span className="text-sm text-red-600">{error}</span>}
                         </div>
 
-                        <div className={cn("flex min-h-0 flex-col gap-4 rounded-xl border bg-white p-4 shadow-sm sm:p-5", hasDiagram && "flex-1 lg:flex-row lg:gap-6")}>
-                            <section className={cn("flex min-h-0 flex-col gap-3", hasDiagram ? "flex-1 lg:w-1/2" : "shrink-0")}>
-                                <div className={cn("shrink-0 whitespace-pre-line font-medium leading-relaxed text-slate-900", textSize)}><RichText text={q.text} /></div>
-                                {q.imageUrl && (
+                        <div className={cn("flex min-h-0 flex-col gap-4 rounded-xl border bg-white p-4 shadow-sm sm:p-5", (hasDiagram || imageOnly) && "flex-1", hasDiagram && "lg:flex-row lg:gap-6")}>
+                            <section className={cn("flex min-h-0 flex-col gap-3", hasDiagram ? "flex-1 lg:w-1/2" : imageOnly ? "shrink" : "shrink-0")}>
+                                {!imageOnly && <div className={cn("shrink-0 whitespace-pre-line font-medium leading-relaxed text-slate-900", textSize)}><RichText text={q.text} /></div>}
+                                {imageOnly && <FitImage src={q.imageUrl!} alt={`Question ${current + 1}`} onZoom={() => setZoom({ src: q.imageUrl!, alt: `Question ${current + 1}` })} />}
+                                {hasDiagram && (
                                     <button type="button" onClick={() => setZoom({ src: q.imageUrl!, alt: `Question ${current + 1} diagram` })}
                                         className="group relative min-h-[140px] flex-1 cursor-zoom-in overflow-hidden rounded-lg border bg-slate-50" aria-label="Open the diagram full screen">
                                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img src={q.imageUrl} alt="Question diagram" className="absolute inset-0 h-full w-full object-contain p-1" />
+                                        <img src={q.imageUrl!} alt="Question diagram" className="absolute inset-0 h-full w-full object-contain p-1" />
                                         <span className="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-black/65 px-2 py-1 text-xs font-medium text-white"><ZoomIn className="h-4 w-4" />Enlarge</span>
                                     </button>
                                 )}
                             </section>
 
-                            <section className={cn("flex min-h-0 flex-col justify-center gap-3", hasDiagram ? "shrink-0 lg:w-1/2" : "")}>
+                            <section className={cn("flex min-h-0 flex-col justify-center gap-3", hasDiagram ? "shrink-0 lg:w-1/2" : imageOnly ? "shrink-0" : "")}>
                                 {q.type === "INTEGER" ? (
                                     <div className="space-y-2">
                                         <label className="block space-y-2">
@@ -278,7 +283,7 @@ export function PracticeRunner({ attempt, onFinished }: { attempt: OpenAttempt; 
                                         {fb && fb.status !== "correct" && <p className="text-sm text-emerald-700">Correct answer: <b>{fb.correctText}</b></p>}
                                     </div>
                                 ) : (
-                                    <div className={cn("grid gap-2", twoCols && "sm:grid-cols-2")} role={q.type === "MULTIPLE" ? "group" : "radiogroup"} aria-label="Options">
+                                    <div className={cn("grid gap-2", labelOnly ? "grid-cols-4" : twoCols && "sm:grid-cols-2")} role={q.type === "MULTIPLE" ? "group" : "radiogroup"} aria-label="Options">
                                         {opts.map((opt, i) => {
                                             const selected = q.type === "MULTIPLE" ? Array.isArray(ans) && ans.includes(i) : ans === i
                                             const img = optionImage(i)
@@ -287,13 +292,13 @@ export function PracticeRunner({ attempt, onFinished }: { attempt: OpenAttempt; 
                                                 <div key={i} role={q.type === "MULTIPLE" ? "checkbox" : "radio"} aria-checked={selected} aria-disabled={locked} tabIndex={locked ? -1 : 0}
                                                     onClick={() => !locked && choose(i)}
                                                     onKeyDown={e => { if (!locked && (e.key === " " || e.key === "Enter")) { e.preventDefault(); choose(i) } }}
-                                                    className={cn("flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:px-4", locked ? "cursor-default" : "cursor-pointer", optionTone(i, selected))}>
+                                                    className={cn("flex min-h-12 w-full items-center gap-3 rounded-xl border-2 px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 sm:px-4", locked ? "cursor-default" : "cursor-pointer", labelOnly && "justify-center", optionTone(i, selected))}>
                                                     <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center text-sm font-bold", q.type === "MULTIPLE" ? "rounded-md" : "rounded-full",
                                                         fb && fb.correct.includes(i) ? "bg-emerald-600 text-white" : fb && selected ? "bg-red-500 text-white" : selected ? "bg-indigo-600 text-white" : "border-2 border-slate-300 text-slate-600")}>
                                                         {fb && fb.correct.includes(i) ? <Check className="size-5" /> : fb && selected ? <X className="size-5" /> : selected && q.type === "MULTIPLE" ? <Check className="size-5" /> : letter}
                                                     </span>
-                                                    <span className="min-w-0 flex-1 text-base text-slate-900">
-                                                        <RichText text={opt} />
+                                                    <span className={cn("min-w-0 flex-1 text-base text-slate-900", labelOnly && "hidden")}>
+                                                        {!isLabelOnlyOption(opt, i) && <RichText text={opt} />}
                                                         {img && (
                                                             <span className="relative mt-1 block w-fit">
                                                                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -356,9 +361,14 @@ export function PracticeRunner({ attempt, onFinished }: { attempt: OpenAttempt; 
                             <Button variant="ghost" size="icon" onClick={() => setSolutionOpen(false)} aria-label="Close solution"><X className="h-5 w-5" /></Button>
                         </div>
                         <p className="mb-3 text-sm text-slate-600">Correct answer: <b className="text-emerald-700">{fb.correctText}</b></p>
-                        {fb.solution
-                            ? <div className="whitespace-pre-line leading-relaxed text-slate-800"><RichText text={fb.solution} /></div>
-                            : <p className="text-sm text-slate-500">No written solution has been added for this question yet.</p>}
+                        {fb.solution && <div className="whitespace-pre-line leading-relaxed text-slate-800"><RichText text={fb.solution} /></div>}
+                        {fb.solutionImageUrl && (
+                            <button type="button" className="mt-2 block w-full cursor-zoom-in" onClick={() => setZoom({ src: fb.solutionImageUrl!, alt: `Question ${current + 1} solution` })} aria-label="Open the solution full screen">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={fb.solutionImageUrl} alt={`Question ${current + 1} solution`} className="h-auto w-full rounded border object-contain" />
+                            </button>
+                        )}
+                        {!fb.solution && !fb.solutionImageUrl && <p className="text-sm text-slate-500">No written solution has been added for this question yet.</p>}
                     </div>
                 </div>
             )}
