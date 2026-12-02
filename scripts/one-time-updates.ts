@@ -3,6 +3,7 @@
 // in the admin portal stick). Runs on production builds (or with
 // ONE_TIME_UPDATES=1) and never fails the build.
 import { PrismaClient, type Prisma } from "@prisma/client"
+import { PAYMENT_KEYS } from "../lib/subscription"
 
 type Step = { id: string; run: (tx: Prisma.TransactionClient) => Promise<string> }
 
@@ -54,6 +55,17 @@ const STEPS: Step[] = [
             await tx.announcement.create({ data: { ...GUIDE, startsAt: new Date(GUIDE.startsAt.getTime() - 1000), authorId: admin.id } })
             await tx.announcement.create({ data: { ...MOCK, authorId: admin.id } })
             return `deleted ${count} announcements, posted 2`
+        },
+    },
+    {
+        // Student subscriptions are paid to this UPI ID (admins can change it under Subscriptions).
+        id: "2026-12-03-payment-upi",
+        run: async tx => {
+            const upiId = "kushagra.singh05k-2@oksbi", payee = "Kushagra Kumar"
+            for (const [key, value] of [[PAYMENT_KEYS.upiId, upiId], [PAYMENT_KEYS.payee, payee]] as const) {
+                await tx.appSetting.upsert({ where: { key }, update: { value }, create: { key, value } })
+            }
+            return `payments go to ${upiId}`
         },
     },
 ]

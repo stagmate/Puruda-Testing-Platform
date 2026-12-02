@@ -10,7 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { CHAPTER_SET_SIZES, chapterTestMinutes, type PracticeMode } from "@/lib/pyq"
 import { cn } from "@/lib/utils"
 import { AttemptList, type AttemptRow } from "@/components/pyq/attempt-list"
-import { PLANS, rupees } from "@/lib/subscription"
+import { BANK_QUESTIONS, PLANS, rupees } from "@/lib/subscription"
 
 type Paper = { id: string; exam: string; year: number; session: string; title: string; duration: number; questions: number; bestPercent: number | null }
 type Chapter = { id: string | null; name: string; questions: number; attempted: number }
@@ -53,7 +53,7 @@ export default function PracticeHome() {
             <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                     <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">{firstName ? `Hi ${firstName}, ready to practise?` : "PYQ practice"}</h1>
-                    <p className="mt-1 text-sm text-slate-500">Free JEE previous-year questions as full papers or chapter-wise sets. Subscribers also get mock tests and the question bank.</p>
+                    <p className="mt-1 text-sm text-slate-500">Full JEE previous-year papers are free. Subscribers also get chapter-wise practice, {BANK_QUESTIONS} more questions and mock tests.</p>
                 </div>
             </div>
 
@@ -69,7 +69,7 @@ export default function PracticeHome() {
             {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
 
             <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-200/70 p-1 sm:inline-grid sm:grid-cols-4">
-                {([["papers", FileText, "Full PYQ papers", false], ["chapters", Layers, "Chapter-wise PYQs", false], ["mocks", Crown, "Mock tests", true], ["bank", Library, "Question bank", true]] as const).map(([k, Icon, label, paid]) => (
+                {([["papers", FileText, "Full PYQ papers", false], ["chapters", Layers, "Chapter-wise PYQs", true], ["mocks", Crown, "Mock tests", true], ["bank", Library, "Question bank", true]] as const).map(([k, Icon, label, paid]) => (
                     <button key={k} type="button" onClick={() => setTab(k)} aria-pressed={tab === k}
                         className={cn("flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold transition", tab === k ? "bg-white text-indigo-700 shadow-sm" : "text-slate-600 hover:text-slate-900")}>
                         <Icon className={cn("h-4 w-4", paid && "text-orange-500")} />{label}
@@ -82,12 +82,15 @@ export default function PracticeHome() {
             ) : tab === "papers" ? (
                 <Papers papers={catalog.papers} starting={starting} onStart={(p, mode) => start(`${p.id}:${mode}`, { kind: "PAPER", paperId: p.id, mode })} />
             ) : tab === "chapters" ? (
-                <Chapters subjects={catalog.subjects} starting={starting} onStart={(ids, count, mode) => start(`chapters:${mode}`, { kind: "CHAPTER", chapterIds: ids, count, mode })} />
+                <>
+                    {!catalog.premium.activeUntil && <Locked what="Chapter-wise PYQ practice" />}
+                    <Chapters subjects={catalog.subjects} locked={!catalog.premium.activeUntil} starting={starting} onStart={(ids, count, mode) => start(`chapters:${mode}`, { kind: "CHAPTER", chapterIds: ids, count, mode })} />
+                </>
             ) : tab === "mocks" ? (
                 <Mocks mocks={catalog.premium.mocks} unlocked={!!catalog.premium.activeUntil} starting={starting} onStart={(m, mode) => start(`${m.id}:${mode}`, { kind: "MOCK", testId: m.id, mode })} />
             ) : (
                 <>
-                    {!catalog.premium.activeUntil && <Locked what="Practise chapter-wise from the full question bank" />}
+                    {!catalog.premium.activeUntil && <Locked what={`Chapter-wise practice from ${BANK_QUESTIONS} unique questions beyond PYQs`} />}
                     <Chapters subjects={catalog.premium.bank} noun="questions" locked={!catalog.premium.activeUntil} empty="No question-bank questions yet. Check back soon." starting={starting} onStart={(ids, count, mode) => start(`bank:${mode}`, { kind: "BANK", chapterIds: ids, count, mode })} busyKey="bank" />
                 </>
             )}
@@ -233,7 +236,7 @@ function PremiumBanner({ until }: { until: string | null }) {
     if (until) {
         return (
             <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-                <span className="flex items-center gap-2"><Crown className="h-4 w-4 text-emerald-600" />Subscription active until <b>{new Date(until).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</b>: mock tests and question-bank practice are unlocked.</span>
+                <span className="flex items-center gap-2"><Crown className="h-4 w-4 text-emerald-600" />Subscription active until <b>{new Date(until).toLocaleDateString(undefined, { day: "numeric", month: "long", year: "numeric" })}</b>: chapter-wise practice, the question bank and mock tests are unlocked.</span>
                 <Link href="/practice/premium" className="font-semibold text-emerald-700 hover:underline">Manage</Link>
             </div>
         )
@@ -241,8 +244,8 @@ function PremiumBanner({ until }: { until: string | null }) {
     return (
         <div className="flex flex-col gap-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-4 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
             <div>
-                <p className="flex items-center gap-2 font-bold"><Crown className="h-5 w-5 text-amber-300" />Unlock full mock tests and the question bank</p>
-                <p className="mt-1 text-sm text-indigo-100">Just {rupees(PLANS.MONTHLY.amount)}/month or {rupees(PLANS.YEARLY.amount)}/year. PYQ practice stays free.</p>
+                <p className="flex items-center gap-2 font-bold"><Crown className="h-5 w-5 text-amber-300" />Unlock {BANK_QUESTIONS} more questions, chapter-wise practice and mock tests</p>
+                <p className="mt-1 text-sm text-indigo-100">Just {rupees(PLANS.MONTHLY.amount)}/month or {rupees(PLANS.YEARLY.amount)}/year. Full PYQ papers stay free.</p>
             </div>
             <Link href="/practice/premium" className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-4 text-sm font-bold text-indigo-700 hover:bg-indigo-50">
                 Subscribe <ArrowRight className="h-4 w-4" />

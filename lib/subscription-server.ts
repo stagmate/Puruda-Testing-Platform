@@ -1,7 +1,9 @@
 // Server helpers for subscriptions and the UPI payment settings.
 import type { Prisma } from "@prisma/client"
 import { db } from "@/lib/db"
-import { accessUntil } from "@/lib/subscription"
+import { PAYMENT_KEYS, accessUntil } from "@/lib/subscription"
+
+export { PAYMENT_KEYS }
 
 /** Until when the user has subscriber access, or null if they have none now. */
 export async function subscriberUntil(userId: string, now = new Date()): Promise<Date | null> {
@@ -20,8 +22,6 @@ export async function latestPaidEnd(userId: string): Promise<Date | null> {
     const last = await db.subscription.findFirst({ where: { userId, status: "ACTIVE" }, orderBy: { endsAt: "desc" }, select: { endsAt: true } })
     return last?.endsAt ?? null
 }
-
-export const PAYMENT_KEYS = { upiId: "payment.upiId", payee: "payment.payee" } as const
 
 export async function paymentSettings(): Promise<{ upiId: string; payee: string }> {
     const rows = await db.appSetting.findMany({ where: { key: { in: Object.values(PAYMENT_KEYS) } } })
