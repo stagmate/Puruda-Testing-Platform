@@ -5,9 +5,15 @@ import { usePathname } from "next/navigation"
 import { isDashboardPath } from "@/lib/dashboard-routes"
 import Link from "next/link"
 import { BrandLogo } from "@/components/brand"
-import { Menu, X, ArrowRight, ShieldCheck } from "lucide-react"
+import { Menu, X, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { DemoRequestDialog } from "./landing/demo-request-dialog"
+
+const NAV = [
+    { href: "/pyq", label: "Free JEE PYQs", accent: true },
+    { href: "/#students", label: "Mock tests" },
+    { href: "/#simulator", label: "Test screen" },
+    { href: "/#faq", label: "FAQ" },
+]
 
 export function GlobalHeader() {
     const pathname = usePathname()
@@ -24,45 +30,24 @@ export function GlobalHeader() {
                 </Link>
 
                 {/* Desktop Nav Items */}
-                <nav className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
-                    <Link href="/pyq" className="flex items-center gap-1.5 font-bold text-orange-600 transition-colors hover:text-orange-700">
-                        Free JEE PYQs
-                    </Link>
-                    <a href="/#solutions" className="hover:text-indigo-600 transition-colors">
-                        Solutions
-                    </a>
-                    <a href="/#features" className="hover:text-indigo-600 transition-colors">
-                        Features
-                    </a>
-                    <a href="/#simulator" className="hover:text-indigo-600 transition-colors flex items-center gap-1 text-indigo-600 font-bold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
-                        Live Simulator
-                    </a>
-                    <a href="/#pricing" className="hover:text-indigo-600 transition-colors">
-                        Licensing & Plans
-                    </a>
-                    <a href="/#faq" className="hover:text-indigo-600 transition-colors">
-                        FAQ
-                    </a>
+                <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                    {NAV.map(n => (
+                        <Link key={n.href} href={n.href} className={n.accent ? "font-bold text-orange-600 hover:text-orange-700" : "hover:text-indigo-600 transition-colors"}>
+                            {n.label}
+                        </Link>
+                    ))}
                 </nav>
 
                 {/* Action CTAs */}
                 <div className="hidden sm:flex items-center gap-3">
-                    <DemoRequestDialog defaultTier="Institute Pro">
-                        <Button
-                            variant="outline"
-                            size="sm"
-                            className="h-10 px-4 rounded-xl text-xs font-bold border-slate-200 text-slate-700 hover:bg-slate-50"
-                        >
-                            Request Campus Demo
-                        </Button>
-                    </DemoRequestDialog>
                     <Link href="/login">
-                        <Button
-                            size="sm"
-                            className="h-10 px-5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-100 flex items-center gap-1.5"
-                        >
-                            Portal Login <ArrowRight className="h-3.5 w-3.5" />
+                        <Button variant="outline" size="sm" className="h-10 px-4 rounded-xl text-xs font-bold border-slate-200 text-slate-700 hover:bg-slate-50">
+                            Student login
+                        </Button>
+                    </Link>
+                    <Link href="/pyq/signup">
+                        <Button size="sm" className="h-10 px-5 rounded-xl text-xs font-bold bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-100 flex items-center gap-1.5">
+                            Start free <ArrowRight className="h-3.5 w-3.5" />
                         </Button>
                     </Link>
                 </div>
@@ -81,56 +66,19 @@ export function GlobalHeader() {
             {mobileOpen && (
                 <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-5 space-y-4 shadow-xl animate-in slide-in-from-top-2">
                     <div className="flex flex-col space-y-3 font-semibold text-sm text-slate-700">
-                        <Link href="/pyq" onClick={() => setMobileOpen(false)} className="py-1 font-bold text-orange-600">
-                            Free JEE PYQ mock tests
-                        </Link>
-                        <a
-                            href="/#solutions"
-                            onClick={() => setMobileOpen(false)}
-                            className="py-1 hover:text-indigo-600"
-                        >
-                            Solutions (Coaching, Schools, Colleges)
-                        </a>
-                        <a
-                            href="/#features"
-                            onClick={() => setMobileOpen(false)}
-                            className="py-1 hover:text-indigo-600"
-                        >
-                            Features & Anti-Cheat
-                        </a>
-                        <a
-                            href="/#simulator"
-                            onClick={() => setMobileOpen(false)}
-                            className="py-1 text-indigo-600 font-bold"
-                        >
-                            Live Test Simulator
-                        </a>
-                        <a
-                            href="/#pricing"
-                            onClick={() => setMobileOpen(false)}
-                            className="py-1 hover:text-indigo-600"
-                        >
-                            Institutional Licensing
-                        </a>
-                        <a
-                            href="/#faq"
-                            onClick={() => setMobileOpen(false)}
-                            className="py-1 hover:text-indigo-600"
-                        >
-                            FAQ
-                        </a>
+                        {NAV.map(n => (
+                            <Link key={n.href} href={n.href} onClick={() => setMobileOpen(false)} className={n.accent ? "py-1 font-bold text-orange-600" : "py-1 hover:text-indigo-600"}>
+                                {n.label}
+                            </Link>
+                        ))}
                     </div>
                     <div className="pt-3 border-t border-slate-100 flex flex-col gap-2">
-                        <Link href="/login" onClick={() => setMobileOpen(false)}>
-                            <Button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold h-11 rounded-xl">
-                                Portal Login
-                            </Button>
+                        <Link href="/pyq/signup" onClick={() => setMobileOpen(false)}>
+                            <Button className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold h-11 rounded-xl">Practise PYQs free</Button>
                         </Link>
-                        <DemoRequestDialog defaultTier="Institute Pro">
-                            <Button variant="outline" className="w-full font-semibold h-11 rounded-xl">
-                                Request Campus Demo
-                            </Button>
-                        </DemoRequestDialog>
+                        <Link href="/login" onClick={() => setMobileOpen(false)}>
+                            <Button variant="outline" className="w-full font-semibold h-11 rounded-xl">Student login</Button>
+                        </Link>
                     </div>
                 </div>
             )}

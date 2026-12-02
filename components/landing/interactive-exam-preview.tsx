@@ -107,16 +107,16 @@ export function InteractiveExamPreview() {
                 {/* Heading */}
                 <div className="text-center max-w-3xl mx-auto space-y-4">
                     <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold uppercase tracking-wider">
-                        <Zap className="h-3.5 w-3.5 text-indigo-600" /> Live Interactive Preview
+                        <Zap className="h-3.5 w-3.5 text-indigo-600" /> Interactive preview
                     </div>
                     <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
-                        Experience the Test Engine{" "}
+                        Try the{" "}
                         <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                            First-Hand
+                            test screen
                         </span>
                     </h2>
                     <p className="text-base md:text-lg text-slate-600">
-                        See why coaching institutes and universities trust IIT NEET Prep. Test-drive the real student examination console, live proctoring safeguards, and diagnostic scoreboards below.
+                        This is the screen you take PYQ tests and mock tests on. Pick an option, move between questions, and see the solution and your report at the end.
                     </p>
                 </div>
 
@@ -172,7 +172,7 @@ export function InteractiveExamPreview() {
                                             LIVE TEST
                                         </span>
                                     </div>
-                                    <p className="text-xs text-slate-400">Batch: Morning Super-30 • IIT NEET Prep Demo Academy</p>
+                                    <p className="text-xs text-slate-400">Batch: JEE Mains • Puruda Classes</p>
                                 </div>
                             </div>
 
