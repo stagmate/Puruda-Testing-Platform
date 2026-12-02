@@ -18,6 +18,8 @@ export type ManagedTest = {
     title: string
     duration: number
     isPublished: boolean
+    /** Also offered to individual subscribers (with no batches: subscribers only). */
+    forSubscribers?: boolean
     startTime: string | null
     endTime: string | null
     markingScheme: string | null
@@ -122,11 +124,14 @@ export function TestList({ tests, batches, onChanged, canDelete }: { tests: Mana
                             <div className="min-w-0">
                                 <p className="text-base font-semibold text-slate-900">{t.title}</p>
                                 <p className="mt-0.5 text-xs text-muted-foreground">
-                                    {[t.course?.name, t.batches.map(b => b.name).join(", ") || "All students", `${t._count.questions} Qs`, `${t.duration} min`, results ? `${results} result${results === 1 ? "" : "s"}` : null].filter(Boolean).join(" • ")}
+                                    {[t.course?.name, t.batches.map(b => b.name).join(", ") || (t.forSubscribers ? "Subscribers only" : "All students"), `${t._count.questions} Qs`, `${t.duration} min`, results ? `${results} result${results === 1 ? "" : "s"}` : null].filter(Boolean).join(" • ")}
                                 </p>
                                 <p className="mt-0.5 text-xs text-muted-foreground">Marking: {describeScheme(parseScheme(t.markingScheme))}</p>
                             </div>
-                            <span className={cn("shrink-0 rounded px-2 py-0.5 text-xs font-semibold", status.style)} title={status.detail}>{status.label}</span>
+                            <span className="flex shrink-0 items-center gap-1.5">
+                                {t.forSubscribers && <span className="rounded bg-orange-100 px-2 py-0.5 text-xs font-semibold text-orange-800" title="Offered to individual students with a subscription">Subscribers</span>}
+                                <span className={cn("rounded px-2 py-0.5 text-xs font-semibold", status.style)} title={status.detail}>{status.label}</span>
+                            </span>
                         </div>
                         <p className="mt-1 text-xs text-slate-600">{status.detail}</p>
                         {t.resultMode === "MANUAL" && (
@@ -216,6 +221,7 @@ function SavedTestPreview({ test, onClose }: { test: ManagedTest; onClose: () =>
 
 function TestSettingsDialog({ test, onClose, onSave }: { test: ManagedTest; onClose: () => void; onSave: (body: Record<string, unknown>) => Promise<boolean> }) {
     const [published, setPublished] = useState(test.isPublished)
+    const [subscribers, setSubscribers] = useState(!!test.forSubscribers)
     const [start, setStart] = useState(toLocalInput(test.startTime))
     const [end, setEnd] = useState(toLocalInput(test.endTime))
     const original = parseScheme(test.markingScheme)
@@ -229,6 +235,7 @@ function TestSettingsDialog({ test, onClose, onSave }: { test: ManagedTest; onCl
         setSaving(true)
         const ok = await onSave({
             isPublished: published,
+            forSubscribers: subscribers,
             startTime: fromLocalInput(start),
             endTime: fromLocalInput(end),
             ...(markingChanged ? { marking: scheme } : {}),
@@ -249,6 +256,7 @@ function TestSettingsDialog({ test, onClose, onSave }: { test: ManagedTest; onCl
                     <Checkbox checked={published} onCheckedChange={c => setPublished(c === true)} />
                     Published (visible to students)
                 </label>
+                <SubscribersCheckbox checked={subscribers} onChange={setSubscribers} noBatches={test.batches.length === 0} />
                 <div className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1">
                         <Label htmlFor="opens">Opens (optional)</Label>
@@ -322,7 +330,8 @@ function ReleaseDialog({ test, batches, onClose, onSave }: {
 }) {
     const current = new Set(test.batches.map(b => b.id).filter((id): id is string => !!id))
     const [chosen, setChosen] = useState<Set<string>>(current)
-    const [everyone, setEveryone] = useState(test.isPublished && current.size === 0)
+    const [everyone, setEveryone] = useState(test.isPublished && current.size === 0 && !test.forSubscribers)
+    const [subscribers, setSubscribers] = useState(!!test.forSubscribers)
     // Opens later only if its start time is still ahead (worked out once, when the dialog opens).
     const [opensLater, setOpensLater] = useState(() => !!test.startTime && new Date(test.startTime).getTime() > Date.now())
     const [start, setStart] = useState(() => (opensLater ? toLocalInput(test.startTime) : ""))
@@ -332,13 +341,14 @@ function ReleaseDialog({ test, batches, onClose, onSave }: {
     const picked = batches.filter(b => chosen.has(b.id))
     const studentCount = picked.reduce((n, b) => n + (b._count?.students ?? 0), 0)
     const empty = picked.filter(b => (b._count?.students ?? 0) === 0)
-    const ready = (everyone || chosen.size > 0) && (!opensLater || !!start)
+    const ready = (everyone || chosen.size > 0 || subscribers) && (!opensLater || !!start)
 
     const release = async () => {
         setSaving(true)
         const ok = await onSave({
             batchIds: everyone ? [] : Array.from(chosen),
             isPublished: true,
+            forSubscribers: subscribers,
             startTime: opensLater ? fromLocalInput(start) : null,
             endTime: fromLocalInput(end),
         })
@@ -380,6 +390,7 @@ function ReleaseDialog({ test, batches, onClose, onSave }: {
                         <Checkbox checked={everyone} onCheckedChange={v => setEveryone(v === true)} disabled={saving} />
                         All students (any batch)
                     </label>
+                    <SubscribersCheckbox checked={subscribers} onChange={setSubscribers} disabled={saving} noBatches={!everyone && chosen.size === 0} />
                     {!everyone && empty.length > 0 && (
                         <p className="text-sm text-amber-800">
                             {empty.map(b => b.name).join(", ")} {empty.length === 1 ? "has" : "have"} no students yet. Add them under Courses &amp; Batches → Batch Students, or they won&apos;t see the test.
@@ -404,9 +415,27 @@ function ReleaseDialog({ test, batches, onClose, onSave }: {
                     {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     {everyone
                         ? `Release to all students${opensLater ? "" : " now"}`
+                        : chosen.size === 0 && subscribers
+                        ? `Release to subscribers only${opensLater ? "" : " now"}`
                         : `Release to ${picked.length || "…"} batch${picked.length === 1 ? "" : "es"} (${studentCount} student${studentCount === 1 ? "" : "s"})${opensLater ? "" : " now"}`}
                 </Button>
             </DialogContent>
         </Dialog>
+    )
+}
+
+/** "Also offer to individual subscribers" (paid individual students). */
+function SubscribersCheckbox({ checked, onChange, disabled, noBatches }: { checked: boolean; onChange: (v: boolean) => void; disabled?: boolean; noBatches: boolean }) {
+    return (
+        <label className="flex items-start gap-2 rounded-md border border-orange-200 bg-orange-50/60 p-2.5 text-sm">
+            <Checkbox className="mt-0.5" checked={checked} onCheckedChange={v => onChange(v === true)} disabled={disabled} />
+            <span>
+                <span className="font-medium text-slate-900">Available to subscribers</span>
+                <span className="block text-xs text-slate-600">
+                    Individual students with a ₹49/month or ₹500/year subscription can take it from their practice dashboard.
+                    {checked && noBatches ? " With no batch chosen, only subscribers see it." : ""}
+                </span>
+            </span>
+        </label>
     )
 }

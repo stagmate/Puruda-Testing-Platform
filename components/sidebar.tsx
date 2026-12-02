@@ -6,7 +6,7 @@ import { signOutTo } from "@/components/session-guard"
 import { cn } from "@/lib/utils"
 import { BrandMark } from "@/components/brand"
 import { ADMIN_SECTIONS, adminSectionHref } from "@/lib/admin-sections"
-import { LayoutDashboard, BookOpen, FileQuestion, PenTool, LogOut, History, type LucideIcon } from "lucide-react"
+import { LayoutDashboard, BookOpen, FileQuestion, PenTool, LogOut, History, Crown, type LucideIcon } from "lucide-react"
 
 type NavRoute = { key: string; label: string; icon: LucideIcon; href: string; color: string }
 
@@ -43,6 +43,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         ...(isLearner ? [
             { key: "overview", label: "PYQ Practice", icon: LayoutDashboard, href: "/practice", color: "text-sky-400" },
             { key: "attempts", label: "My attempts", icon: History, href: "/practice/attempts", color: "text-emerald-400" },
+            { key: "premium", label: "Subscription", icon: Crown, href: "/practice/premium", color: "text-amber-400" },
         ] : []),
     ]
 

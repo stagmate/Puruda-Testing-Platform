@@ -6,7 +6,8 @@ import { seesOnlyAssignedTests } from "@/lib/test-access"
 
 // Tests the logged-in student can see: published, and either assigned to one of
 // their batches or not assigned to any batch (unless their batch is set to
-// "assigned tests only").
+// "assigned tests only"). A test for subscribers with no batch is not open to
+// every student: it is for individual subscribers only.
 export async function GET() {
     const auth = await requireRole(["STUDENT", "ADMIN"])
     if (auth.response) return auth.response
@@ -18,7 +19,7 @@ export async function GET() {
         where: auth.user.role === "ADMIN" ? { isPublished: true } : {
             isPublished: true,
             OR: [
-                ...(assignedOnly ? [] : [{ batches: { none: {} } }]),
+                ...(assignedOnly ? [] : [{ batches: { none: {} }, forSubscribers: false }]),
                 { batches: { some: { students: { some: { id: userId } } } } }
             ]
         },

@@ -9,6 +9,7 @@ import { InstitutionsSection } from "@/components/landing/institutions-section"
 import { FeaturesGrid } from "@/components/landing/features-grid"
 import { LicensingSection } from "@/components/landing/licensing-section"
 import { formatYears, loadPyqStats, type PyqStats } from "@/lib/pyq-stats"
+import { PLANS, YEARLY_SAVING, rupees } from "@/lib/subscription"
 
 export const metadata: Metadata = {
     title: "IIT NEET Prep · Free JEE PYQs, mock tests and a test platform for coaching institutes",
@@ -25,6 +26,7 @@ export default async function Home() {
         <main className="flex min-h-screen flex-col bg-white">
             <Hero stats={stats} />
             <PyqSection stats={stats} />
+            <StudentPlans />
             <StudentsSection />
             <InstitutionsSection />
             <InteractiveExamPreview />
@@ -221,6 +223,51 @@ function StudentsSection() {
     )
 }
 
+/* ------------------------------------------------------- student plans */
+
+function StudentPlans() {
+    const free = ["Every published JEE Main previous-year paper", "Chapter-wise PYQ sets", "Practice mode and timed test mode", "Solutions, accuracy and time per question"]
+    const paid = ["Everything in Free", "Full-length mock tests from our institute test series", "Chapter-wise practice from the full question bank", "Score, solutions and review for every mock"]
+    return (
+        <section id="plans" className="scroll-mt-24 bg-slate-50 py-16 sm:py-20">
+            <div className="mx-auto max-w-5xl px-4 sm:px-6">
+                <div className="text-center">
+                    <p className="text-sm font-bold uppercase tracking-wider text-orange-600">Plans for students</p>
+                    <h2 className="mt-1 text-3xl font-bold text-slate-900 sm:text-4xl">Start free. Go further for {rupees(PLANS.MONTHLY.amount)} a month.</h2>
+                    <p className="mx-auto mt-2 max-w-2xl text-slate-600">PYQs are free for everyone. Subscribe to take the mock tests and practise from the question bank that institutes use.</p>
+                </div>
+                <div className="mt-10 grid gap-5 md:grid-cols-2">
+                    <div className="flex flex-col rounded-3xl border bg-white p-6 shadow-sm sm:p-8">
+                        <p className="text-sm font-bold uppercase tracking-wide text-slate-500">Free</p>
+                        <p className="mt-2 text-4xl font-extrabold text-slate-900">{rupees(0)}</p>
+                        <p className="text-sm text-slate-500">Previous-year questions, forever free</p>
+                        <PlanList items={free} />
+                        <Link href="/pyq/signup" className="mt-auto inline-flex h-11 items-center justify-center rounded-xl border-2 border-slate-900 font-bold text-slate-900 hover:bg-slate-900 hover:text-white">Sign up free</Link>
+                    </div>
+                    <div className="relative flex flex-col rounded-3xl border-2 border-indigo-600 bg-white p-6 shadow-xl shadow-indigo-100 sm:p-8">
+                        <span className="absolute -top-3 left-6 rounded-full bg-indigo-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">Student subscription</span>
+                        <p className="text-sm font-bold uppercase tracking-wide text-indigo-600">Mock tests + question bank</p>
+                        <p className="mt-2 text-4xl font-extrabold text-slate-900">{rupees(PLANS.MONTHLY.amount)}<span className="text-lg font-semibold text-slate-500">/month</span></p>
+                        <p className="text-sm text-slate-600">or <b>{rupees(PLANS.YEARLY.amount)}/year</b> <span className="ml-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">save {rupees(YEARLY_SAVING)}</span></p>
+                        <PlanList items={paid} />
+                        <Link href="/pyq/signup" className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-indigo-600 font-bold text-white hover:bg-indigo-700">Sign up, then subscribe <ArrowRight className="h-4 w-4" /></Link>
+                        <p className="mt-2 text-center text-xs text-slate-500">Pay by UPI (Google Pay, PhonePe, Paytm, BHIM). Access starts once your payment is confirmed.</p>
+                    </div>
+                </div>
+                <p className="mt-6 text-center text-sm text-slate-600">Running a coaching institute or school? <a href="#pricing" className="font-semibold text-indigo-600 hover:underline">See institute plans</a></p>
+            </div>
+        </section>
+    )
+}
+
+function PlanList({ items }: { items: string[] }) {
+    return (
+        <ul className="my-6 space-y-2.5">
+            {items.map(i => <li key={i} className="flex items-start gap-2 text-sm text-slate-700"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />{i}</li>)}
+        </ul>
+    )
+}
+
 /* -------------------------------------------------------------- steps */
 
 function HowItWorks() {
@@ -254,7 +301,8 @@ function HowItWorks() {
 /* ---------------------------------------------------------------- FAQ */
 
 const FAQS = [
-    { q: "Is it really free?", a: "Yes. Practising previous-year questions is free for every student: sign up with your name and mobile number and start solving. There is no fee and no card needed." },
+    { q: "Is it really free?", a: `Yes. Practising previous-year questions is free for every student: sign up with your name and mobile number and start solving, with no fee. Full-length mock tests and question-bank practice come with a subscription of ${rupees(PLANS.MONTHLY.amount)} a month or ${rupees(PLANS.YEARLY.amount)} a year.` },
+    { q: "What do I get with a subscription, and how do I pay?", a: `The full-length mock tests from our institute test series (timed like the exam, with score and worked solutions) and chapter-wise practice from the full question bank. Pay ${rupees(PLANS.MONTHLY.amount)}/month or ${rupees(PLANS.YEARLY.amount)}/year by UPI from the Subscription page after you sign up, then enter your UPI transaction ID. Access starts as soon as the payment is confirmed. PYQs stay free either way.` },
     { q: "Which exams do the PYQs cover?", a: "The free library covers JEE Main previous-year questions in Physics, Chemistry and Mathematics. New papers are added to it over time." },
     { q: "What is the difference between Practice and Test mode?", a: "Practice mode has no timer and shows the answer and solution as soon as you mark an option. Test mode runs on the exam timer with JEE Main marking (+4 / −1) and shows your score, accuracy and solutions at the end." },
     { q: "Why do I need an OTP to sign up?", a: "The OTP confirms the mobile number is yours. It is also how you log in later, so you never need a password." },

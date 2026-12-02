@@ -25,6 +25,7 @@ export function GlobalFooter() {
                         { href: "/pyq", label: "JEE Main PYQ library" },
                         { href: "/pyq/signup", label: "Sign up with your phone" },
                         { href: "/pyq/login", label: "Log in (PYQ account)" },
+                        { href: "/#plans", label: "Student plans: ₹49/month" },
                     ]} />
                     <FooterColumn title="Students" links={[
                         { href: "/login", label: "Student login" },

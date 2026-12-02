@@ -14,7 +14,7 @@ const NAV = [
     { href: "/#students", label: "Mock tests" },
     { href: "/#solutions", label: "For institutes" },
     { href: "/#features", label: "Features" },
-    { href: "/#pricing", label: "Pricing" },
+    { href: "/#plans", label: "Plans" },
     { href: "/#faq", label: "FAQ" },
 ]
 
