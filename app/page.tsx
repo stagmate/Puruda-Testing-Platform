@@ -5,11 +5,14 @@ import {
     Layers, ListChecks, Maximize2, Smartphone, Target, Timer, Trophy,
 } from "lucide-react"
 import { InteractiveExamPreview } from "@/components/landing/interactive-exam-preview"
+import { InstitutionsSection } from "@/components/landing/institutions-section"
+import { FeaturesGrid } from "@/components/landing/features-grid"
+import { LicensingSection } from "@/components/landing/licensing-section"
 import { formatYears, loadPyqStats, type PyqStats } from "@/lib/pyq-stats"
 
 export const metadata: Metadata = {
-    title: "IIT NEET Prep · Free JEE PYQs and mock tests, with Puruda Classes",
-    description: "Practise JEE Main previous-year questions free as full papers or chapter-wise sets, and take full-length mock tests with question-wise solutions. In collaboration with Puruda Classes.",
+    title: "IIT NEET Prep · Free JEE PYQs, mock tests and a test platform for coaching institutes",
+    description: "Practise JEE Main previous-year questions free as full papers or chapter-wise sets. Coaching institutes run full-length mock tests with question-wise solutions, ranks and reports for their students.",
 }
 // PYQ counts come from the live question bank.
 export const dynamic = "force-dynamic"
@@ -23,7 +26,10 @@ export default async function Home() {
             <Hero stats={stats} />
             <PyqSection stats={stats} />
             <StudentsSection />
+            <InstitutionsSection />
             <InteractiveExamPreview />
+            <FeaturesGrid />
+            <LicensingSection />
             <HowItWorks />
             <Faq />
             <FinalCta />
@@ -60,6 +66,10 @@ function Hero({ stats }: { stats: PyqStats }) {
                     </div>
                     <p className="flex items-center gap-2 text-sm text-indigo-200">
                         <Smartphone className="h-4 w-4 shrink-0" />Sign up with your name and mobile number, verified by OTP. No password, no fee.
+                    </p>
+                    <p className="text-sm text-indigo-200">
+                        Run a coaching institute or school?{" "}
+                        <a href="#solutions" className="font-semibold text-white underline decoration-orange-400 underline-offset-4 hover:text-orange-300">Run your tests on IIT NEET Prep →</a>
                     </p>
                 </div>
 
@@ -185,7 +195,7 @@ function PyqSection({ stats }: { stats: PyqStats }) {
 
 function StudentsSection() {
     const items = [
-        { icon: ListChecks, title: "Full-length mock tests", text: "JEE Main pattern mocks, set by Puruda Classes for your batch, open from your dashboard." },
+        { icon: ListChecks, title: "Full-length mock tests", text: "JEE Main pattern mocks set by your institute for your batch, open from your dashboard." },
         { icon: Maximize2, title: "Exam-like test screen", text: "Question palette, mark for review, section switching and a running timer, one question per screen." },
         { icon: CheckCircle2, title: "Question-wise solutions", text: "After you submit: your answer, the correct one and a worked solution for every question." },
         { icon: Trophy, title: "Ranks & reports", text: "Your score, rank in the batch, accuracy and time per question, subject by subject." },
@@ -195,9 +205,9 @@ function StudentsSection() {
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
                     <div className="space-y-4">
-                        <p className="text-sm font-bold uppercase tracking-wider text-indigo-600">For Puruda Classes students</p>
+                        <p className="text-sm font-bold uppercase tracking-wider text-indigo-600">For enrolled students</p>
                         <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">Your mock tests, results and solutions in one place</h2>
-                        <p className="text-slate-600">Log in with the account Puruda Classes gave you to see the tests for your batch, attempt them on the exam-style screen, and review every question afterwards.</p>
+                        <p className="text-slate-600">Log in with the account your coaching institute gave you to see the tests for your batch, attempt them on the exam-style screen, and review every question afterwards.</p>
                         <Link href="/login" className="inline-flex h-11 items-center gap-2 rounded-xl bg-indigo-600 px-5 font-bold text-white hover:bg-indigo-700">
                             Student login <ArrowRight className="h-4 w-4" />
                         </Link>
@@ -248,16 +258,35 @@ const FAQS = [
     { q: "Which exams do the PYQs cover?", a: "The free library covers JEE Main previous-year questions in Physics, Chemistry and Mathematics. New papers are added to it over time." },
     { q: "What is the difference between Practice and Test mode?", a: "Practice mode has no timer and shows the answer and solution as soon as you mark an option. Test mode runs on the exam timer with JEE Main marking (+4 / −1) and shows your score, accuracy and solutions at the end." },
     { q: "Why do I need an OTP to sign up?", a: "The OTP confirms the mobile number is yours. It is also how you log in later, so you never need a password." },
-    { q: "I'm a Puruda Classes student. How do I log in?", a: "Use Student login with the email and password Puruda Classes gave you. Your batch's mock tests, results and solutions are on your dashboard." },
+    { q: "My coaching institute uses IIT NEET Prep. How do I log in?", a: "Use Student login with the email and password your institute gave you. Your batch's mock tests, results and solutions are on your dashboard." },
     { q: "Can I see where I went wrong after a mock test?", a: "Yes. After you submit, every question shows your answer, the correct answer, the time you spent and a worked solution." },
+]
+
+const INSTITUTE_FAQS = [
+    { q: "How does the institutional license subscription work?", a: "Our licensing model is tailored for institutions (coaching centers, schools, colleges) with transparent fixed tiers or custom campus-wide quotas. Unlike legacy software that charges per test taken, IIT NEET Prep allows unlimited tests and attempts within your enrolled student quota. Annual plans receive a 20% institutional discount." },
+    { q: "Can we import our existing questions from CSV or PDF files?", a: "Yes! IIT NEET Prep includes a high-speed bulk ingestion engine. You can upload questions in bulk using standard CSV spreadsheets or PDF question papers. The system automatically extracts question statements, choices (A, B, C, D), answer keys, LaTeX math notation, and diagram attachments." },
+    { q: "How does the Anti-Cheat Proctoring prevent student cheating?", a: "IIT NEET Prep operates an in-browser secure sandbox. When a student starts an exam, fullscreen mode is strictly enforced. The platform immediately logs window defocus, tab switching, and copy-paste attempts. Administrators can configure maximum allowable warnings before a test is automatically locked or submitted." },
+    { q: "Can we schedule tests for specific batches with strict start/end times?", a: "Yes. Tests can be assigned to individual batches (e.g., 'Morning JEE Super-30' or 'Section 12-A'). You can configure an exact Start Time, End Time, and Test Duration window. You can also toggle whether students see instant results or whether scores remain hidden until the review window ends." },
+    { q: "Do you support offline physical exams if our campus lacks enough computers?", a: "Absolutely. IIT NEET Prep features a dedicated Printable Test Mode. With one click, teachers can generate a clean, publication-ready PDF question paper formatted for print, accompanied by a separate instructor answer key and OMR evaluation sheet." },
+    { q: "Can teachers and faculty members have delegated access without full admin rights?", a: "Yes. IIT NEET Prep includes a multi-tiered role architecture: Admins manage institute courses, subjects, and licenses; Teachers are assigned specific batches and subjects to upload questions, create homework tests, and conduct performance reviews; Students only see their enrolled tests and personal progress cards." },
 ]
 
 function Faq() {
     return (
         <section id="faq" className="scroll-mt-24 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
-            <h2 className="text-center text-3xl font-bold text-slate-900">Questions students ask</h2>
-            <div className="mt-8 divide-y rounded-2xl border bg-white shadow-sm">
-                {FAQS.map(f => (
+            <h2 className="text-center text-3xl font-bold text-slate-900">Frequently asked questions</h2>
+            <FaqGroup title="For students" items={FAQS} />
+            <FaqGroup title="For coaching institutes & schools" items={INSTITUTE_FAQS} />
+        </section>
+    )
+}
+
+function FaqGroup({ title, items }: { title: string; items: { q: string; a: string }[] }) {
+    return (
+        <div className="mt-8">
+            <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-500">{title}</h3>
+            <div className="divide-y rounded-2xl border bg-white shadow-sm">
+                {items.map(f => (
                     <details key={f.q} className="group px-5 py-4 [&_summary::-webkit-details-marker]:hidden">
                         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-900">
                             {f.q}
@@ -267,7 +296,7 @@ function Faq() {
                     </details>
                 ))}
             </div>
-        </section>
+        </div>
     )
 }
 

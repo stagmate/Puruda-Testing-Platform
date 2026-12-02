@@ -7,11 +7,14 @@ import Link from "next/link"
 import { BrandLogo } from "@/components/brand"
 import { Menu, X, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { DemoRequestDialog } from "./landing/demo-request-dialog"
 
 const NAV = [
     { href: "/pyq", label: "Free JEE PYQs", accent: true },
     { href: "/#students", label: "Mock tests" },
-    { href: "/#simulator", label: "Test screen" },
+    { href: "/#solutions", label: "For institutes" },
+    { href: "/#features", label: "Features" },
+    { href: "/#pricing", label: "Pricing" },
     { href: "/#faq", label: "FAQ" },
 ]
 
@@ -30,7 +33,7 @@ export function GlobalHeader() {
                 </Link>
 
                 {/* Desktop Nav Items */}
-                <nav className="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+                <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-semibold text-slate-600">
                     {NAV.map(n => (
                         <Link key={n.href} href={n.href} className={n.accent ? "font-bold text-orange-600 hover:text-orange-700" : "hover:text-indigo-600 transition-colors"}>
                             {n.label}
@@ -42,7 +45,7 @@ export function GlobalHeader() {
                 <div className="hidden sm:flex items-center gap-3">
                     <Link href="/login">
                         <Button variant="outline" size="sm" className="h-10 px-4 rounded-xl text-xs font-bold border-slate-200 text-slate-700 hover:bg-slate-50">
-                            Student login
+                            Log in
                         </Button>
                     </Link>
                     <Link href="/pyq/signup">
@@ -79,6 +82,9 @@ export function GlobalHeader() {
                         <Link href="/login" onClick={() => setMobileOpen(false)}>
                             <Button variant="outline" className="w-full font-semibold h-11 rounded-xl">Student login</Button>
                         </Link>
+                        <DemoRequestDialog defaultTier="Institute Pro">
+                            <Button variant="outline" className="w-full font-semibold h-11 rounded-xl">Request a demo for your institute</Button>
+                        </DemoRequestDialog>
                     </div>
                 </div>
             )}
