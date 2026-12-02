@@ -5,13 +5,13 @@ import { cleanName, dbErrorResponse } from "@/lib/api-errors"
 
 type Params = { params: Promise<{ id: string }> }
 
-// Rename a batch or move it to another course
+// Rename a batch, move it to another course, or limit its students to assigned tests
 export async function PATCH(req: Request, { params }: Params) {
     const auth = await requireRole(ADMIN_ONLY)
     if (auth.response) return auth.response
     const { id } = await params
     const body = await req.json().catch(() => null)
-    const data: { name?: string; courseId?: string } = {}
+    const data: { name?: string; courseId?: string; assignedTestsOnly?: boolean } = {}
     if (body?.name !== undefined) {
         const name = cleanName(body.name)
         if (!name) return new NextResponse("Name is required", { status: 400 })
@@ -21,6 +21,7 @@ export async function PATCH(req: Request, { params }: Params) {
         if (typeof body.courseId !== "string" || !body.courseId) return new NextResponse("Choose a course", { status: 400 })
         data.courseId = body.courseId
     }
+    if (body?.assignedTestsOnly !== undefined) data.assignedTestsOnly = body.assignedTestsOnly === true
     try {
         return NextResponse.json(await db.batch.update({ where: { id }, data }))
     } catch (error) {

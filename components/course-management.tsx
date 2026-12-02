@@ -16,7 +16,7 @@ import {
 } from "@/components/admin/kit"
 
 type Course = { id: string; name: string; batches: { id: string; name: string }[]; _count?: { batches: number; tests: number; questions: number } }
-type Batch = { id: string; name: string; courseId: string; course?: { name: string } | null; _count?: { students: number; tests: number; assignments: number } }
+type Batch = { id: string; name: string; courseId: string; assignedTestsOnly?: boolean; course?: { name: string } | null; _count?: { students: number; tests: number; assignments: number } }
 type Subject = { id: string; name: string; _count?: { chapters: number; questions: number } }
 type Teacher = { id: string; name: string | null; email: string }
 type Assignment = {
@@ -194,7 +194,7 @@ function BatchesTab({ batches, courses, loading, reload, onManageStudents }: {
                     rowKey={b => b.id}
                     empty={<EmptyState icon={Layers} title={batches.length ? "No batch matches" : "No batches yet"} hint={courses.length ? undefined : "Add a course first, then create batches in it."} />}
                     columns={[
-                        { header: "Batch", cell: b => <span className="font-semibold text-slate-900">{b.name}</span> },
+                        { header: "Batch", cell: b => <span className="font-semibold text-slate-900">{b.name}{b.assignedTestsOnly && <Badge tone="amber" className="ml-2 align-middle">Assigned tests only</Badge>}</span> },
                         { header: "Course", cell: b => b.course ? <Badge tone="indigo">{b.course.name}</Badge> : <span className="text-slate-400">—</span> },
                         {
                             header: "Students", className: "w-28", cell: b => {
@@ -248,6 +248,7 @@ function BatchDialog({ open, batch, courses, defaultCourseId, onClose, onSaved }
 }) {
     const [name, setName] = useState("")
     const [courseId, setCourseId] = useState("")
+    const [assignedOnly, setAssignedOnly] = useState(false)
     const [busy, setBusy] = useState(false)
     const [error, setError] = useState("")
 
@@ -258,13 +259,14 @@ function BatchDialog({ open, batch, courses, defaultCourseId, onClose, onSaved }
         setLastKey(key)
         setName(batch?.name ?? "")
         setCourseId(batch?.courseId ?? defaultCourseId)
+        setAssignedOnly(batch?.assignedTestsOnly ?? false)
         setError("")
     }
 
     const save = async () => {
         if (!name.trim() || !courseId) return setError("Enter a name and choose a course")
         setBusy(true)
-        const res = batch ? await send(`/api/admin/batches/${batch.id}`, "PATCH", { name, courseId }) : await send("/api/admin/batches", "POST", { name, courseId })
+        const res = batch ? await send(`/api/admin/batches/${batch.id}`, "PATCH", { name, courseId, assignedTestsOnly: assignedOnly }) : await send("/api/admin/batches", "POST", { name, courseId, assignedTestsOnly: assignedOnly })
         if (!res?.ok) { setBusy(false); return setError(await readError(res)) }
         await onSaved()
         setBusy(false)
@@ -282,6 +284,13 @@ function BatchDialog({ open, batch, courses, defaultCourseId, onClose, onSaved }
             <Field label="Batch name" htmlFor="batch-name">
                 <Input id="batch-name" value={name} onChange={e => setName(e.target.value)} placeholder="e.g. Morning Batch A" autoFocus />
             </Field>
+            <label className="flex items-start gap-3 rounded-lg border p-3 text-sm">
+                <input type="checkbox" className="mt-0.5 h-4 w-4 accent-indigo-600" checked={assignedOnly} onChange={e => setAssignedOnly(e.target.checked)} />
+                <span>
+                    <span className="font-medium text-slate-900">Assigned tests only</span>
+                    <span className="block text-slate-500">Students in this batch see only the tests released to their batch, not the tests open to all students.</span>
+                </span>
+            </label>
         </FormDialog>
     )
 }

@@ -21,9 +21,10 @@ export async function POST(req: Request) {
     const body = await req.json().catch(() => null)
     const name = cleanName(body?.name)
     const courseId = typeof body?.courseId === "string" ? body.courseId : ""
+    const assignedTestsOnly = body?.assignedTestsOnly === true
     if (!name || !courseId) return new NextResponse("Name and course are required", { status: 400 })
     try {
-        return NextResponse.json(await db.batch.create({ data: { name, courseId } }))
+        return NextResponse.json(await db.batch.create({ data: { name, courseId, assignedTestsOnly } }))
     } catch (error) {
         return dbErrorResponse(error, "batch", "BATCHES_POST")
     }
