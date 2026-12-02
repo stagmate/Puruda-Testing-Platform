@@ -1,41 +1,19 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, BookOpenCheck, Clock3, Lightbulb, Smartphone, Target, Timer, BarChart3, Layers, CheckCircle2 } from "lucide-react"
-import { db } from "@/lib/db"
-import { PUBLISHED_PYQ } from "@/lib/practice-server"
+import { formatYears, loadPyqStats } from "@/lib/pyq-stats"
 
 export const metadata: Metadata = {
-    title: "Free JEE PYQ mock tests · Puruda Classes",
+    title: "Free JEE PYQ mock tests · IIT NEET Prep",
     description: "Practise JEE previous-year questions as full-paper and chapter-wise mock tests, with solutions. Sign up free with your phone.",
 }
 // Counts come from the live question bank.
 export const dynamic = "force-dynamic"
 
-async function loadStats() {
-    try {
-        const [papers, bySubject, subjects] = await Promise.all([
-            db.pyqPaper.findMany({ where: { isPublished: true }, select: { id: true, title: true, year: true, exam: true, session: true, _count: { select: { questions: true } } }, orderBy: [{ year: "desc" }, { session: "asc" }] }),
-            db.question.groupBy({ by: ["subjectId"], where: PUBLISHED_PYQ, _count: true }),
-            db.subject.findMany({ select: { id: true, name: true } }),
-        ])
-        const chapters = await db.question.groupBy({ by: ["chapterId"], where: { ...PUBLISHED_PYQ, chapterId: { not: null } } })
-        const name = new Map(subjects.map(s => [s.id, s.name]))
-        return {
-            papers,
-            total: bySubject.reduce((n, r) => n + r._count, 0),
-            chapters: chapters.length,
-            subjects: bySubject.map(r => ({ name: (r.subjectId && name.get(r.subjectId)) || "Other", count: r._count })).sort((a, b) => b.count - a.count),
-            years: papers.length ? [Math.min(...papers.map(p => p.year)), Math.max(...papers.map(p => p.year))] : null,
-        }
-    } catch {
-        return { papers: [], total: 0, chapters: 0, subjects: [], years: null }
-    }
-}
-
 const fmt = new Intl.NumberFormat("en-IN")
 
 export default async function PyqLandingPage() {
-    const stats = await loadStats()
+    const stats = await loadPyqStats()
     const byYear = new Map<number, typeof stats.papers>()
     for (const p of stats.papers) byYear.set(p.year, [...(byYear.get(p.year) ?? []), p])
 
@@ -70,7 +48,7 @@ export default async function PyqLandingPage() {
                         <Stat value={stats.total ? fmt.format(stats.total) : "Coming soon"} label="Previous-year questions" />
                         <Stat value={stats.papers.length ? String(stats.papers.length) : "—"} label="Full papers" />
                         <Stat value={stats.chapters ? String(stats.chapters) : "—"} label="Chapters covered" />
-                        <Stat value={stats.years ? (stats.years[0] === stats.years[1] ? String(stats.years[0]) : `${stats.years[0]}–${stats.years[1]}`) : "—"} label="Years" />
+                        <Stat value={formatYears(stats.years) ?? "—"} label="Years" />
                         {stats.subjects.length > 0 && (
                             <div className="col-span-2 rounded-2xl border border-white/10 bg-white/5 p-4">
                                 <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-indigo-200">By subject</p>
