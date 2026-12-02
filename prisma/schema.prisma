@@ -368,3 +368,9 @@ model PracticeAttempt {
 
   @@index([userId, startedAt])
 }
+
+// One-time data updates already applied by scripts/one-time-updates.ts.
+model DeployStep {
+  id     String   @id
+  doneAt DateTime @default(now())
+}
