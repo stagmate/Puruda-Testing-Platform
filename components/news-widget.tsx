@@ -52,7 +52,7 @@ export function NewsWidget() {
                                         {item.title}
                                         {isNewAnnouncement({ startsAt: item.startsAt ?? item.createdAt, endsAt: item.endsAt }) && <NewBadge />}
                                     </h4>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">
+                                    <p className="whitespace-pre-line text-sm text-muted-foreground leading-relaxed">
                                         {item.content}
                                     </p>
                                     <div className="flex justify-between items-center mt-2">
