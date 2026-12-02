@@ -48,26 +48,19 @@ function Hero({ stats }: { stats: PyqStats }) {
                     </h1>
                     <p className="max-w-xl text-lg text-indigo-100">
                         Solve JEE Main previous-year questions as full papers or chapter-wise sets, free. Then check every answer with a worked solution.
-                        Puruda Classes students also take full-length mock tests here, with ranks and question-wise review.
+                        Enrolled students also take full-length mock tests here, with ranks and question-wise review.
                     </p>
                     <div className="flex flex-wrap gap-3">
                         <Link href="/pyq/signup" className="inline-flex h-12 items-center gap-2 rounded-xl bg-orange-500 px-6 text-base font-bold text-white shadow-lg shadow-orange-900/30 hover:bg-orange-600">
                             Practise PYQs free <ArrowRight className="h-5 w-5" />
                         </Link>
                         <Link href="/login" className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/30 px-6 text-base font-semibold hover:bg-white/10">
-                            <GraduationCap className="h-5 w-5" />Puruda student login
+                            <GraduationCap className="h-5 w-5" />Student login
                         </Link>
                     </div>
                     <p className="flex items-center gap-2 text-sm text-indigo-200">
                         <Smartphone className="h-4 w-4 shrink-0" />Sign up with your name and mobile number, verified by OTP. No password, no fee.
                     </p>
-                    <a href="https://purudaclasses.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-xl bg-white/5 py-1.5 pl-3 pr-1.5 text-xs font-semibold uppercase tracking-wider text-indigo-200 ring-1 ring-white/10 hover:bg-white/10">
-                        In collaboration with
-                        <span className="rounded-lg bg-white px-2.5 py-1">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src="/brand/puruda-classes.png" alt="Puruda Classes" width={353} height={77} className="h-6 w-auto" />
-                        </span>
-                    </a>
                 </div>
 
                 <SampleQuestion stats={stats} />
@@ -291,7 +284,7 @@ function FinalCta() {
                         Practise PYQs free <ArrowRight className="h-5 w-5" />
                     </Link>
                     <Link href="/login" className="inline-flex h-12 items-center rounded-xl border border-white/50 px-6 font-semibold hover:bg-white/10">
-                        Puruda student login
+                        Student login
                     </Link>
                 </div>
             </div>
