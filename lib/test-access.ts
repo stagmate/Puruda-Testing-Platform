@@ -8,6 +8,8 @@ type TestForAccess = {
     startTime: Date | null
     endTime: Date | null
     batches: { id: string }[]
+    /** Offered to individual subscribers: with no batches it is for subscribers only, not every student. */
+    forSubscribers?: boolean
 }
 
 /**
@@ -38,7 +40,7 @@ export async function studentAccessError(
             }
         })
         if (enrolled === 0) return { message: "This test is not assigned to your batch", status: 403 }
-    } else if (await seesOnlyAssignedTests(userId)) {
+    } else if (test.forSubscribers || await seesOnlyAssignedTests(userId)) {
         return { message: "This test is not assigned to your batch", status: 403 }
     }
 

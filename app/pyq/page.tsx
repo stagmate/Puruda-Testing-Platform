@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, BookOpenCheck, Clock3, Lightbulb, Smartphone, Target, Timer, BarChart3, Layers, CheckCircle2 } from "lucide-react"
 import { formatYears, loadPyqStats } from "@/lib/pyq-stats"
+import { PLANS, rupees } from "@/lib/subscription"
 
 export const metadata: Metadata = {
     title: "Free JEE PYQ mock tests · IIT NEET Prep",
@@ -128,6 +129,18 @@ export default async function PyqLandingPage() {
                         ))}
                     </div>
                 )}
+            </section>
+
+            {/* Subscription */}
+            <section className="mx-auto mb-10 max-w-6xl px-4 sm:px-6">
+                <div className="flex flex-col gap-4 rounded-3xl border-2 border-indigo-200 bg-indigo-50/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                    <div>
+                        <p className="text-sm font-bold uppercase tracking-wide text-indigo-600">Want more than PYQs?</p>
+                        <h2 className="mt-1 text-2xl font-bold text-slate-900">Full mock tests + the question bank for {rupees(PLANS.MONTHLY.amount)}/month</h2>
+                        <p className="mt-1 text-slate-600">Or {rupees(PLANS.YEARLY.amount)}/year. Paid by UPI after you sign up. PYQs stay free.</p>
+                    </div>
+                    <Link href="/#plans" className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-5 font-bold text-white hover:bg-indigo-700">See plans <ArrowRight className="h-4 w-4" /></Link>
+                </div>
             </section>
 
             {/* CTA */}

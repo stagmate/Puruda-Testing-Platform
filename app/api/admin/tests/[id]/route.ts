@@ -53,11 +53,12 @@ export async function PATCH(req: Request, { params }: Params) {
     if (!test) return new NextResponse("Test not found", { status: 404 })
 
     const data: {
-        isPublished?: boolean; startTime?: Date | null; endTime?: Date | null; markingScheme?: string
+        isPublished?: boolean; forSubscribers?: boolean; startTime?: Date | null; endTime?: Date | null; markingScheme?: string
         resultMode?: string; resultsReleasedAt?: Date | null
         batches?: { set: { id: string }[] }
     } = {}
     if (typeof body.isPublished === "boolean") data.isPublished = body.isPublished
+    if (typeof body.forSubscribers === "boolean") data.forSubscribers = body.forSubscribers
 
     // Results: instant, or manual (hidden until released). releaseResults
     // shows or hides a manual test's marks to students.

@@ -24,6 +24,7 @@ model User {
   attempts  TestAttempt[]
   sessions  UserSession[]
   practiceAttempts PracticeAttempt[]
+  subscriptions Subscription[]
 
   // Teacher Relations
   assignments TeacherAssignment[]
@@ -169,6 +170,9 @@ model Test {
   resultsReleasedAt DateTime? // MANUAL tests: when staff released the results to students
   isPublished Boolean   @default(true) // If false, hidden from students entirely (draft)
   showRank    Boolean   @default(false) // If true, students see their Rank
+  // Also offered to individual students with an active subscription (taken
+  // on the practice engine, separate from institute batches and rankings).
+  forSubscribers Boolean @default(false)
   
   courseId  String?
   course    Course?  @relation(fields: [courseId], references: [id])
@@ -350,11 +354,12 @@ model PracticeAttempt {
   id            String    @id @default(cuid())
   userId        String
   user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  kind          String    // PAPER or CHAPTER
+  kind          String    // PAPER, CHAPTER (free PYQs); MOCK, BANK (subscribers)
   mode          String    // PRACTICE or TEST
   title         String
   paperId       String?
   paper         PyqPaper? @relation(fields: [paperId], references: [id], onDelete: SetNull)
+  testId        String?   // MOCK: the institute test it was taken from (no FK: the attempt outlives the test)
   questionIds   String    // JSON array, in order
   duration      Int?      // minutes (TEST mode)
   markingScheme String
@@ -373,4 +378,31 @@ model PracticeAttempt {
 model DeployStep {
   id     String   @id
   doneAt DateTime @default(now())
+}
+
+// Individual student subscriptions (paid by UPI, confirmed by an admin).
+// Access is on while an ACTIVE row covers now (startsAt <= now < endsAt).
+model Subscription {
+  id         String    @id @default(cuid())
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan       String    // MONTHLY or YEARLY
+  amount     Int       // rupees
+  status     String    @default("PENDING") // PENDING, ACTIVE, REJECTED
+  utr        String?   // UPI transaction reference the student entered
+  note       String?   // admin note (e.g. why rejected, "paid in cash")
+  startsAt   DateTime?
+  endsAt     DateTime?
+  createdAt  DateTime  @default(now())
+  decidedAt  DateTime?
+  decidedBy  String?   // admin user id
+
+  @@index([userId, status])
+  @@index([status, createdAt])
+}
+
+// Site settings editable by admins (e.g. the UPI ID payments go to).
+model AppSetting {
+  key   String @id
+  value String
 }

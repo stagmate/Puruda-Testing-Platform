@@ -21,7 +21,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ testId:
 
     const test = await db.test.findUnique({
         where: { id: testId },
-        select: { isPublished: true, startTime: true, endTime: true, duration: true, batches: { select: { id: true } }, questions: { select: { id: true } } },
+        select: { isPublished: true, forSubscribers: true, startTime: true, endTime: true, duration: true, batches: { select: { id: true } }, questions: { select: { id: true } } },
     })
     if (!test) return new NextResponse("Test not found", { status: 404 })
 

@@ -29,8 +29,8 @@ export default function PracticeAttemptPage({ params }: { params: Promise<{ id: 
     if (!data) return <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-slate-400" /></div>
     if (!data.submitted) return <PracticeRunner attempt={data} onFinished={() => fetchAttempt().then(apply).catch(fail)} />
 
-    // Papers can be attempted again directly; chapter sets are rebuilt from the practice page.
-    const retry = data.kind === "PAPER" ? async () => {
+    // Papers and mock tests can be attempted again directly; chapter sets are rebuilt from the practice page.
+    const retry = data.kind === "PAPER" || data.kind === "MOCK" ? async () => {
         setRetrying(true)
         const res = await fetch(`/api/practice/attempts/${id}/retry`, { method: "POST" }).catch(() => null)
         if (!res?.ok) { setRetrying(false); return }
