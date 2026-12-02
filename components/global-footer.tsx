@@ -17,7 +17,7 @@ export function GlobalFooter() {
                     <div className="lg:col-span-2 space-y-4">
                         <BrandMark tone="dark" iconClassName="h-9 w-9" />
                         <p className="text-slate-400 text-xs sm:text-sm leading-relaxed max-w-sm">
-                            Free JEE Main previous-year questions as mock tests, and full-length mock tests with question-wise solutions for Puruda Classes students.
+                            Free JEE Main previous-year questions as mock tests for every aspirant, and a complete online test platform for coaching institutes and schools.
                         </p>
                     </div>
 
@@ -26,14 +26,17 @@ export function GlobalFooter() {
                         { href: "/pyq/signup", label: "Sign up with your phone" },
                         { href: "/pyq/login", label: "Log in (PYQ account)" },
                     ]} />
-                    <FooterColumn title="Puruda students" links={[
+                    <FooterColumn title="Students" links={[
                         { href: "/login", label: "Student login" },
                         { href: "/#students", label: "Mock tests & results" },
                         { href: "/#simulator", label: "Try the test screen" },
-                    ]} />
-                    <FooterColumn title="Help" links={[
                         { href: "/#faq", label: "FAQ" },
-                        { href: "https://purudaclasses.com/", label: "Puruda Classes ↗", external: true },
+                    ]} />
+                    <FooterColumn title="Institutes" links={[
+                        { href: "/#solutions", label: "Coaching, schools & colleges" },
+                        { href: "/#features", label: "Features" },
+                        { href: "/#pricing", label: "Plans & pricing" },
+                        { href: "/login", label: "Admin / faculty login" },
                     ]} />
                 </div>
 

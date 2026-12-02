@@ -153,7 +153,7 @@ export function PhoneOtpForm({ mode, notice }: { mode: Mode; notice?: string }) 
                     ? <>Already have an account? <Link href="/pyq/login" className="font-semibold text-indigo-600 hover:underline">Log in</Link></>
                     : <>New here? <Link href="/pyq/signup" className="font-semibold text-indigo-600 hover:underline">Create a free account</Link></>}
             </p>
-            <p className="mt-2 text-center text-xs text-slate-400">Puruda Classes students and staff: <Link href="/login" className="underline">sign in with email</Link></p>
+            <p className="mt-2 text-center text-xs text-slate-400">Students and staff of a coaching institute: <Link href="/login" className="underline">sign in with email</Link></p>
         </div>
     )
 }

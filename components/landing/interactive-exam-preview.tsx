@@ -172,7 +172,7 @@ export function InteractiveExamPreview() {
                                             LIVE TEST
                                         </span>
                                     </div>
-                                    <p className="text-xs text-slate-400">Batch: JEE Mains • Puruda Classes</p>
+                                    <p className="text-xs text-slate-400">Batch: JEE Mains • Morning</p>
                                 </div>
                             </div>
 
