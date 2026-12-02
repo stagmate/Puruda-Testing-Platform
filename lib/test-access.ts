@@ -11,8 +11,17 @@ type TestForAccess = {
 }
 
 /**
+ * True when the student is in a batch set to "assigned tests only": they don't
+ * get the tests that are open to every student.
+ */
+export async function seesOnlyAssignedTests(userId: string): Promise<boolean> {
+    return (await db.batch.count({ where: { assignedTestsOnly: true, students: { some: { id: userId } } } })) > 0
+}
+
+/**
  * Why a student can't take a test, or null if they can.
- * A test with no batches is open to every student.
+ * A test with no batches is open to every student, except students in an
+ * "assigned tests only" batch.
  */
 export async function studentAccessError(
     test: TestForAccess,
@@ -29,6 +38,8 @@ export async function studentAccessError(
             }
         })
         if (enrolled === 0) return { message: "This test is not assigned to your batch", status: 403 }
+    } else if (await seesOnlyAssignedTests(userId)) {
+        return { message: "This test is not assigned to your batch", status: 403 }
     }
 
     if (test.startTime && now < test.startTime) return { message: "Test has not started yet", status: 403 }

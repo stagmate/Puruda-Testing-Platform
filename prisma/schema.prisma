@@ -52,6 +52,9 @@ model Batch {
   assignments TeacherAssignment[]
   questions Question[]
   tests     Test[]   @relation("BatchTests")
+  // Students of this batch see only tests assigned to their batches, not the
+  // tests that are open to every student (published with no batch).
+  assignedTestsOnly Boolean @default(false)
 }
 
 enum Difficulty {
