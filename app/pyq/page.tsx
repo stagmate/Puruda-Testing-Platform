@@ -2,11 +2,11 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, BookOpenCheck, Clock3, Lightbulb, Smartphone, Target, Timer, BarChart3, Layers, CheckCircle2 } from "lucide-react"
 import { formatYears, loadPyqStats } from "@/lib/pyq-stats"
-import { PLANS, rupees } from "@/lib/subscription"
+import { BANK_QUESTIONS, PLANS, rupees } from "@/lib/subscription"
 
 export const metadata: Metadata = {
     title: "Free JEE PYQ mock tests · IIT NEET Prep",
-    description: "Practise JEE previous-year questions as full-paper and chapter-wise mock tests, with solutions. Sign up free with your phone.",
+    description: "Practise full JEE previous-year papers free as mock tests, with solutions. Sign up with your phone. Chapter-wise practice and 80,000 more questions for ₹49/month.",
 }
 // Counts come from the live question bank.
 export const dynamic = "force-dynamic"
@@ -32,7 +32,7 @@ export default async function PyqLandingPage() {
                             JEE previous-year questions,<br /><span className="text-orange-400">as real mock tests.</span>
                         </h1>
                         <p className="max-w-xl text-lg text-indigo-100">
-                            Attempt full past papers or chapter-wise PYQ sets. Practise at your own pace or under the exam timer. Check solutions and your accuracy after every attempt.
+                            Attempt full past papers free, at your own pace or under the exam timer, and check solutions and your accuracy after every attempt. Chapter-wise sets come with the subscription.
                         </p>
                         <div className="flex flex-wrap gap-3">
                             <Link href="/pyq/signup" className="inline-flex h-12 items-center gap-2 rounded-xl bg-orange-500 px-6 text-base font-bold text-white shadow-lg shadow-orange-900/30 hover:bg-orange-600">
@@ -67,7 +67,7 @@ export default async function PyqLandingPage() {
             {/* Two modes */}
             <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
                 <h2 className="text-center text-3xl font-bold text-slate-900">Two ways to practise</h2>
-                <p className="mx-auto mt-2 max-w-2xl text-center text-slate-600">Pick a full paper or any chapters, then choose how you want to attempt it.</p>
+                <p className="mx-auto mt-2 max-w-2xl text-center text-slate-600">Pick a full paper (or, with a subscription, any chapters), then choose how you want to attempt it.</p>
                 <div className="mt-10 grid gap-5 md:grid-cols-2">
                     <ModeCard icon={BookOpenCheck} tone="emerald" title="Practice mode" points={["No timer: solve at your own pace, like a book", "Check each answer as soon as you mark it", "See the correct option and full solution right away"]} />
                     <ModeCard icon={Timer} tone="indigo" title="Test mode" points={["Exam timer and JEE Main marking (+4 / −1)", "Question palette, mark and move like the real CBT", "Score, accuracy, time per question and solutions at the end"]} />
@@ -81,7 +81,7 @@ export default async function PyqLandingPage() {
                     <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {[
                             { icon: Smartphone, title: "Sign up free", text: "Name and mobile number, verified with an OTP." },
-                            { icon: Layers, title: "Choose what to solve", text: "A full year-wise paper, or a chapter-wise PYQ set." },
+                            { icon: Layers, title: "Choose what to solve", text: "A full year-wise paper free, or a chapter-wise set with a subscription." },
                             { icon: Clock3, title: "Practice or test", text: "Untimed with instant answers, or timed like the exam." },
                             { icon: BarChart3, title: "Review & improve", text: "Solutions, accuracy and time spent on every question." },
                         ].map((s, i) => (
@@ -136,8 +136,8 @@ export default async function PyqLandingPage() {
                 <div className="flex flex-col gap-4 rounded-3xl border-2 border-indigo-200 bg-indigo-50/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
                     <div>
                         <p className="text-sm font-bold uppercase tracking-wide text-indigo-600">Want more than PYQs?</p>
-                        <h2 className="mt-1 text-2xl font-bold text-slate-900">Full mock tests + the question bank for {rupees(PLANS.MONTHLY.amount)}/month</h2>
-                        <p className="mt-1 text-slate-600">Or {rupees(PLANS.YEARLY.amount)}/year. Paid by UPI after you sign up. PYQs stay free.</p>
+                        <h2 className="mt-1 text-2xl font-bold text-slate-900">{BANK_QUESTIONS} more questions, chapter-wise practice and mock tests for {rupees(PLANS.MONTHLY.amount)}/month</h2>
+                        <p className="mt-1 text-slate-600">Or {rupees(PLANS.YEARLY.amount)}/year. Paid by UPI after you sign up. Full PYQ papers stay free.</p>
                     </div>
                     <Link href="/#plans" className="inline-flex h-11 shrink-0 items-center gap-2 rounded-xl bg-indigo-600 px-5 font-bold text-white hover:bg-indigo-700">See plans <ArrowRight className="h-4 w-4" /></Link>
                 </div>

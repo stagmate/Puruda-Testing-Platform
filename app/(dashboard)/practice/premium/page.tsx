@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
 import QRCode from "qrcode"
-import { ArrowLeft, CheckCircle2, Clock3, Copy, Crown, Library, Loader2, Smartphone, Timer, XCircle } from "lucide-react"
+import { ArrowLeft, CheckCircle2, Clock3, Copy, Crown, Layers, Library, Loader2, Smartphone, Timer, XCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { PLANS, YEARLY_SAVING, rupees, upiPayLink, type PlanKey } from "@/lib/subscription"
+import { BANK_QUESTIONS, PLANS, YEARLY_SAVING, rupees, upiPayLink, type PlanKey } from "@/lib/subscription"
 import { cn } from "@/lib/utils"
 
 type Request = { id: string; plan: string; amount: number; status: string; utr: string | null; note: string | null; startsAt: string | null; endsAt: string | null; createdAt: string }
@@ -30,12 +30,13 @@ export default function PremiumPage() {
             <Link href="/practice" className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:underline"><ArrowLeft className="h-4 w-4" />Back to practice</Link>
             <div>
                 <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 sm:text-3xl"><Crown className="h-7 w-7 text-amber-500" />Subscription</h1>
-                <p className="mt-1 text-sm text-slate-500">Full mock tests and question-bank practice. Previous-year questions stay free for everyone.</p>
+                <p className="mt-1 text-sm text-slate-500">{BANK_QUESTIONS} unique questions beyond PYQs, chapter-wise practice and full mock tests. Full previous-year papers stay free for everyone.</p>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-                <Perk icon={Timer} title="Full-length mock tests" text="JEE Main pattern mocks from our institute test series, timed like the exam, with score and a worked solution for every question." />
-                <Perk icon={Library} title="Question-bank practice" text="Chapter-wise sets from the full question bank, in practice mode (instant answers) or test mode." />
+            <div className="grid gap-3 sm:grid-cols-3">
+                <Perk icon={Library} title={`${BANK_QUESTIONS} unique questions`} text="A question bank beyond previous-year papers, by subject and chapter, with solutions." />
+                <Perk icon={Layers} title="Chapter-wise practice" text="Build sets from the chapters you're revising, from PYQs or the question bank, in practice or test mode." />
+                <Perk icon={Timer} title="Full-length mock tests" text="JEE Main pattern mocks from our institute test series, timed like the exam, with a worked solution for every question." />
             </div>
 
             {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
@@ -48,7 +49,7 @@ export default function PremiumPage() {
                             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                             <div>
                                 <p className="font-semibold">Your subscription is active until {day(state.activeUntil)}.</p>
-                                <p className="text-sm">Mock tests and the question bank are unlocked on your <Link href="/practice" className="font-semibold underline">practice dashboard</Link>. You can renew early: the new period starts when this one ends.</p>
+                                <p className="text-sm">Chapter-wise practice, the question bank and mock tests are unlocked on your <Link href="/practice" className="font-semibold underline">practice dashboard</Link>. You can renew early: the new period starts when this one ends.</p>
                             </div>
                         </div>
                     )}

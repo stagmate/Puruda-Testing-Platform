@@ -1,6 +1,10 @@
 // Individual student subscriptions: plans, periods and UPI payment links.
-// Free PYQ practice never needs a subscription; it unlocks institute mock
-// tests marked for subscribers and question-bank practice.
+// Full previous-year papers are free. A subscription unlocks chapter-wise
+// practice (PYQs and the question bank), the question bank itself and the
+// institute mock tests marked for subscribers.
+
+/** How many questions the subscription opens up, as advertised (beyond the free PYQs). */
+export const BANK_QUESTIONS = "80,000"
 
 export const PLANS = {
     MONTHLY: { label: "Monthly", amount: 49, months: 1, per: "month" },
@@ -69,5 +73,8 @@ export function upiPayLink(o: { upiId: string; payee: string; amount: number; no
     const q = { pa: o.upiId, pn: o.payee, am: o.amount.toFixed(2), cu: "INR", tn: o.note.slice(0, 50) }
     return "upi://pay?" + Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")
 }
+
+/** AppSetting keys for where students send payments. */
+export const PAYMENT_KEYS = { upiId: "payment.upiId", payee: "payment.payee" } as const
 
 export const rupees = (n: number) => `₹${n.toLocaleString("en-IN")}`

@@ -68,7 +68,7 @@ export function Subscriptions() {
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-orange-600" />
                 <div className="space-y-1">
                     <p><b>How it works:</b> students who sign up with their phone pay {rupees(PLANS.MONTHLY.amount)}/month or {rupees(PLANS.YEARLY.amount)}/year by UPI to the ID below, then enter the UPI transaction ID (UTR). Check the payment in your bank or UPI app and approve it here: access starts at once and runs for the plan&apos;s length.</p>
-                    <p>Subscribers get the tests marked <b>Available to subscribers</b> (Tests → Settings or Release) and question-bank practice. Free PYQs stay free for everyone.</p>
+                    <p>Subscribers get chapter-wise practice (PYQs and the question bank), question-bank practice and the tests marked <b>Available to subscribers</b> (Tests → Settings or Release). Full PYQ papers stay free for everyone.</p>
                 </div>
             </div>
 

@@ -21,7 +21,7 @@ export async function GET() {
 
 // Start a mock. Body:
 //   { kind: "PAPER", paperId, mode }                       full previous-year paper
-//   { kind: "CHAPTER", chapterIds: [...], count, mode }    chapter-wise PYQ set
+//   { kind: "CHAPTER", chapterIds: [...], count, mode }    subscribers: chapter-wise PYQ set
 //   { kind: "MOCK", testId, mode }                         subscribers: a test marked for subscribers
 //   { kind: "BANK", chapterIds: [...], count, mode }       subscribers: chapter-wise question-bank set
 export async function POST(req: Request) {
@@ -30,6 +30,13 @@ export async function POST(req: Request) {
     const body = await req.json().catch(() => null)
     const mode = body?.mode
     if (!isPracticeMode(mode)) return new NextResponse("Choose practice or test mode", { status: 400 })
+
+    // Full PYQ papers are free; chapter-wise practice, the question bank and mock tests need a subscription.
+    if (body?.kind === "CHAPTER" || body?.kind === "MOCK" || body?.kind === "BANK") {
+        if (auth.user.role !== "ADMIN" && !(await subscriberUntil(auth.user.id))) {
+            return new NextResponse("Subscribe to unlock chapter-wise practice, the question bank and mock tests", { status: 402 })
+        }
+    }
 
     if (body?.kind === "PAPER") {
         const paper = await db.pyqPaper.findFirst({
@@ -70,12 +77,6 @@ export async function POST(req: Request) {
             },
         })
         return NextResponse.json({ id: attempt.id })
-    }
-
-    if (body?.kind === "MOCK" || body?.kind === "BANK") {
-        if (auth.user.role !== "ADMIN" && !(await subscriberUntil(auth.user.id))) {
-            return new NextResponse("Subscribe to take mock tests and practise from the question bank", { status: 402 })
-        }
     }
 
     if (body?.kind === "MOCK") {
