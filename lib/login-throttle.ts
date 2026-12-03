@@ -36,9 +36,9 @@ export async function lockedForMinutes(email: string, ip: string | null, now = n
 }
 
 export async function recordLoginAttempt(email: string, ip: string | null, success: boolean) {
-    await db.loginAttempt.create({ data: { email, ipAddress: ip, success } })
-    if (success) {
+    await Promise.all([
+        db.loginAttempt.create({ data: { email, ipAddress: ip, success } }),
         // A correct password clears this account's failures
-        await db.loginAttempt.deleteMany({ where: { email, success: false } })
-    }
+        success ? db.loginAttempt.deleteMany({ where: { email, success: false } }) : undefined,
+    ])
 }

@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { signOut, useSession } from "next-auth/react"
 
 // Keeps the server-side session in step with the browser:
-// - checks in every ~20 s while a tab is open (with whether the user did anything),
+// - checks in every ~30 s while a tab is open (with whether the user did anything),
 // - tells the server when a tab closes, so closing the site signs out within seconds,
 // - signs out and shows the login page as soon as the server says the session ended.
 
@@ -39,7 +39,7 @@ export function SessionGuard({ children }: { children: React.ReactNode }) {
     const active = useRef(true) // count the page load itself as activity
     const ending = useRef(false)
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
-    const interval = useRef(20_000)
+    const interval = useRef(30_000)
 
     const beat = useCallback(async () => {
         if (ending.current) return

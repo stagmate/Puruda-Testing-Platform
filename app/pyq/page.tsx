@@ -8,8 +8,9 @@ export const metadata: Metadata = {
     title: "Free JEE PYQ mock tests · IIT NEET Prep",
     description: "Practise full JEE previous-year papers free as mock tests, with solutions. Sign up with your phone. Chapter-wise practice and 80,000 more questions for ₹49/month.",
 }
-// Counts come from the live question bank.
-export const dynamic = "force-dynamic"
+// Served from the cache and rebuilt in the background at most every 5 minutes,
+// so visitors never wait on the database (paper counts lag by up to 5 minutes).
+export const revalidate = 300
 
 const fmt = new Intl.NumberFormat("en-IN")
 
