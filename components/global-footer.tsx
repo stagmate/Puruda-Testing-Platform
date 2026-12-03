@@ -52,7 +52,7 @@ export function GlobalFooter() {
                         aria-label="Puruda Classes (opens purudaclasses.com)"
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src="/brand/puruda-classes.png" alt="Puruda Classes" width={353} height={77} className="h-9 w-auto sm:h-10" />
+                        <img src="/brand/puruda-classes.webp" alt="Puruda Classes" width={683} height={364} className="h-16 w-auto sm:h-20" />
                     </a>
                 </div>
 
