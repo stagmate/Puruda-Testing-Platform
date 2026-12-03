@@ -16,9 +16,9 @@ const seconds = (name: string, fallback: number) => {
 
 export const SESSION_POLICY = {
     /** How often an open tab checks in. */
-    heartbeatMs: seconds("SESSION_HEARTBEAT_SECONDS", 20),
+    heartbeatMs: seconds("SESSION_HEARTBEAT_SECONDS", 30),
     /** After a tab says it is closing: time for a reload or another open tab to check in. */
-    closeGraceMs: seconds("SESSION_CLOSE_GRACE_SECONDS", 30),
+    closeGraceMs: seconds("SESSION_CLOSE_GRACE_SECONDS", 45),
     /** No check-in from any tab for this long ends the session (crash, killed app, frozen tab). */
     goneAfterMs: seconds("SESSION_GONE_SECONDS", 5 * 60),
     /** No user activity for this long ends the session. */

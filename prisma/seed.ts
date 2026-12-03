@@ -56,7 +56,7 @@ async function main() {
     console.log("🌱 Starting Seed...")
 
     // 2. Users
-    const password = await hash("password123", 12)
+    const password = await hash("password123", 10)
 
     const admin = await prisma.user.upsert({
         where: { email: "admin@puruda.com" },
