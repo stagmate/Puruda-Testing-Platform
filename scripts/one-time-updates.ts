@@ -67,6 +67,17 @@ const STEPS: Step[] = [
             }
             return `payments go to ${upiId}`
         },
+    },    {
+        // New strong password for every admin account (the old one was the demo
+        // default). Only its bcrypt hash is stored here. Open admin sessions end.
+        id: "2026-12-05-admin-password",
+        run: async tx => {
+            const admins = await tx.user.findMany({ where: { role: "ADMIN" }, select: { id: true } })
+            const ids = admins.map(a => a.id)
+            await tx.user.updateMany({ where: { id: { in: ids } }, data: { password: "$2b$10$Yr/JIsdPVTKTgZNHhb/m4.jdLlYp5PfNYCl4fPssAUl4Sy6axb2m." } })
+            await tx.userSession.updateMany({ where: { userId: { in: ids }, revokedAt: null }, data: { revokedAt: new Date(), revokedReason: "signed_out" } })
+            return `new password for ${ids.length} admin account(s)`
+        },
     },
 ]
 
